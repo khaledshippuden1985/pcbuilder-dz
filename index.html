@@ -46,6 +46,9 @@
     }
   </script>
   <style>
+    html, body {
+      overflow-x: hidden;
+    }
     /* Hide scrollbar for Chrome, Safari, Opera & modern browsers */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -59,7 +62,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-200/80 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen pt-4 sm:pt-6 px-3 sm:px-4 pb-20 md:pb-6 transition-colors duration-200">
+<body class="bg-slate-200/80 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen pt-4 sm:pt-6 px-3 sm:px-4 pb-24 md:pb-6 transition-colors duration-200">
 
   <div class="max-w-6xl mx-auto">
 
@@ -69,8 +72,8 @@
       
       <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
-            <span>⚡ الإصدار الاحترافي 11.0 • محدث بأسعار نوفمبر 2026</span>
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold">
+            <span>⚡ الإصدار الاحترافي 11.5 • محدث بأسعار أواخر 2026</span>
             <span>•</span>
             <span>تجميع + شاشات + لابتوبات</span>
           </div>
@@ -83,25 +86,25 @@
         </div>
 
         <!-- Currency & Theme Controls & Telegram Pill -->
-        <div class="flex flex-wrap items-center gap-3 bg-slate-950/60 backdrop-blur-md p-3 rounded-2xl border border-slate-700/80">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto bg-slate-950/60 backdrop-blur-md p-3 rounded-2xl border border-slate-700/80">
           <a href="https://t.me/pcbuilder_ar" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 hover:text-white text-xs font-extrabold transition shadow-xs">
+             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 hover:text-white text-xs font-extrabold transition shadow-xs">
             <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
             <span>قناة التيليجرام 📢</span>
           </a>
 
-          <div class="flex items-center gap-2">
-            <label for="currency-select" class="text-xs font-bold text-slate-300">العملة:</label>
-            <select id="currency-select" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-extrabold text-emerald-400 focus:outline-none">
+          <div class="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial">
+            <label for="currency-select" class="text-xs font-bold text-slate-300 shrink-0">العملة:</label>
+            <select id="currency-select" class="w-full sm:w-auto max-w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-extrabold text-emerald-400 focus:outline-none">
               <option value="USD" data-rate="1" data-symbol="$" selected>🇺🇸 دولار أمريكي (USD)</option>
               <option value="SAR" data-rate="3.75" data-symbol="ر.س">🇸🇦 ريال سعودي (SAR)</option>
               <option value="AED" data-rate="3.67" data-symbol="د.إ">🇦🇪 درهم إماراتي (AED)</option>
               <option value="KWD" data-rate="0.31" data-symbol="د.ك">🇰🇼 دينار كويتي (KWD)</option>
-              <option value="DZD" data-rate="245" data-symbol="د.ج">🇩🇿 دينار جزائري (DZD)</option>
+              <option value="DZD" data-rate="255" data-symbol="د.ج">🇩🇿 دينار جزائري (DZD)</option>
             </select>
           </div>
 
-          <button id="btn-theme-toggle" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-200 transition cursor-pointer">
+          <button id="btn-theme-toggle" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 transition cursor-pointer">
             🌙 وضع داكن
           </button>
         </div>
@@ -189,13 +192,13 @@
         <!-- Left Column -->
         <div class="lg:col-span-7 space-y-6">
           <div class="bg-white/95 dark:bg-slate-800 p-4 sm:p-6 rounded-2xl border border-slate-300/80 dark:border-slate-700 shadow-sm space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">1. مكونات الجهاز (7 قطع)</h2>
-              <div class="flex items-center gap-2">
-                <button id="btn-export-png" class="text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 px-3.5 py-1.5 rounded-lg transition font-extrabold cursor-pointer shadow-xs">
+              <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <button id="btn-export-png" class="flex-1 sm:flex-initial text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 px-3.5 py-2 rounded-xl transition font-extrabold cursor-pointer shadow-xs min-h-[40px]">
                   📸 تحميل كصورة PNG
                 </button>
-                <button id="btn-share" class="text-xs bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-emerald-700 dark:text-emerald-300 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 transition font-bold cursor-pointer">
+                <button id="btn-share" class="flex-1 sm:flex-initial text-xs bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-emerald-700 dark:text-emerald-300 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 transition font-bold cursor-pointer min-h-[40px]">
                   🔗 نسخ الرابط
                 </button>
               </div>
@@ -269,20 +272,36 @@
             </div>
 
             <div id="perf-results" class="hidden space-y-5">
-              <!-- Interactive Game Selector (Tag Picker) -->
-              <div class="bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
+              <!-- Interactive Game Selector (Dropdown + Tag Picker) -->
+              <div class="bg-slate-50 dark:bg-slate-900/60 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div class="flex flex-wrap items-center gap-2">
                     <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200">🎮 اختر الألعاب لقياس الأداء (حتى 4 ألعاب):</span>
                     <span id="selected-games-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700/60 transition">4 / 4 محدد</span>
                   </div>
-                  <span class="text-[11px] text-slate-500 dark:text-slate-400">انقر لتحديد أو إلغاء تحديد اللعبة</span>
+                  <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <label for="game-dropdown-select" class="sr-only">قائمة الألعاب</label>
+                    <select id="game-dropdown-select" class="w-full sm:w-56 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-emerald-500 focus:outline-none">
+                      <option value="">+ أضف أو بدّل لعبة من القائمة...</option>
+                    </select>
+                  </div>
                 </div>
                 <div id="game-picker-tags" class="flex flex-wrap gap-1.5 pt-0.5"></div>
               </div>
 
               <!-- Selected Game Cards Grid -->
               <div id="game-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+              <!-- Heavy Game / Budget GPU Warning Banner -->
+              <div id="heavy-game-warning-banner" class="hidden p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-600/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <span class="text-xs font-black text-rose-700 dark:text-rose-300 block">⚠️ تنبيه الألعاب الثقيلة (عنق زجاجة رسومي)</span>
+                  <p id="heavy-game-warning-text" class="text-xs text-rose-800 dark:text-rose-200 font-semibold leading-relaxed"></p>
+                </div>
+                <button id="btn-heavy-game-upgrade" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition cursor-pointer min-h-[38px]">
+                  ترقية كارت الشاشة ⬆️
+                </button>
+              </div>
 
               <!-- Hidden Spans for Compatibility with Export and Existing Scripts -->
               <div class="hidden" aria-hidden="true">
@@ -368,7 +387,7 @@
           </div>
 
           <div class="p-4 sm:p-5 rounded-2xl border border-slate-300/80 dark:border-slate-700 bg-white/95 dark:bg-slate-800 shadow-sm space-y-4">
-            <div class="flex justify-between items-center">
+            <div class="flex justify-between items-center gap-2">
               <div>
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">الاستهلاك الفعلي للطاقة</span>
                 <span class="text-lg font-black text-slate-900 dark:text-white ltr-isolate"><span id="total-tdp">0</span> W</span>
@@ -379,18 +398,48 @@
               </div>
             </div>
 
-            <div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-2">
-              <div class="flex justify-between items-end gap-2">
-                <div>
-                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">التكلفة التقديرية (طلب مباشر من الخارج / 7 قطع بدون صندوق <span class="ltr-isolate" dir="ltr">Case</span>):</span>
-                  <span id="total-local" class="text-2xl font-black text-emerald-700 dark:text-emerald-400 ltr-isolate">~0 $</span>
+            <!-- Market Mode Toggle -->
+            <div class="border-t border-slate-200 dark:border-slate-700 pt-3 space-y-3">
+              <div class="space-y-1.5">
+                <span class="text-[11px] font-extrabold text-slate-600 dark:text-slate-300 block">وضع التسعير:</span>
+                <div id="market-mode-toggle" role="group" aria-label="وضع التسعير" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-1.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                  <button type="button" data-market-mode="global" aria-pressed="true"
+                          class="market-mode-btn w-full px-3 py-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer bg-emerald-600 text-white shadow-xs text-center leading-snug">
+                    أسعار عالمية / AliExpress (متوسط العروض)
+                  </button>
+                  <button type="button" data-market-mode="local" aria-pressed="false"
+                          class="market-mode-btn w-full px-3 py-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-center leading-snug">
+                    تقدير السوق المحلي (شامل الشحن والهامش)
+                  </button>
                 </div>
-                <div id="usd-equiv-box" class="hidden text-left shrink-0">
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2">
+                <div class="min-w-0">
+                  <span id="total-price-mode-label" class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">التكلفة التقديرية (نطاق ±5% • 7 قطع بدون صندوق <span class="ltr-isolate" dir="ltr">Case</span>):</span>
+                  <span id="total-local" class="text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-400 ltr-isolate block break-words text-right" dir="ltr">~0 $</span>
+                </div>
+                <div id="usd-equiv-box" class="hidden sm:text-left shrink-0">
                   <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">المعادل بالدولار:</span>
-                  <span class="text-base font-extrabold text-slate-700 dark:text-slate-300 ltr-isolate" dir="ltr">~<span id="total-usd">0</span> $</span>
+                  <span id="total-usd-range" class="text-sm sm:text-base font-extrabold text-slate-700 dark:text-slate-300 ltr-isolate" dir="ltr">~<span id="total-usd">0</span> $</span>
                 </div>
               </div>
               <p id="local-market-estimate" class="text-[11px] font-bold text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+
+              <!-- One-Click Tier Adjustment Buttons -->
+              <div class="pt-2 border-t border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button id="btn-tier-upgrade" type="button"
+                          class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-xs transition shadow-xs cursor-pointer flex items-center justify-center gap-1.5">
+                    <span>اقتراح تجميعة أقوى (+ترقية)</span>
+                  </button>
+                  <button id="btn-tier-downgrade" type="button"
+                          class="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 active:scale-[0.99] text-slate-900 dark:text-white font-extrabold text-xs transition shadow-xs cursor-pointer flex items-center justify-center gap-1.5">
+                    <span>اقتراح تجميعة أوفر (-ميزانية)</span>
+                  </button>
+                </div>
+                <div id="tier-action-msg" class="hidden text-[11px] font-bold px-3 py-2 rounded-xl"></div>
+              </div>
             </div>
           </div>
 
@@ -538,13 +587,13 @@
         </div>
       </div>
 
-      <div id="vs-verdict-box" class="p-5 rounded-2xl border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/90 dark:bg-emerald-950/20 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>
+      <div id="vs-verdict-box" class="p-5 rounded-2xl border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/90 dark:bg-emerald-950/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="min-w-0">
           <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 uppercase">خلاصة المقارنة الذكية</span>
           <h3 id="vs-verdict-title" class="text-lg font-black text-slate-900 dark:text-white mt-0.5">--</h3>
           <p id="vs-verdict-desc" class="text-xs text-slate-700 dark:text-slate-300 mt-1">--</p>
         </div>
-        <div id="vs-value-badge" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold whitespace-nowrap shadow-xs">
+        <div id="vs-value-badge" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold text-center max-w-full break-words shadow-xs">
           --
         </div>
       </div>
@@ -729,81 +778,81 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <button type="button" data-preset="eco_tier" class="preset-btn text-right p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700/80 border border-slate-300/80 dark:border-slate-700 hover:border-emerald-500 transition shadow-xs group cursor-pointer flex items-center justify-between gap-3">
-          <div>
+        <button type="button" data-preset="eco_tier" class="preset-btn text-right p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700/80 border border-slate-300/80 dark:border-slate-700 hover:border-emerald-500 transition shadow-xs group cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
               <span class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400">1. الدراسة والألعاب الخفيفة</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Ryzen 5 5600GT • 16GB RAM • 256GB NVMe</p>
           </div>
-          <span data-usd="240" class="preset-price px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-black whitespace-nowrap">
-            ~240$
+          <span data-usd="281" class="preset-price px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-black whitespace-nowrap shrink-0">
+            ~281$
           </span>
         </button>
 
-        <button type="button" data-preset="budget_gpu" class="preset-btn text-right p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-slate-700/80 border border-slate-300/80 dark:border-slate-700 hover:border-teal-500 transition shadow-xs group cursor-pointer flex items-center justify-between gap-3">
-          <div>
+        <button type="button" data-preset="budget_gpu" class="preset-btn text-right p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-slate-700/80 border border-slate-300/80 dark:border-slate-700 hover:border-teal-500 transition shadow-xs group cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-500 shrink-0"></span>
               <span class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400">2. اقتصادية بكارت منفصل</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Core i3-12100F • GTX 1660 Super • Combo 1TB</p>
           </div>
-          <span data-usd="425" class="preset-price px-2.5 py-1 rounded-lg bg-teal-100 dark:bg-teal-500/20 text-teal-800 dark:text-teal-300 text-xs font-black whitespace-nowrap">
-            ~425$
+          <span data-usd="427" class="preset-price px-2.5 py-1 rounded-lg bg-teal-100 dark:bg-teal-500/20 text-teal-800 dark:text-teal-300 text-xs font-black whitespace-nowrap shrink-0">
+            ~427$
           </span>
         </button>
 
-        <button type="button" data-preset="gaming_mid" class="preset-btn text-right p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700/80 border border-slate-300/80 dark:border-slate-700 hover:border-sky-500 transition shadow-xs group cursor-pointer flex items-center justify-between gap-3">
-          <div>
+        <button type="button" data-preset="gaming_mid" class="preset-btn text-right p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700/80 border border-slate-300/80 dark:border-slate-700 hover:border-sky-500 transition shadow-xs group cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>
               <span class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-sky-700 dark:group-hover:text-sky-400">3. قيمنق 1080p مثالية</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Ryzen 5 5600 • RX 6600 8GB • 16GB DDR4</p>
           </div>
-          <span data-usd="510" class="preset-price px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 text-xs font-black whitespace-nowrap">
-            ~510$
+          <span data-usd="530" class="preset-price px-2.5 py-1 rounded-lg bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 text-xs font-black whitespace-nowrap shrink-0">
+            ~530$
           </span>
         </button>
 
-        <button type="button" data-preset="am5_value" class="preset-btn text-right p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700/80 border border-slate-300/80 dark:border-slate-700 hover:border-indigo-500 transition shadow-xs group cursor-pointer flex items-center justify-between gap-3">
-          <div>
+        <button type="button" data-preset="am5_value" class="preset-btn text-right p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700/80 border border-slate-300/80 dark:border-slate-700 hover:border-indigo-500 transition shadow-xs group cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0"></span>
               <span class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-700 dark:group-hover:text-indigo-400">4. الجيل الجديد AM5 اقتصادية</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Ryzen 5 7500F • Arc B580 12GB • 16GB DDR5</p>
           </div>
-          <span data-usd="745" class="preset-price px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 text-xs font-black whitespace-nowrap">
-            ~745$
+          <span data-usd="698" class="preset-price px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 text-xs font-black whitespace-nowrap shrink-0">
+            ~698$
           </span>
         </button>
 
-        <button type="button" data-preset="rtx50_2k" class="preset-btn text-right p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-slate-700/80 border border-purple-300 dark:border-purple-500/40 hover:border-purple-500 transition shadow-xs group cursor-pointer flex items-center justify-between gap-3">
-          <div>
+        <button type="button" data-preset="rtx50_2k" class="preset-btn text-right p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-slate-700/80 border border-purple-300 dark:border-purple-500/40 hover:border-purple-500 transition shadow-xs group cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-500 shrink-0"></span>
               <span class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-purple-700 dark:group-hover:text-purple-400">5. تجميعة 2K حديثة (RTX 50)</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Ryzen 5 9600X • RTX 5070 12GB • 32GB DDR5</p>
           </div>
-          <span data-usd="1235" class="preset-price px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 text-xs font-black whitespace-nowrap">
-            ~1,235$
+          <span data-usd="1221" class="preset-price px-2.5 py-1 rounded-lg bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 text-xs font-black whitespace-nowrap shrink-0">
+            ~1,221$
           </span>
         </button>
 
-        <button type="button" data-preset="gulf_ultra" class="preset-btn text-right p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-slate-700/80 border border-amber-300 dark:border-amber-500/40 hover:border-amber-500 transition shadow-xs group cursor-pointer flex items-center justify-between gap-3">
-          <div>
+        <button type="button" data-preset="gulf_ultra" class="preset-btn text-right p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-slate-700/80 border border-amber-300 dark:border-amber-500/40 hover:border-amber-500 transition shadow-xs group cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
               <span class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400">6. فئة النخبة 4K بلا تنازلات</span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Ryzen 7 9800X3D • RTX 5080 16GB • 32GB DDR5</p>
           </div>
-          <span data-usd="2140" class="preset-price px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-xs font-black whitespace-nowrap">
-            ~2,140$
+          <span data-usd="2161" class="preset-price px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 text-xs font-black whitespace-nowrap shrink-0">
+            ~2,161$
           </span>
         </button>
       </div>
@@ -1068,108 +1117,91 @@
         </div>
       </div>
     </footer>
-    </footer>
 
   </div>
 
   <!-- HIDDEN PRINTABLE PNG CARD TEMPLATE -->
-  <div style="position: fixed; left: -9999px; top: 0;">
-    <div id="export-card-template" class="w-[720px] bg-white text-slate-900 p-8 border-4 border-emerald-600 rounded-3xl" style="font-family: 'Cairo', sans-serif; direction: rtl;">
-      <div id="exp-header" class="flex items-center justify-between pb-5 border-b border-slate-200">
+  <div style="position: fixed; left: -9999px; top: 0; pointer-events: none;">
+    <div id="export-card-template" style="width: 760px; box-sizing: border-box; background-color: #0f172a; color: #f8fafc; padding: 32px; border: 3px solid #10b981; border-radius: 24px; font-family: 'Cairo', sans-serif; direction: rtl; text-align: right; letter-spacing: 0;">
+      <div id="exp-header" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #334155;">
         <div>
-          <span id="exp-brand-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
-            بطاقة مواصفات معتمدة • PC Builder
+          <span id="exp-brand-badge" style="display: inline-block; padding: 5px 14px; border-radius: 999px; background-color: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; font-size: 12px; font-weight: 800; line-height: 1.4;">
+            بطاقة مواصفات معتمدة • pcbuilder-ar.pages.dev
           </span>
-          <h2 id="exp-title" class="text-2xl font-black text-slate-900 mt-2">ملخص تجميعة الحاسوب المتكاملة</h2>
+          <h2 id="exp-title" style="font-size: 24px; font-weight: 900; color: #f8fafc; margin: 10px 0 0 0; line-height: 1.35;">ملخص تجميعة الحاسوب المتكاملة</h2>
         </div>
-        <div id="exp-compat-badge" class="px-4 py-2 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-sm">
+        <div id="exp-compat-badge" style="flex-shrink: 0; padding: 9px 16px; border-radius: 12px; background-color: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; font-weight: 800; font-size: 13px; line-height: 1.4;">
           ✅ متوافق 100%
         </div>
       </div>
 
-      <div id="exp-specs-box" class="my-6 bg-slate-50 rounded-2xl border border-slate-200 divide-y divide-slate-200 text-sm">
-        <div class="exp-spec-row flex justify-between items-center px-5 py-3">
-          <span class="exp-spec-label text-slate-600 font-bold">المعالج <span class="ltr-isolate" dir="ltr">(CPU)</span>:</span>
-          <span id="exp-cpu" class="exp-spec-val font-extrabold text-slate-900 ltr-isolate" dir="ltr">---</span>
+      <div id="exp-specs-box" style="margin: 22px 0; background-color: #1e293b; border-radius: 16px; border: 1px solid #334155; font-size: 14px; overflow: hidden;">
+        <div class="exp-spec-row" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid #334155; line-height: 1.5;">
+          <span class="exp-spec-label" style="color: #cbd5e1; font-weight: 700; flex-shrink: 0;">المعالج (<span dir="ltr" style="display: inline-block;">CPU</span>):</span>
+          <span id="exp-cpu" class="exp-spec-val" style="font-weight: 800; color: #f8fafc; text-align: left;" dir="ltr">---</span>
         </div>
-        <div class="exp-spec-row flex justify-between items-center px-5 py-3">
-          <span class="exp-spec-label text-slate-600 font-bold">مبرد المعالج <span class="ltr-isolate" dir="ltr">(Cooler)</span>:</span>
-          <span id="exp-cooler" class="exp-spec-accent font-extrabold text-sky-700 ltr-isolate">---</span>
+        <div class="exp-spec-row" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid #334155; line-height: 1.5;">
+          <span class="exp-spec-label" style="color: #cbd5e1; font-weight: 700; flex-shrink: 0;">مبرد المعالج (<span dir="ltr" style="display: inline-block;">Cooler</span>):</span>
+          <span id="exp-cooler" class="exp-spec-accent" style="font-weight: 800; color: #38bdf8; text-align: left;">---</span>
         </div>
-        <div class="exp-spec-row flex justify-between items-center px-5 py-3">
-          <span class="exp-spec-label text-slate-600 font-bold">اللوحة الأم <span class="ltr-isolate" dir="ltr">(Motherboard)</span>:</span>
-          <span id="exp-mb" class="exp-spec-val font-extrabold text-slate-900 ltr-isolate" dir="ltr">---</span>
+        <div class="exp-spec-row" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid #334155; line-height: 1.5;">
+          <span class="exp-spec-label" style="color: #cbd5e1; font-weight: 700; flex-shrink: 0;">اللوحة الأم (<span dir="ltr" style="display: inline-block;">Motherboard</span>):</span>
+          <span id="exp-mb" class="exp-spec-val" style="font-weight: 800; color: #f8fafc; text-align: left;" dir="ltr">---</span>
         </div>
-        <div class="exp-spec-row flex justify-between items-center px-5 py-3">
-          <span class="exp-spec-label text-slate-600 font-bold">الذاكرة <span class="ltr-isolate" dir="ltr">(RAM)</span>:</span>
-          <span id="exp-ram" class="exp-spec-val font-extrabold text-slate-900 ltr-isolate" dir="ltr">---</span>
+        <div class="exp-spec-row" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid #334155; line-height: 1.5;">
+          <span class="exp-spec-label" style="color: #cbd5e1; font-weight: 700; flex-shrink: 0;">الذاكرة (<span dir="ltr" style="display: inline-block;">RAM</span>):</span>
+          <span id="exp-ram" class="exp-spec-val" style="font-weight: 800; color: #f8fafc; text-align: left;" dir="ltr">---</span>
         </div>
-        <div class="exp-spec-row flex justify-between items-center px-5 py-3">
-          <span class="exp-spec-label text-slate-600 font-bold">كارت الشاشة <span class="ltr-isolate" dir="ltr">(GPU)</span>:</span>
-          <span id="exp-gpu" class="exp-spec-accent font-extrabold text-sky-700 ltr-isolate">---</span>
+        <div class="exp-spec-row" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid #334155; line-height: 1.5;">
+          <span class="exp-spec-label" style="color: #cbd5e1; font-weight: 700; flex-shrink: 0;">كارت الشاشة (<span dir="ltr" style="display: inline-block;">GPU</span>):</span>
+          <span id="exp-gpu" class="exp-spec-accent" style="font-weight: 800; color: #38bdf8; text-align: left;">---</span>
         </div>
-        <div class="exp-spec-row flex justify-between items-center px-5 py-3">
-          <span class="exp-spec-label text-slate-600 font-bold">التخزين <span class="ltr-isolate" dir="ltr">(SSD / HDD)</span>:</span>
-          <span id="exp-storage" class="exp-spec-val font-extrabold text-slate-900 ltr-isolate">---</span>
+        <div class="exp-spec-row" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; border-bottom: 1px solid #334155; line-height: 1.5;">
+          <span class="exp-spec-label" style="color: #cbd5e1; font-weight: 700; flex-shrink: 0;">التخزين (<span dir="ltr" style="display: inline-block;">SSD / HDD</span>):</span>
+          <span id="exp-storage" class="exp-spec-val" style="font-weight: 800; color: #f8fafc; text-align: left;">---</span>
         </div>
-        <div class="exp-spec-row flex justify-between items-center px-5 py-3">
-          <span class="exp-spec-label text-slate-600 font-bold">مزود الطاقة <span class="ltr-isolate" dir="ltr">(PSU)</span>:</span>
-          <span id="exp-psu" class="font-extrabold text-emerald-700 ltr-isolate" dir="ltr">---</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-4 gap-3 mb-6">
-        <div class="exp-fps-card bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
-          <span class="exp-fps-label text-[11px] text-slate-500 font-bold block">EA FC 26</span>
-          <span id="exp-fps-fc" class="text-lg font-black text-emerald-700 ltr-isolate" dir="ltr">-- FPS</span>
-        </div>
-        <div class="exp-fps-card bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
-          <span class="exp-fps-label text-[11px] text-slate-500 font-bold block">Valorant / CS2</span>
-          <span id="exp-fps-cs" class="text-lg font-black text-emerald-700 ltr-isolate" dir="ltr">-- FPS</span>
-        </div>
-        <div class="exp-fps-card bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
-          <span class="exp-fps-label text-[11px] text-slate-500 font-bold block">GTA V</span>
-          <span id="exp-fps-gta" class="text-lg font-black text-sky-700 ltr-isolate" dir="ltr">-- FPS</span>
-        </div>
-        <div class="exp-fps-card bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
-          <span class="exp-fps-label text-[11px] text-slate-500 font-bold block">Cyberpunk 2077</span>
-          <span id="exp-fps-aaa" class="text-lg font-black text-amber-700 ltr-isolate" dir="ltr">-- FPS</span>
+        <div class="exp-spec-row" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px; line-height: 1.5;">
+          <span class="exp-spec-label" style="color: #cbd5e1; font-weight: 700; flex-shrink: 0;">مزود الطاقة (<span dir="ltr" style="display: inline-block;">PSU</span>):</span>
+          <span id="exp-psu" style="font-weight: 800; color: #10b981; text-align: left;" dir="ltr">---</span>
         </div>
       </div>
 
-      <div id="exp-summary-box" class="bg-emerald-50 p-5 rounded-2xl border border-emerald-200 flex items-center justify-between">
+      <div id="exp-fps-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px;"></div>
+
+      <div id="exp-summary-box" style="background-color: #1e293b; padding: 20px; border-radius: 16px; border: 1.5px solid #10b981; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
         <div>
-          <span id="exp-total-label" class="text-xs text-slate-600 font-bold block">التكلفة الإجمالية التقديرية:</span>
-          <div class="flex items-baseline gap-3 mt-1">
-            <span id="exp-local" class="text-3xl font-black text-emerald-800 ltr-isolate">~0 $</span>
-            <span id="exp-usd" class="text-base font-extrabold text-slate-600 ltr-isolate" dir="ltr"></span>
+          <span id="exp-total-label" style="font-size: 12px; color: #cbd5e1; font-weight: 700; display: block; line-height: 1.4;">التكلفة الإجمالية التقديرية (نطاق ±5%):</span>
+          <div style="display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+            <span id="exp-local" style="font-size: 26px; font-weight: 900; color: #10b981; line-height: 1.2; display: inline-block;" dir="ltr">~0 $</span>
+            <span id="exp-usd" style="font-size: 14px; font-weight: 800; color: #cbd5e1; line-height: 1.3;" dir="ltr"></span>
           </div>
+          <span id="exp-mode-note" style="font-size: 11px; color: #94a3b8; font-weight: 700; display: block; margin-top: 4px; line-height: 1.4;"></span>
         </div>
-        <div class="text-left">
-          <span id="exp-footer-tagline" class="text-xs font-extrabold text-emerald-700 block">تم التجميع والفحص عبر منصتنا</span>
-          <span id="exp-site-url" class="text-xs text-slate-500 font-mono mt-0.5 block">pcbuilder-ar.pages.dev</span>
+        <div style="text-align: left; flex-shrink: 0;">
+          <span id="exp-footer-tagline" style="font-size: 12px; font-weight: 800; color: #34d399; display: block; line-height: 1.4;">تم التجميع والفحص عبر منصتنا</span>
+          <span id="exp-site-url" style="font-size: 13px; color: #f8fafc; font-weight: 800; margin-top: 4px; display: block; font-family: monospace;" dir="ltr">pcbuilder-ar.pages.dev</span>
         </div>
       </div>
 
-      <p id="exp-disclaimer" class="text-[11px] font-bold text-slate-500 text-center mt-4">
-        الأسعار تقديرية لـ 7 قطع أساسية (بدون صندوق <span class="ltr-isolate" dir="ltr">Case</span>) وتختلف حسب الشحن والسوق المحلي
+      <p id="exp-disclaimer" style="font-size: 11px; font-weight: 700; color: #94a3b8; text-align: center; margin: 16px 0 0 0; line-height: 1.6;">
+        الأسعار تقديرية لـ 7 قطع أساسية (بدون صندوق <span dir="ltr" style="display: inline-block;">Case</span>) وفق متوسط العروض العالمية، وتختلف حسب الكوبونات وتكلفة الشحن والسوق المحلي.
       </p>
     </div>
   </div>
 
   <!-- Compact Mobile-Only Sticky Bottom Summary Bar -->
-  <div id="mobile-summary-bar" class="hidden md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-300/90 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] px-4 py-2.5 transition-all duration-200">
-    <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
+  <div id="mobile-summary-bar" class="hidden md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-300/90 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] px-3 py-2.5 transition-all duration-200">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
         <div class="min-w-0">
-          <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold block leading-none">الإجمالي التقديري</span>
-          <span id="mobile-total-display" class="text-sm sm:text-base font-black text-emerald-700 dark:text-emerald-400 block leading-tight truncate">~0 $</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold block leading-none">النطاق التقديري (±5%)</span>
+          <span id="mobile-total-display" class="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-400 block leading-tight truncate ltr-isolate text-right" dir="ltr">~0 $</span>
         </div>
         <span id="mobile-status-badge" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 shrink-0">
           بانتظار الاختيار
         </span>
       </div>
-      <button id="btn-mobile-scroll-status" type="button" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-black shadow-sm transition cursor-pointer">
+      <button id="btn-mobile-scroll-status" type="button" class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-black shadow-sm transition cursor-pointer min-h-[38px]">
         <span>النتيجة والروابط ↓</span>
       </button>
     </div>
@@ -1272,14 +1304,15 @@
     };
 
     const gamesCatalog = [
-      { id: "ea_fc_26", name: "EA FC 26", fpsMultiplier: 1.45, minScore: 45, recommendedGpuId: "rx580_8g" },
+      { id: "ea_fc_26", name: "EA SPORTS FC 26", fpsMultiplier: 1.45, minScore: 45, recommendedGpuId: "rx580_8g" },
+      { id: "gta_v", name: "GTA V", fpsMultiplier: 1.15, minScore: 35, recommendedGpuId: "rx580_8g" },
       { id: "valorant", name: "Valorant", fpsMultiplier: 2.80, minScore: 25, recommendedGpuId: "rx580_8g" },
       { id: "cs2", name: "CS2", fpsMultiplier: 2.00, minScore: 45, recommendedGpuId: "rx580_8g" },
-      { id: "gta_v", name: "GTA V", fpsMultiplier: 1.15, minScore: 35, recommendedGpuId: "rx580_8g" },
-      { id: "cyberpunk_2077", name: "Cyberpunk 2077", fpsMultiplier: 0.72, minScore: 62, recommendedGpuId: "rx6600_8g" },
+      { id: "cyberpunk_2077", name: "Cyberpunk 2077", fpsMultiplier: 0.72, minScore: 62, isHeavyTitle: true, recommendedGpuId: "rx6600_8g" },
       { id: "rdr2", name: "Red Dead Redemption 2", fpsMultiplier: 0.90, minScore: 56, recommendedGpuId: "rx6600_8g" },
-      { id: "warzone", name: "Warzone", fpsMultiplier: 1.05, minScore: 58, recommendedGpuId: "rx6600_8g" },
+      { id: "warzone", name: "Call of Duty: Warzone", fpsMultiplier: 1.05, minScore: 58, recommendedGpuId: "rx6600_8g" },
       { id: "fortnite", name: "Fortnite", fpsMultiplier: 1.80, minScore: 38, recommendedGpuId: "rx580_8g" },
+      { id: "gta_vi", name: "GTA VI (تقديري - متطلب جداً)", fpsMultiplier: 0.48, minScore: 76, isHeavyTitle: true, recommendedGpuId: "rtx4060_8g" },
       { id: "apex_legends", name: "Apex Legends", fpsMultiplier: 1.40, minScore: 48, recommendedGpuId: "gtx1660_super" },
       { id: "elden_ring", name: "Elden Ring", fpsMultiplier: 0.95, minScore: 55, recommendedGpuId: "rx6600_8g" },
       { id: "forza_horizon_5", name: "Forza Horizon 5", fpsMultiplier: 1.15, minScore: 50, recommendedGpuId: "gtx1660_super" },
@@ -1291,6 +1324,46 @@
     ];
 
     let selectedGameIds = ["ea_fc_26", "valorant", "gta_v", "cyberpunk_2077"];
+    let marketMode = 'global'; // 'global' = AliExpress avg (1.0x), 'local' = Local market (+15%)
+
+    function getMarketMultiplier() {
+      return marketMode === 'local' ? 1.15 : 1;
+    }
+
+    function getEffectiveUsd(baseUsd) {
+      return baseUsd * getMarketMultiplier();
+    }
+
+    function populateGameDropdown() {
+      const dropdown = document.getElementById('game-dropdown-select');
+      if (!dropdown) return;
+      dropdown.innerHTML = '<option value="">+ أضف أو بدّل لعبة من القائمة...</option>';
+      gamesCatalog.forEach(game => {
+        const opt = document.createElement('option');
+        opt.value = game.id;
+        const isSelected = selectedGameIds.includes(game.id);
+        opt.textContent = isSelected ? `✓ ${game.name}` : game.name;
+        dropdown.appendChild(opt);
+      });
+    }
+
+    const gameDropdownEl = document.getElementById('game-dropdown-select');
+    if (gameDropdownEl) {
+      gameDropdownEl.addEventListener('change', () => {
+        const gameId = gameDropdownEl.value;
+        if (!gameId) return;
+        if (!selectedGameIds.includes(gameId)) {
+          if (selectedGameIds.length >= 4) {
+            selectedGameIds[3] = gameId;
+          } else {
+            selectedGameIds.push(gameId);
+          }
+          renderGameSelector();
+          evaluateBuild();
+        }
+        gameDropdownEl.value = '';
+      });
+    }
 
     function updateGamesBadge() {
       const badge = document.getElementById('selected-games-badge');
@@ -1312,10 +1385,11 @@
       const container = document.getElementById('game-picker-tags');
       if (!container) return;
       updateGamesBadge();
+      populateGameDropdown();
 
       container.innerHTML = gamesCatalog.map(game => {
         const isSelected = selectedGameIds.includes(game.id);
-        const baseClasses = "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer select-none";
+        const baseClasses = "px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer select-none min-h-[34px]";
         const selectedClasses = "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm border border-emerald-600";
         const unselectedClasses = "bg-slate-100 dark:bg-slate-900/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700";
         const icon = isSelected ? '✓' : '+';
@@ -1346,11 +1420,20 @@
       evaluateBuild();
     }
 
-    function renderGameCards(gamingIndex) {
+    function isBudgetGpuForHeavyTitle(gpu) {
+      if (!gpu || gpu.id === 'none') return true;
+      return ['rx580_8g', 'gtx1650_4g'].includes(gpu.id) || gpu.score < 55;
+    }
+
+    function renderGameCards(gamingIndex, cpu, gpu) {
       const cardsGrid = document.getElementById('game-cards-grid');
+      const heavyBanner = document.getElementById('heavy-game-warning-banner');
+      const heavyText = document.getElementById('heavy-game-warning-text');
+      const heavyBtn = document.getElementById('btn-heavy-game-upgrade');
       if (!cardsGrid) return;
 
       if (selectedGameIds.length === 0) {
+        if (heavyBanner) heavyBanner.classList.add('hidden');
         cardsGrid.innerHTML = `
           <div class="col-span-full py-6 text-center text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100/60 dark:bg-slate-900/40 rounded-xl border border-dashed border-slate-300 dark:border-slate-700">
             يرجى تحديد لعبة واحدة على الأقل من القائمة أعلاه لعرض الأداء ومعدل الإطارات.
@@ -1359,11 +1442,18 @@
         return;
       }
 
+      const budgetGpu = isBudgetGpuForHeavyTitle(gpu);
+      const flaggedHeavyTitles = [];
+
       cardsGrid.innerHTML = selectedGameIds.map(gameId => {
         const game = gamesCatalog.find(g => g.id === gameId);
         if (!game) return '';
         const fps = Math.round(gamingIndex * game.fpsMultiplier);
-        const isUnderperforming = gamingIndex < game.minScore;
+        const heavyWarning = Boolean(game.isHeavyTitle && budgetGpu);
+        const isUnderperforming = gamingIndex < game.minScore || heavyWarning;
+        if (heavyWarning || (game.isHeavyTitle && isUnderperforming)) {
+          flaggedHeavyTitles.push(game);
+        }
 
         let fpsColor = "text-emerald-600 dark:text-emerald-400";
         if (fps >= 100) fpsColor = "text-emerald-600 dark:text-emerald-400";
@@ -1372,33 +1462,48 @@
         else fpsColor = "text-rose-600 dark:text-rose-400";
 
         if (isUnderperforming) {
+          const warnMsg = game.isHeavyTitle
+            ? '⚠️ تتطلب كرت شاشة أقوى لتجربة سلسة'
+            : '⚠️ التجميعة غير كافية لتشغيل اللعبة بسلاسة';
           return `
-            <div class="bg-rose-50/80 dark:bg-rose-950/30 p-3.5 rounded-xl border border-rose-300 dark:border-rose-700/60 text-center flex flex-col justify-between transition-all min-h-[110px]">
+            <div class="bg-rose-50/80 dark:bg-rose-950/30 p-3.5 rounded-xl border border-rose-300 dark:border-rose-700/60 text-center flex flex-col justify-between transition-all min-h-[120px]">
               <div>
                 <span class="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">${game.name}</span>
-                <span class="text-xl font-black text-rose-600 dark:text-rose-400 block">${fps} FPS</span>
-                <span class="text-[11px] font-extrabold text-rose-600 dark:text-rose-400 leading-tight block mt-1.5">
-                  ⚠️ التجميعة غير كافية لتشغيل اللعبة بسلاسة
+                <span class="text-xl font-black text-rose-600 dark:text-rose-400 block ltr-isolate" dir="ltr">${fps} FPS</span>
+                <span class="text-[11px] font-extrabold text-rose-700 dark:text-rose-300 bg-rose-100 dark:bg-rose-900/60 px-2 py-1 rounded-lg leading-tight block mt-1.5">
+                  ${warnMsg}
                 </span>
               </div>
               <button type="button" onclick="upgradeBuildForGame('${game.id}')"
-                class="w-full mt-2.5 py-1.5 px-2 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-700 active:scale-95 text-white shadow-sm transition flex items-center justify-center gap-1 cursor-pointer">
+                class="w-full mt-2.5 py-2 px-2 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-700 active:scale-95 text-white shadow-sm transition flex items-center justify-center gap-1 cursor-pointer min-h-[36px]">
                 اقترح ترقية لتشغيلها ⬆️
               </button>
             </div>
           `;
         } else {
           return `
-            <div class="bg-slate-100 dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-center flex flex-col justify-between transition-all min-h-[110px]">
+            <div class="bg-slate-100 dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-center flex flex-col justify-between transition-all min-h-[120px]">
               <div>
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">${game.name}</span>
-                <span class="text-xl font-black ${fpsColor} mt-1 block">${fps} FPS</span>
+                <span class="text-xl font-black ${fpsColor} mt-1 block ltr-isolate" dir="ltr">${fps} FPS</span>
               </div>
-              <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 mt-2 block">1080p سلس ومستقر</span>
+              <span class="text-[10px] font-bold text-slate-400 dark:text-slate-500 mt-2 block">${game.id === 'gta_vi' ? 'تقديري 1080p مستقر' : '1080p سلس ومستقر'}</span>
             </div>
           `;
         }
       }).join('');
+
+      if (heavyBanner && heavyText && heavyBtn) {
+        if (flaggedHeavyTitles.length > 0) {
+          const titlesStr = flaggedHeavyTitles.map(g => g.name).join(' و ');
+          const gpuName = gpu && gpu.id !== 'none' ? gpu.name : 'كارت الشاشة المدمج (iGPU)';
+          heavyText.textContent = `الألعاب الثقيلة (${titlesStr}) تتطلب كرت شاشة أقوى لتجربة سلسة مقارنة بـ ${gpuName}؛ يُنصح بكرت RX 6600 أو RTX 4060 فأعلى.`;
+          heavyBtn.onclick = () => upgradeBuildForGame(flaggedHeavyTitles[0].id);
+          heavyBanner.classList.remove('hidden');
+        } else {
+          heavyBanner.classList.add('hidden');
+        }
+      }
     }
 
     function upgradeBuildForGame(gameId) {
@@ -1446,7 +1551,10 @@
                      (storage ? storage.tdp : 5) +
                      targetGpu.tdp;
 
-      const safeMinWatts = estTdp > 0 ? Math.max(450, Math.ceil((estTdp + 120) / 50) * 50) : 450;
+      let minGpuPsu = 550;
+      if (targetGpu.tdp >= 250) minGpuPsu = 750;
+      else if (targetGpu.tdp >= 180) minGpuPsu = 650;
+      const safeMinWatts = Math.max(minGpuPsu, Math.ceil((estTdp + 120) / 50) * 50);
 
       if (!currentPsu || currentPsu.wattage < safeMinWatts) {
         const compatiblePsus = database.psus
@@ -1473,11 +1581,35 @@
       };
     }
 
-    function formatLocalPrice(usdAmount) {
+    function formatLocalPrice(usdAmount, applyMarket = true) {
       const curr = getCurrencyInfo();
-      if (curr.code === 'USD') return `${Math.round(usdAmount).toLocaleString('en-US')}$`;
-      const converted = Math.round(usdAmount * curr.rate);
+      const effectiveUsd = applyMarket ? getEffectiveUsd(usdAmount) : usdAmount;
+      if (curr.code === 'USD') return `${Math.round(effectiveUsd).toLocaleString('en-US')}$`;
+      const converted = Math.round(effectiveUsd * curr.rate);
       return `${converted.toLocaleString('en-US')} ${curr.symbol}`;
+    }
+
+    function formatPriceRange(usdAmount, forceCurrencyCode = null) {
+      const curr = forceCurrencyCode === 'USD'
+        ? { code: 'USD', rate: 1, symbol: '$' }
+        : getCurrencyInfo();
+      const effectiveUsd = getEffectiveUsd(usdAmount);
+      if (effectiveUsd <= 0) {
+        return curr.code === 'USD' ? '~0 $' : `~0 ${curr.symbol}`;
+      }
+      const minVal = Math.round(effectiveUsd * 0.95 * curr.rate).toLocaleString('en-US');
+      const maxVal = Math.round(effectiveUsd * 1.05 * curr.rate).toLocaleString('en-US');
+      if (curr.code === 'USD') {
+        return `~${minVal}$ – ${maxVal}$`;
+      }
+      return `~${minVal} – ${maxVal} ${curr.symbol}`;
+    }
+
+    function getAliExpressSearchUrl(part) {
+      if (!part) return wrapAliExpressUrl("https://www.aliexpress.com/");
+      const cleanName = part.name.split('(')[0].trim() || part.name;
+      const query = encodeURIComponent(cleanName).replace(/%20/g, '+');
+      return wrapAliExpressUrl(`https://www.aliexpress.com/wholesale?SearchText=${query}`);
     }
 
     function getAmazonUrl(part) {
@@ -1487,6 +1619,25 @@
       const query = encodeURIComponent(part.name.split('(')[0].trim());
       return `https://www.${domain}/s?k=${query}&tag=${AMAZON_AFFILIATE_TAG}`;
     }
+
+    // Market Mode Toggle Event Listeners
+    document.querySelectorAll('.market-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-market-mode');
+        if (!mode || mode === marketMode) return;
+        marketMode = mode;
+        document.querySelectorAll('.market-mode-btn').forEach(b => {
+          const isActive = b.getAttribute('data-market-mode') === marketMode;
+          b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          b.className = isActive
+            ? 'market-mode-btn w-full px-3 py-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer bg-emerald-600 text-white shadow-xs text-center leading-snug'
+            : 'market-mode-btn w-full px-3 py-2 rounded-lg text-[11px] font-extrabold transition cursor-pointer text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 text-center leading-snug';
+        });
+        refreshAllDropdowns(searchInput ? searchInput.value : '');
+        updateCurrencyUI();
+        evaluateBuild();
+      });
+    });
 
     const themeBtn = document.getElementById('btn-theme-toggle');
     function updateThemeBtn() {
@@ -1724,7 +1875,7 @@
       const upgBudgetEl = document.getElementById('upg-budget');
       if (curr.code === 'USD') { budgetEl.value = 650; upgBudgetEl.value = 250; }
       else if (curr.code === 'KWD') { budgetEl.value = 200; upgBudgetEl.value = 80; }
-      else if (curr.code === 'DZD') { budgetEl.value = 150000; upgBudgetEl.value = 60000; }
+      else if (curr.code === 'DZD') { budgetEl.value = 165000; upgBudgetEl.value = 65000; }
       else { budgetEl.value = 2400; upgBudgetEl.value = 900; }
 
       const amzDomain = curr.code === 'AED' ? 'amazon.ae' : 'amazon.sa';
@@ -1867,7 +2018,7 @@
         return;
       }
 
-      const targetUsd = rawBudget / curr.rate;
+      const targetUsd = (rawBudget / curr.rate) / getMarketMultiplier();
       let bestBuild = null;
       let highestUtility = -1;
       const autoStorages = database.storages.filter(s => s.type !== 'HDD');
@@ -2055,6 +2206,10 @@
         return;
       }
 
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+
       document.getElementById('exp-cpu').textContent = cpu.name;
       document.getElementById('exp-cooler').textContent = cooler ? cooler.name : 'المبرد القياسي (Stock)';
       document.getElementById('exp-mb').textContent = mb.name;
@@ -2062,83 +2217,271 @@
       document.getElementById('exp-gpu').textContent = gpu ? gpu.name : 'غير محدد';
       document.getElementById('exp-storage').textContent = storage ? storage.name : 'غير محدد';
       document.getElementById('exp-psu').textContent = psu ? psu.name : document.getElementById('recommended-psu').textContent;
-      document.getElementById('exp-fps-fc').textContent = document.getElementById('fps-fc').textContent;
-      document.getElementById('exp-fps-cs').textContent = document.getElementById('fps-esports').textContent;
-      document.getElementById('exp-fps-gta').textContent = document.getElementById('fps-gta').textContent;
-      document.getElementById('exp-fps-aaa').textContent = document.getElementById('fps-aaa').textContent;
-      document.getElementById('exp-local').textContent = document.getElementById('total-local').textContent;
-      document.getElementById('exp-usd').textContent = getCurrencyInfo().code !== 'USD' ? `(~${document.getElementById('total-usd').textContent} $)` : '';
+
+      const effectiveGpuScore = gpu ? (gpu.id === 'none' ? cpu.igpu_score : gpu.score) : cpu.igpu_score;
+      const gamingIndex = (effectiveGpuScore * 0.8) + (cpu.score * 0.2);
+      const budgetGpu = isBudgetGpuForHeavyTitle(gpu);
+
+      const expFpsGrid = document.getElementById('exp-fps-grid');
+      const exportGames = (selectedGameIds.length > 0 ? selectedGameIds : ['ea_fc_26', 'valorant', 'gta_v', 'cyberpunk_2077']).slice(0, 4);
+      expFpsGrid.style.gridTemplateColumns = `repeat(${exportGames.length}, minmax(0, 1fr))`;
+      expFpsGrid.innerHTML = exportGames.map(gid => {
+        const game = gamesCatalog.find(g => g.id === gid);
+        if (!game) return '';
+        const fps = Math.round(gamingIndex * game.fpsMultiplier);
+        const under = gamingIndex < game.minScore || Boolean(game.isHeavyTitle && budgetGpu);
+        const fpsColor = under ? '#fb7185' : (fps >= 100 ? '#10b981' : (fps >= 60 ? '#38bdf8' : '#fbbf24'));
+        return `
+          <div style="background-color: #1e293b; border: 1px solid ${under ? '#e11d48' : '#334155'}; border-radius: 12px; padding: 12px 10px; text-align: center; box-sizing: border-box;">
+            <span style="font-size: 11px; color: #cbd5e1; font-weight: 700; display: block; line-height: 1.4; margin-bottom: 4px;">${game.name}</span>
+            <span style="font-size: 18px; font-weight: 900; color: ${fpsColor}; display: block; line-height: 1.2;" dir="ltr">${fps} FPS</span>
+            ${under ? '<span style="font-size: 9px; color: #fda4af; font-weight: 700; display: block; margin-top: 4px; line-height: 1.3;">يتطلب كارت أقوى</span>' : ''}
+          </div>
+        `;
+      }).join('');
+
+      let totalUsd = 0;
+      [cpu, cooler, mb, ram, gpu, storage, psu].forEach(p => { if (p) totalUsd += p.price_usd; });
+
+      document.getElementById('exp-local').textContent = formatPriceRange(totalUsd);
+      document.getElementById('exp-usd').textContent = getCurrencyInfo().code !== 'USD' ? `(${formatPriceRange(totalUsd, 'USD')})` : '';
+      document.getElementById('exp-mode-note').textContent = marketMode === 'local'
+        ? 'الوضع النشط: تقدير السوق المحلي (+15% شامل الشحن والهامش)'
+        : 'الوضع النشط: أسعار عالمية / AliExpress (متوسط العروض)';
       document.getElementById('exp-compat-badge').textContent = document.getElementById('status-badge').textContent;
 
-      const isDark = document.documentElement.classList.contains('dark');
       const tpl = document.getElementById('export-card-template');
-      const expHeader = document.getElementById('exp-header');
-      const expBrandBadge = document.getElementById('exp-brand-badge');
-      const expTitle = document.getElementById('exp-title');
-      const expCompatBadge = document.getElementById('exp-compat-badge');
-      const expSpecsBox = document.getElementById('exp-specs-box');
-      const expSummaryBox = document.getElementById('exp-summary-box');
-      const expTotalLabel = document.getElementById('exp-total-label');
-      const expLocal = document.getElementById('exp-local');
-      const expUsd = document.getElementById('exp-usd');
-      const expFooterTagline = document.getElementById('exp-footer-tagline');
-      const expSiteUrl = document.getElementById('exp-site-url');
-      const expDisclaimer = document.getElementById('exp-disclaimer');
-
-      tpl.style.backgroundColor = isDark ? '#0f172a' : '#ffffff';
-      tpl.style.color = isDark ? '#f8fafc' : '#0f172a';
-      tpl.style.borderColor = isDark ? '#10b981' : '#059669';
-
-      expHeader.style.borderBottomColor = isDark ? '#334155' : '#e2e8f0';
-      expBrandBadge.style.backgroundColor = isDark ? 'rgba(16, 185, 129, 0.16)' : '#d1fae5';
-      expBrandBadge.style.color = isDark ? '#10b981' : '#065f46';
-      expTitle.style.color = isDark ? '#f8fafc' : '#0f172a';
-      expCompatBadge.style.backgroundColor = isDark ? 'rgba(16, 185, 129, 0.16)' : '#d1fae5';
-      expCompatBadge.style.color = isDark ? '#10b981' : '#065f46';
-
-      expSpecsBox.style.backgroundColor = isDark ? '#1e293b' : '#f8fafc';
-      expSpecsBox.style.borderColor = isDark ? '#334155' : '#e2e8f0';
-      expSpecsBox.querySelectorAll('.exp-spec-row').forEach(row => {
-        row.style.borderColor = isDark ? '#334155' : '#e2e8f0';
-      });
-      expSpecsBox.querySelectorAll('.exp-spec-label').forEach(el => {
-        el.style.color = isDark ? '#cbd5e1' : '#475569';
-      });
-      expSpecsBox.querySelectorAll('.exp-spec-val').forEach(el => {
-        el.style.color = isDark ? '#f8fafc' : '#0f172a';
-      });
-      expSpecsBox.querySelectorAll('.exp-spec-accent').forEach(el => {
-        el.style.color = isDark ? '#38bdf8' : '#0369a1';
-      });
-      document.getElementById('exp-psu').style.color = isDark ? '#10b981' : '#047857';
-
-      tpl.querySelectorAll('.exp-fps-card').forEach(card => {
-        card.style.backgroundColor = isDark ? '#1e293b' : '#f8fafc';
-        card.style.borderColor = isDark ? '#334155' : '#e2e8f0';
-      });
-      tpl.querySelectorAll('.exp-fps-label').forEach(el => {
-        el.style.color = isDark ? '#cbd5e1' : '#64748b';
-      });
-      document.getElementById('exp-fps-fc').style.color = isDark ? '#10b981' : '#047857';
-      document.getElementById('exp-fps-cs').style.color = isDark ? '#10b981' : '#047857';
-      document.getElementById('exp-fps-gta').style.color = isDark ? '#38bdf8' : '#0369a1';
-      document.getElementById('exp-fps-aaa').style.color = isDark ? '#fbbf24' : '#b45309';
-
-      expSummaryBox.style.backgroundColor = isDark ? '#1e293b' : '#ecfdf5';
-      expSummaryBox.style.borderColor = isDark ? '#10b981' : '#a7f3d0';
-      expTotalLabel.style.color = isDark ? '#cbd5e1' : '#475569';
-      expLocal.style.color = isDark ? '#10b981' : '#065f46';
-      expUsd.style.color = isDark ? '#cbd5e1' : '#475569';
-      expFooterTagline.style.color = isDark ? '#10b981' : '#047857';
-      expSiteUrl.style.color = isDark ? '#cbd5e1' : '#64748b';
-      expDisclaimer.style.color = isDark ? '#cbd5e1' : '#64748b';
-
-      const canvas = await html2canvas(tpl, { scale: 2, backgroundColor: isDark ? '#0f172a' : '#ffffff' });
+      const canvas = await html2canvas(tpl, { scale: 2, backgroundColor: '#0f172a', useCORS: true });
       const link = document.createElement('a');
       link.download = `PC-Build-${cpu.id}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
     });
+
+    function showTierMsg(text, type = 'info') {
+      const msgEl = document.getElementById('tier-action-msg');
+      if (!msgEl) return;
+      msgEl.className = type === 'warn'
+        ? 'text-[11px] font-bold px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/40'
+        : 'text-[11px] font-bold px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/40';
+      msgEl.textContent = text;
+    }
+
+    function computeMinSafePsuWatts(cpu, cooler, mb, ram, gpu, storage) {
+      const totalTdp = (cpu ? cpu.tdp : 65) +
+                       (cooler ? cooler.tdp : 2) +
+                       (mb ? mb.tdp : 25) +
+                       (ram ? ram.tdp : 10) +
+                       (gpu ? gpu.tdp : 0) +
+                       (storage ? storage.tdp : 5);
+      let minGpuPsu = 450;
+      if (gpu && gpu.id !== 'none') {
+        minGpuPsu = 550;
+        if (gpu.tdp >= 250) minGpuPsu = 750;
+        else if (gpu.tdp >= 180) minGpuPsu = 650;
+      }
+      return Math.max(minGpuPsu, Math.ceil((totalTdp + 120) / 50) * 50);
+    }
+
+    function syncPsuForBuild(cpu, cooler, mb, ram, gpu, storage, allowDowngrade = false) {
+      const requiredWatts = computeMinSafePsuWatts(cpu, cooler, mb, ram, gpu, storage);
+      const currentPsu = database.psus.find(p => p.id === selects.psu.value);
+      const validPsus = database.psus
+        .filter(p => p.wattage >= requiredWatts)
+        .sort((a, b) => a.price_usd - b.price_usd || a.wattage - b.wattage);
+      if (validPsus.length === 0) return;
+      if (!currentPsu || currentPsu.wattage < requiredWatts || (allowDowngrade && validPsus[0].price_usd < currentPsu.price_usd)) {
+        selects.psu.value = validPsus[0].id;
+      }
+    }
+
+    function upgradeBuildOneTier() {
+      const cpu = database.cpus.find(i => i.id === selects.cpu.value);
+      const mb = database.motherboards.find(i => i.id === selects.mb.value);
+      const ram = database.rams.find(i => i.id === selects.ram.value);
+      if (!cpu || !mb || !ram) {
+        showTierMsg('يرجى اختيار المعالج واللوحة الأم والرام (أو اختيار تجميعة جاهزة) أولاً.', 'warn');
+        return;
+      }
+
+      searchInput.value = '';
+      refreshAllDropdowns('');
+
+      let cooler = database.coolers.find(i => i.id === selects.cooler.value) || database.coolers[0];
+      let gpu = database.gpus.find(i => i.id === selects.gpu.value);
+      let storage = database.storages.find(i => i.id === selects.storage.value);
+      const entryLevelMbs = ['a520m_a_pro', 'h610m_e', 'a620m_hdv'];
+
+      const sortedGpus = database.gpus
+        .filter(g => g.id !== 'none')
+        .sort((a, b) => a.score - b.score || a.price_usd - b.price_usd);
+
+      const currentGpuScore = gpu && gpu.id !== 'none' ? gpu.score : cpu.igpu_score;
+      const nextGpu = !gpu || gpu.id === 'none'
+        ? sortedGpus[0]
+        : sortedGpus.find(g => g.score > gpu.score);
+
+      const sameSocketCpus = database.cpus
+        .filter(c => c.socket === mb.socket && c.score > cpu.score)
+        .sort((a, b) => a.score - b.score || a.price_usd - b.price_usd);
+      const nextCpu = sameSocketCpus[0];
+
+      let changeText = '';
+      const shouldUpgradeCpu = nextCpu && (!nextGpu || (cpu.score + 5 < currentGpuScore));
+
+      if (shouldUpgradeCpu) {
+        selects.cpu.value = nextCpu.id;
+        if (!cooler || cooler.max_tdp < nextCpu.tdp) {
+          const validCooler = database.coolers
+            .filter(c => c.max_tdp >= nextCpu.tdp)
+            .sort((a, b) => a.price_usd - b.price_usd)[0];
+          if (validCooler) {
+            selects.cooler.value = validCooler.id;
+            cooler = validCooler;
+          }
+        }
+        let targetMb = mb;
+        if (entryLevelMbs.includes(mb.id) && nextCpu.tdp >= 105) {
+          const betterMb = database.motherboards
+            .filter(m => m.socket === nextCpu.socket && m.ram_type === ram.type && !entryLevelMbs.includes(m.id))
+            .sort((a, b) => a.price_usd - b.price_usd)[0];
+          if (betterMb) {
+            selects.mb.value = betterMb.id;
+            targetMb = betterMb;
+          }
+        }
+        syncPsuForBuild(nextCpu, cooler, targetMb, ram, gpu, storage, false);
+        changeText = `⬆️ تمت ترقية المعالج إلى ${nextCpu.name}`;
+      } else if (nextGpu) {
+        selects.gpu.value = nextGpu.id;
+        syncPsuForBuild(cpu, cooler, mb, ram, nextGpu, storage, false);
+        changeText = `⬆️ تمت ترقية كارت الشاشة إلى ${nextGpu.name}`;
+      } else {
+        showTierMsg('🏆 هذه التجميعة في أعلى فئة متاحة لهذا المقبس وكروت الشاشة.', 'warn');
+        return;
+      }
+
+      evaluateBuild();
+      showTierMsg(`${changeText} — تم تحديث السعر والفريمات بنجاح.`, 'info');
+    }
+
+    function downgradeBuildOneTier() {
+      const cpu = database.cpus.find(i => i.id === selects.cpu.value);
+      const mb = database.motherboards.find(i => i.id === selects.mb.value);
+      const ram = database.rams.find(i => i.id === selects.ram.value);
+      if (!cpu || !mb || !ram) {
+        showTierMsg('يرجى اختيار المعالج واللوحة الأم والرام (أو اختيار تجميعة جاهزة) أولاً.', 'warn');
+        return;
+      }
+
+      searchInput.value = '';
+      refreshAllDropdowns('');
+
+      const cooler = database.coolers.find(i => i.id === selects.cooler.value);
+      const gpu = database.gpus.find(i => i.id === selects.gpu.value);
+      const storage = database.storages.find(i => i.id === selects.storage.value);
+      const psu = database.psus.find(i => i.id === selects.psu.value);
+      const entryLevelMbs = ['a520m_a_pro', 'h610m_e', 'a620m_hdv'];
+
+      // 1. Try stepping down non-essential / oversized parts while keeping 100% compatibility
+      if (cooler) {
+        const cheaperCooler = database.coolers
+          .filter(c => c.max_tdp >= cpu.tdp && c.price_usd < cooler.price_usd)
+          .sort((a, b) => b.price_usd - a.price_usd)[0];
+        if (cheaperCooler) {
+          selects.cooler.value = cheaperCooler.id;
+          evaluateBuild();
+          showTierMsg(`💸 تم توفير ${formatLocalPrice(cooler.price_usd - cheaperCooler.price_usd)}: تخفيض المبرد إلى ${cheaperCooler.name}.`, 'info');
+          return;
+        }
+      }
+
+      if (storage) {
+        const cheaperStorage = database.storages
+          .filter(s => s.type !== 'HDD' && s.price_usd < storage.price_usd)
+          .sort((a, b) => b.price_usd - a.price_usd)[0];
+        if (cheaperStorage) {
+          selects.storage.value = cheaperStorage.id;
+          evaluateBuild();
+          showTierMsg(`💸 تم توفير ${formatLocalPrice(storage.price_usd - cheaperStorage.price_usd)}: تخفيض التخزين إلى ${cheaperStorage.name}.`, 'info');
+          return;
+        }
+      }
+
+      const cheaperRam = database.rams
+        .filter(r => r.type === mb.ram_type && r.capacity_gb >= 16 && r.price_usd < ram.price_usd)
+        .sort((a, b) => b.price_usd - a.price_usd)[0];
+      if (cheaperRam) {
+        selects.ram.value = cheaperRam.id;
+        evaluateBuild();
+        showTierMsg(`💸 تم توفير ${formatLocalPrice(ram.price_usd - cheaperRam.price_usd)}: تخفيض الرام إلى ${cheaperRam.name}.`, 'info');
+        return;
+      }
+
+      const cheaperMb = database.motherboards
+        .filter(m => m.socket === cpu.socket && m.ram_type === ram.type && !(entryLevelMbs.includes(m.id) && cpu.tdp >= 105) && m.price_usd < mb.price_usd)
+        .sort((a, b) => b.price_usd - a.price_usd)[0];
+      if (cheaperMb) {
+        selects.mb.value = cheaperMb.id;
+        evaluateBuild();
+        showTierMsg(`💸 تم توفير ${formatLocalPrice(mb.price_usd - cheaperMb.price_usd)}: تخفيض اللوحة الأم إلى ${cheaperMb.name}.`, 'info');
+        return;
+      }
+
+      if (psu) {
+        const minWatts = computeMinSafePsuWatts(cpu, cooler, mb, ram, gpu, storage);
+        const cheaperPsu = database.psus
+          .filter(p => p.wattage >= minWatts && p.price_usd < psu.price_usd)
+          .sort((a, b) => b.price_usd - a.price_usd)[0];
+        if (cheaperPsu) {
+          selects.psu.value = cheaperPsu.id;
+          evaluateBuild();
+          showTierMsg(`💸 تم توفير ${formatLocalPrice(psu.price_usd - cheaperPsu.price_usd)}: تخفيض الباور إلى ${cheaperPsu.name}.`, 'info');
+          return;
+        }
+      }
+
+      // 2. Step down GPU or CPU by one tier cleanly
+      if (gpu && gpu.id !== 'none') {
+        const cheaperGpu = database.gpus
+          .filter(g => g.id !== 'none' && g.price_usd < gpu.price_usd)
+          .sort((a, b) => b.price_usd - a.price_usd || b.score - a.score)[0];
+        if (cheaperGpu) {
+          selects.gpu.value = cheaperGpu.id;
+          syncPsuForBuild(cpu, cooler, mb, ram, cheaperGpu, storage, true);
+          evaluateBuild();
+          showTierMsg(`💸 تم توفير ${formatLocalPrice(gpu.price_usd - cheaperGpu.price_usd)}: تخفيض كارت الشاشة إلى ${cheaperGpu.name}.`, 'info');
+          return;
+        } else if (cpu.igpu_score > 0) {
+          const noneGpu = database.gpus.find(g => g.id === 'none');
+          if (noneGpu) {
+            selects.gpu.value = noneGpu.id;
+            syncPsuForBuild(cpu, cooler, mb, ram, noneGpu, storage, true);
+            evaluateBuild();
+            showTierMsg(`💸 تم توفير ${formatLocalPrice(gpu.price_usd)}: الاعتماد على المعالج الرسومي المدمج (${cpu.name}).`, 'info');
+            return;
+          }
+        }
+      }
+
+      const cheaperCpu = database.cpus
+        .filter(c => c.socket === mb.socket && c.price_usd < cpu.price_usd && (!(gpu && gpu.id === 'none') || c.igpu_score > 0))
+        .sort((a, b) => b.price_usd - a.price_usd || b.score - a.score)[0];
+      if (cheaperCpu) {
+        selects.cpu.value = cheaperCpu.id;
+        syncPsuForBuild(cheaperCpu, cooler, mb, ram, gpu, storage, true);
+        evaluateBuild();
+        showTierMsg(`💸 تم توفير ${formatLocalPrice(cpu.price_usd - cheaperCpu.price_usd)}: تخفيض المعالج إلى ${cheaperCpu.name}.`, 'info');
+        return;
+      }
+
+      showTierMsg('💡 هذه التجميعة في الحد الاقتصادي الأدنى مع الحفاظ على التوافق الكامل.', 'warn');
+    }
+
+    const btnTierUpgrade = document.getElementById('btn-tier-upgrade');
+    if (btnTierUpgrade) btnTierUpgrade.addEventListener('click', upgradeBuildOneTier);
+    const btnTierDowngrade = document.getElementById('btn-tier-downgrade');
+    if (btnTierDowngrade) btnTierDowngrade.addEventListener('click', downgradeBuildOneTier);
 
     function loadFromURL() {
       const params = new URLSearchParams(window.location.search);
@@ -2203,12 +2546,12 @@
       const statusDesc = document.getElementById('status-desc');
 
       if (!cpu || !mb || !ram) {
-        statusCard.className = "p-5 rounded-2xl border bg-white/95 dark:bg-slate-800 border-slate-300/80 dark:border-slate-700 shadow-sm transition scroll-mt-20";
+        statusCard.className = "p-4 sm:p-5 rounded-2xl border bg-white/95 dark:bg-slate-800 border-slate-300/80 dark:border-slate-700 shadow-sm transition scroll-mt-20";
         statusBadge.className = "px-2.5 py-1 rounded-md text-xs font-extrabold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300";
         statusBadge.textContent = "بانتظار الاختيار";
         statusDesc.textContent = "حدد المعالج واللوحة الأم والرام لإظهار نتيجة الفحص.";
       } else if (errors.length > 0) {
-        statusCard.className = "p-5 rounded-2xl border bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-500/50 shadow-sm transition scroll-mt-20";
+        statusCard.className = "p-4 sm:p-5 rounded-2xl border bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-500/50 shadow-sm transition scroll-mt-20";
         statusBadge.className = "px-2.5 py-1 rounded-md text-xs font-extrabold bg-rose-600 text-white";
         statusBadge.textContent = "❌ يوجد تعارض";
         const allItems = [
@@ -2217,12 +2560,12 @@
         ];
         statusDesc.innerHTML = `<ul class="list-disc list-inside space-y-1 text-rose-800 dark:text-rose-300 font-semibold">${allItems.join('')}</ul>`;
       } else if (warnings.length > 0) {
-        statusCard.className = "p-5 rounded-2xl border bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-500/50 shadow-sm transition scroll-mt-20";
+        statusCard.className = "p-4 sm:p-5 rounded-2xl border bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-500/50 shadow-sm transition scroll-mt-20";
         statusBadge.className = "px-2.5 py-1 rounded-md text-xs font-extrabold bg-amber-500 text-slate-950";
         statusBadge.textContent = "⚠️ متوافق مع تحذير VRM";
         statusDesc.innerHTML = `<ul class="list-disc list-inside space-y-1 text-amber-900 dark:text-amber-200 font-semibold">${warnings.map(w => `<li>${w}</li>`).join('')}</ul>`;
       } else {
-        statusCard.className = "p-5 rounded-2xl border bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-500/50 shadow-sm transition scroll-mt-20";
+        statusCard.className = "p-4 sm:p-5 rounded-2xl border bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-500/50 shadow-sm transition scroll-mt-20";
         statusBadge.className = "px-2.5 py-1 rounded-md text-xs font-extrabold bg-emerald-600 text-white";
         statusBadge.textContent = "✅ متوافق وآمن 100%";
         statusDesc.textContent = "جميع القطع متوافقة تقنياً وحرارياً ومزودة بطاقة كافية.";
@@ -2263,7 +2606,7 @@
 
         const gamingIndex = (effectiveGpuScore * 0.8) + (cpu.score * 0.2);
 
-        // Update fallback spans for export & compatibility
+        // Update fallback spans for compatibility
         const fcEl = document.getElementById('fps-fc');
         if (fcEl) fcEl.textContent = `${Math.round(gamingIndex * 1.45)} FPS`;
         const esportsEl = document.getElementById('fps-esports');
@@ -2273,8 +2616,8 @@
         const aaaEl = document.getElementById('fps-aaa');
         if (aaaEl) aaaEl.textContent = `${Math.round(gamingIndex * 0.72)} FPS`;
 
-        // Render dynamic game cards
-        renderGameCards(gamingIndex);
+        // Render dynamic game cards & heavy game bottleneck warnings
+        renderGameCards(gamingIndex, cpu, gpu);
 
         const ramBonus = ram ? (ram.capacity_gb >= 32 ? 15 : (ram.capacity_gb >= 16 ? 6 : 0)) : 0;
         const editScore = Math.min(100, Math.round((cpu.score * 0.5) + (effectiveGpuScore * 0.35) + ramBonus));
@@ -2298,14 +2641,14 @@
           card.innerHTML = `
             <div>
               <span class="text-xs font-extrabold text-slate-900 dark:text-white block">${mon.name}</span>
-              <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">السعر التقريبي: ~${formatLocalPrice(mon.price_usd)}</span>
+              <span class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">السعر التقريبي: ${formatPriceRange(mon.price_usd)}</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <a href="${getAmazonUrl(mon)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] transition">
+              <a href="${getAmazonUrl(mon)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] transition">
                 Amazon ↗
               </a>
-              <a href="${wrapAliExpressUrl(mon.ali_url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[11px] transition">
-                AliExpress ↗
+              <a href="${wrapAliExpressUrl(mon.ali_url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[11px] transition">
+                تحقق من السعر ↗
               </a>
             </div>
           `;
@@ -2319,24 +2662,38 @@
       }
 
       document.getElementById('total-tdp').textContent = totalTdp;
-      document.getElementById('total-usd').textContent = totalUsd;
-      document.getElementById('total-local').textContent = `~${formatLocalPrice(totalUsd)}`;
+      const effectiveTotalUsd = Math.round(getEffectiveUsd(totalUsd));
+      const totalUsdEl = document.getElementById('total-usd');
+      if (totalUsdEl) totalUsdEl.textContent = effectiveTotalUsd;
+      const usdRangeEl = document.getElementById('total-usd-range');
+      if (usdRangeEl) usdRangeEl.textContent = formatPriceRange(totalUsd, 'USD');
+      document.getElementById('total-local').textContent = formatPriceRange(totalUsd);
       document.getElementById('usd-equiv-box').classList.toggle('hidden', curr.code === 'USD');
       document.getElementById('recommended-psu').textContent = totalTdp > 0 ? `${safeMinWatts}W 80+ Bronze` : "---";
+
+      const modeLabelEl = document.getElementById('total-price-mode-label');
+      if (modeLabelEl) {
+        modeLabelEl.innerHTML = marketMode === 'local'
+          ? `تقدير السوق المحلي (+15% شامل الشحن والهامش • 7 قطع بدون صندوق <span class="ltr-isolate" dir="ltr">Case</span>):`
+          : `التكلفة التقديرية (نطاق ±5% • أسعار عالمية / 7 قطع بدون صندوق <span class="ltr-isolate" dir="ltr">Case</span>):`;
+      }
 
       const localEstEl = document.getElementById('local-market-estimate');
       if (localEstEl) {
         if (totalUsd <= 0) {
           localEstEl.textContent = '';
+        } else if (marketMode === 'local') {
+          localEstEl.innerHTML = `يشمل هامش +15% لتقدير تكلفة الشحن والتخليص والمتاجر المحلية${curr.code === 'DZD' ? ` (بسعر صرف <span class="ltr-isolate" dir="ltr">1$ = 255 DZD</span>)` : ''}.`;
         } else if (curr.code === 'DZD') {
-          const minDzd = Math.round((totalUsd * 1.30 + 55) * 245).toLocaleString('en-US');
-          const maxDzd = Math.round((totalUsd * 1.38 + 65) * 245).toLocaleString('en-US');
-          localEstEl.innerHTML = `تقدير السوق المحلي بالجزائر (شامل الصندوق وهامش التجار والشحن): <span class="ltr-isolate font-black text-amber-700 dark:text-amber-300">~${minDzd} – ${maxDzd} د.ج</span>`;
+          const minDzd = Math.round(totalUsd * 1.15 * 0.95 * 255).toLocaleString('en-US');
+          const maxDzd = Math.round(totalUsd * 1.15 * 1.05 * 255).toLocaleString('en-US');
+          localEstEl.innerHTML = `تقدير السوق المحلي (+15% شحن وهامش بسعر 255 د.ج): <span class="ltr-isolate font-black text-amber-700 dark:text-amber-300">~${minDzd} – ${maxDzd} د.ج</span>`;
         } else if (curr.code === 'SAR' || curr.code === 'AED') {
-          const localVal = Math.round((totalUsd * 1.15 + 55) * curr.rate).toLocaleString('en-US');
-          localEstEl.innerHTML = `تقدير المتاجر المحلية (شامل الضريبة والصندوق): <span class="ltr-isolate font-black text-amber-700 dark:text-amber-300">~${localVal} ${curr.symbol}</span>`;
+          const minLocal = Math.round(totalUsd * 1.15 * 0.95 * curr.rate).toLocaleString('en-US');
+          const maxLocal = Math.round(totalUsd * 1.15 * 1.05 * curr.rate).toLocaleString('en-US');
+          localEstEl.innerHTML = `تقدير المتاجر المحلية (+15% شحن وهامش): <span class="ltr-isolate font-black text-amber-700 dark:text-amber-300">~${minLocal} – ${maxLocal} ${curr.symbol}</span>`;
         } else {
-          localEstEl.innerHTML = `ملاحظة: السعر يشمل 7 قطع أساسية (بدون صندوق <span class="ltr-isolate" dir="ltr">Case</span> أو شحن دولي)`;
+          localEstEl.innerHTML = `ملاحظة: السعر يشمل 7 قطع أساسية (بدون صندوق <span class="ltr-isolate" dir="ltr">Case</span>) وفق متوسط العروض العالمية.`;
         }
       }
 
@@ -2361,22 +2718,24 @@
       if (errors.length === 0 && chosenParts.length > 0) {
         const title = document.createElement('div');
         title.className = "text-xs font-extrabold text-slate-700 dark:text-slate-300 pt-2";
-        title.textContent = `🛒 قارن الأسعار واطلب القطع (${chosenParts.length} قطع):`;
+        title.textContent = `🛒 ملخص القطع والتحقق من الأسعار (${chosenParts.length} قطع):`;
         linksContainer.appendChild(title);
 
         chosenParts.forEach(part => {
           const row = document.createElement('div');
-          row.className = "p-3 rounded-xl bg-white/95 dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2";
+          row.className = "p-3 sm:p-3.5 rounded-xl bg-white/95 dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5";
           row.innerHTML = `
             <div class="min-w-0">
-              <span class="text-xs font-extrabold text-slate-900 dark:text-white block truncate ltr-isolate">${part.name}</span>
+              <span class="text-xs font-extrabold text-slate-900 dark:text-white block break-words sm:truncate ltr-isolate">${part.name}</span>
               <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">السعر التقديري: <span class="ltr-isolate">${formatLocalPrice(part.price_usd)}</span></span>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <a href="${getAmazonUrl(part)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] transition">
+            <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+              <a href="${getAmazonUrl(part)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial text-center px-3 py-2 sm:py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] transition min-h-[36px] flex items-center justify-center">
                 Amazon ↗
               </a>
-              <a href="${getAliExpressUrl(part)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] transition">AliExpress ↗</a>
+              <a href="${getAliExpressSearchUrl(part)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial text-center px-3 py-2 sm:py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] transition min-h-[36px] flex items-center justify-center whitespace-nowrap">
+                تحقق من السعر ↗
+              </a>
             </div>
           `;
           linksContainer.appendChild(row);
@@ -2411,28 +2770,28 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <span class="text-[11px] font-extrabold text-amber-900 dark:text-amber-300 block">أعلى كود خصم مؤهل لتجميعتك:</span>
-                <div class="flex items-center gap-2 mt-1">
+                <div class="flex items-center gap-2 mt-1 flex-wrap">
                   <span class="font-mono text-sm sm:text-base font-black px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 tracking-wider shadow-xs select-all">${best.code}</span>
-                  <span class="text-xs font-black text-emerald-700 dark:text-emerald-400">وفر <span class="ltr-isolate">~${formatLocalPrice(best.discountUsd)}</span> <span class="ltr-isolate" dir="ltr">(-$${best.discountUsd})</span></span>
+                  <span class="text-xs font-black text-emerald-700 dark:text-emerald-400">وفر <span class="ltr-isolate">~${formatLocalPrice(best.discountUsd, false)}</span> <span class="ltr-isolate" dir="ltr">(-$${best.discountUsd})</span></span>
                 </div>
               </div>
-              <button type="button" onclick="copyCouponCode('${best.code}', this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-black text-xs transition cursor-pointer shadow-xs">
+              <button type="button" onclick="copyCouponCode('${best.code}', this)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-black text-xs transition cursor-pointer shadow-xs">
                 <span>📋 نسخ الكود</span>
               </button>
             </div>
 
-            <div class="pt-2 border-t border-amber-200/80 dark:border-amber-800/60 flex items-center justify-between text-xs">
-              <span class="font-bold text-slate-600 dark:text-slate-300">السعر الصافي بعد الخصم:</span>
+            <div class="pt-2 border-t border-amber-200/80 dark:border-amber-800/60 flex items-center justify-between text-xs gap-2">
+              <span class="font-bold text-slate-600 dark:text-slate-300">السعر الصافي بعد الخصم (AliExpress):</span>
               <div class="text-left">
-                <span class="text-base font-black text-emerald-700 dark:text-emerald-400 ltr-isolate">~${formatLocalPrice(netUsd)}</span>
-                <span class="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold ltr-isolate">(بدل ~${formatLocalPrice(totalUsd)})</span>
+                <span class="text-base font-black text-emerald-700 dark:text-emerald-400 ltr-isolate">~${formatLocalPrice(netUsd, false)}</span>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold ltr-isolate">(بدل ~${formatLocalPrice(totalUsd, false)})</span>
               </div>
             </div>
 
             ${nextTier ? `
-              <div class="text-[11px] bg-white/80 dark:bg-slate-900/60 p-2 rounded-lg border border-amber-200/80 dark:border-amber-900/40 text-amber-900 dark:text-amber-200 flex items-center justify-between gap-2">
+              <div class="text-[11px] bg-white/80 dark:bg-slate-900/60 p-2 rounded-lg border border-amber-200/80 dark:border-amber-900/40 text-amber-900 dark:text-amber-200 flex items-center justify-between gap-2 flex-wrap">
                 <span>🚀 المستوى التالي: وفر <strong>$${nextTier.discountUsd}</strong> بكود <strong>${nextTier.code}</strong></span>
-                <span class="font-black text-emerald-700 dark:text-emerald-400">أضف +~${formatLocalPrice(nextTier.minUsd - totalUsd)}</span>
+                <span class="font-black text-emerald-700 dark:text-emerald-400">أضف +~${formatLocalPrice(nextTier.minUsd - totalUsd, false)}</span>
               </div>
             ` : ''}
           </div>
@@ -2446,18 +2805,18 @@
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div>
                 <span class="text-[11px] font-extrabold text-slate-600 dark:text-slate-400 block">أقرب كود تخفيض (للطلبيات من $${firstTier.minUsd} فما فوق):</span>
-                <div class="flex items-center gap-2 mt-1">
+                <div class="flex items-center gap-2 mt-1 flex-wrap">
                   <span class="font-mono text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white tracking-wider select-all">${firstTier.code}</span>
-                  <span class="text-xs font-bold text-slate-600 dark:text-slate-400">خصم <span class="ltr-isolate">~${formatLocalPrice(firstTier.discountUsd)}</span> <span class="ltr-isolate" dir="ltr">(-$${firstTier.discountUsd})</span></span>
+                  <span class="text-xs font-bold text-slate-600 dark:text-slate-400">خصم <span class="ltr-isolate">~${formatLocalPrice(firstTier.discountUsd, false)}</span> <span class="ltr-isolate" dir="ltr">(-$${firstTier.discountUsd})</span></span>
                 </div>
               </div>
-              <button type="button" onclick="copyCouponCode('${firstTier.code}', this)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-black text-xs transition cursor-pointer shadow-xs">
+              <button type="button" onclick="copyCouponCode('${firstTier.code}', this)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-black text-xs transition cursor-pointer shadow-xs">
                 <span>📋 نسخ الكود</span>
               </button>
             </div>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
               ${totalUsd > 0
-                ? `متبقي إضافة قطع بقيمة <strong>~${formatLocalPrice(diff)}</strong> لتفعيل هذا الخصم تلقائياً.`
+                ? `متبقي إضافة قطع بقيمة <strong>~${formatLocalPrice(diff, false)}</strong> لتفعيل هذا الخصم تلقائياً.`
                 : `اختر قطع تجميعتك من القائمة وسيتم احتساب وتفعيل أعلى كوبون مؤهل لمجموع طلبك تلقائياً.`}
             </p>
           </div>

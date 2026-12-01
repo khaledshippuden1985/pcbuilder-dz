@@ -7,7 +7,7 @@
       "tdp": 65,
       "score": 66,
       "igpu_score": 0,
-      "price_usd": 62,
+      "price_usd": 68,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%203600"
     },
     {
@@ -17,7 +17,7 @@
       "tdp": 65,
       "score": 73,
       "igpu_score": 0,
-      "price_usd": 74,
+      "price_usd": 78,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%205500"
     },
     {
@@ -27,7 +27,7 @@
       "tdp": 65,
       "score": 71,
       "igpu_score": 28,
-      "price_usd": 95,
+      "price_usd": 108,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%205600G"
     },
     {
@@ -37,7 +37,7 @@
       "tdp": 65,
       "score": 74,
       "igpu_score": 30,
-      "price_usd": 105,
+      "price_usd": 108,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%205600GT"
     },
     {
@@ -47,7 +47,7 @@
       "tdp": 65,
       "score": 82,
       "igpu_score": 0,
-      "price_usd": 85,
+      "price_usd": 92,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%205600"
     },
     {
@@ -57,7 +57,7 @@
       "tdp": 65,
       "score": 88,
       "igpu_score": 0,
-      "price_usd": 128,
+      "price_usd": 124,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%207%205700X"
     },
     {
@@ -77,7 +77,7 @@
       "tdp": 65,
       "score": 90,
       "igpu_score": 0,
-      "price_usd": 135,
+      "price_usd": 102,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%207500F"
     },
     {
@@ -87,7 +87,7 @@
       "tdp": 105,
       "score": 92,
       "igpu_score": 18,
-      "price_usd": 185,
+      "price_usd": 138,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%207600X"
     },
     {
@@ -117,7 +117,7 @@
       "tdp": 120,
       "score": 98,
       "igpu_score": 18,
-      "price_usd": 385,
+      "price_usd": 255,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%207%207800X3D"
     },
     {
@@ -218,7 +218,7 @@
       "socket": "AM4",
       "ram_type": "DDR4",
       "tdp": 20,
-      "price_usd": 52,
+      "price_usd": 62,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20A520M-A%20PRO"
     },
     {
@@ -227,7 +227,7 @@
       "socket": "AM4",
       "ram_type": "DDR4",
       "tdp": 20,
-      "price_usd": 56,
+      "price_usd": 72,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Gigabyte%20B450M%20K"
     },
     {
@@ -236,7 +236,7 @@
       "socket": "AM4",
       "ram_type": "DDR4",
       "tdp": 25,
-      "price_usd": 85,
+      "price_usd": 95,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Gigabyte%20B550M%20DS3H%20AC"
     },
     {
@@ -245,7 +245,7 @@
       "socket": "AM4",
       "ram_type": "DDR4",
       "tdp": 25,
-      "price_usd": 95,
+      "price_usd": 99,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20B550M%20PRO-VDH%20WiFi"
     },
     {
@@ -263,7 +263,7 @@
       "socket": "AM5",
       "ram_type": "DDR5",
       "tdp": 35,
-      "price_usd": 145,
+      "price_usd": 118,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20B650M%20GAMING%20PLUS%20WIFI"
     },
     {
@@ -337,7 +337,7 @@
       "type": "DDR4",
       "capacity_gb": 16,
       "tdp": 10,
-      "price_usd": 32,
+      "price_usd": 36,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=16GB%20DDR4%203200MHz%20Desktop%20RAM"
     },
     {
@@ -346,7 +346,7 @@
       "type": "DDR4",
       "capacity_gb": 32,
       "tdp": 15,
-      "price_usd": 58,
+      "price_usd": 65,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=32GB%20DDR4%203200MHz%20Desktop%20RAM"
     },
     {
@@ -391,7 +391,7 @@
       "name": "AMD Radeon RX 580 8GB",
       "tdp": 185,
       "score": 48,
-      "price_usd": 58,
+      "price_usd": 72,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RX%20580%208GB"
     },
     {
@@ -399,7 +399,7 @@
       "name": "NVIDIA GeForce GTX 1650 4GB",
       "tdp": 75,
       "score": 44,
-      "price_usd": 115,
+      "price_usd": 125,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=GTX%201650%204GB"
     },
     {
@@ -415,7 +415,7 @@
       "name": "AMD Radeon RX 6600 8GB",
       "tdp": 132,
       "score": 72,
-      "price_usd": 185,
+      "price_usd": 190,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Radeon%20RX%206600%208GB"
     },
     {
@@ -439,7 +439,7 @@
       "name": "NVIDIA GeForce RTX 4060 8GB",
       "tdp": 115,
       "score": 80,
-      "price_usd": 290,
+      "price_usd": 295,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RTX%204060%208GB"
     },
     {
@@ -447,7 +447,7 @@
       "name": "NVIDIA GeForce RTX 5060 8GB",
       "tdp": 145,
       "score": 86,
-      "price_usd": 310,
+      "price_usd": 330,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RTX%205060%208GB"
     },
     {
@@ -521,15 +521,23 @@
       "name": "512GB 2.5\" SATA III SSD (Crucial / Kingston)",
       "type": "SATA_SSD",
       "tdp": 3,
-      "price_usd": 29,
+      "price_usd": 39,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=512GB%20SATA%20SSD%202.5"
+    },
+    {
+      "id": "sata_1tb",
+      "name": "1TB 2.5\" SATA III SSD (Crucial / Kingston)",
+      "type": "SATA_SSD",
+      "tdp": 4,
+      "price_usd": 74,
+      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=1TB%20SATA%20SSD%202.5"
     },
     {
       "id": "nvme_256",
       "name": "256GB NVMe M.2 PCIe Gen3 SSD",
       "type": "NVMe",
       "tdp": 4,
-      "price_usd": 20,
+      "price_usd": 30,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=256GB%20NVMe%20M.2%20SSD"
     },
     {
@@ -537,7 +545,7 @@
       "name": "512GB NVMe M.2 PCIe Gen4 SSD",
       "type": "NVMe",
       "tdp": 5,
-      "price_usd": 34,
+      "price_usd": 50,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=512GB%20NVMe%20M.2%20SSD"
     },
     {
@@ -545,7 +553,7 @@
       "name": "256GB NVMe SSD (للنظام) + 1TB HDD (للألعاب والملفات)",
       "type": "Combo",
       "tdp": 10,
-      "price_usd": 56,
+      "price_usd": 68,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=256GB%20NVMe%20SSD"
     },
     {
@@ -553,7 +561,7 @@
       "name": "512GB NVMe SSD (للنظام) + 2TB HDD (للألعاب والملفات)",
       "type": "Combo",
       "tdp": 12,
-      "price_usd": 85,
+      "price_usd": 105,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=512GB%20NVMe%20SSD"
     },
     {
@@ -561,7 +569,7 @@
       "name": "1TB NVMe M.2 PCIe Gen4 SSD (7000MB/s)",
       "type": "NVMe",
       "tdp": 7,
-      "price_usd": 68,
+      "price_usd": 89,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=1TB%20NVMe%20M.2%20PCIe%20Gen4%20SSD"
     },
     {
@@ -569,7 +577,7 @@
       "name": "2TB Kingston KC3000 / Samsung 990 Pro Gen4",
       "type": "NVMe",
       "tdp": 8,
-      "price_usd": 135,
+      "price_usd": 165,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=2TB%20NVMe%20PCIe%20Gen4%20SSD"
     }
   ],
@@ -612,21 +620,21 @@
       "id": "psu_450w_bronze",
       "name": "Cooler Master MWE 450W 80+ Bronze",
       "wattage": 450,
-      "price_usd": 38,
+      "price_usd": 45,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=450W%2080%20Plus%20Bronze%20PSU"
     },
     {
       "id": "psu_550w_bronze",
       "name": "Cooler Master MWE 550W 80+ Bronze",
       "wattage": 550,
-      "price_usd": 49,
+      "price_usd": 48,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=550W%2080%20Plus%20Bronze%20PSU"
     },
     {
       "id": "psu_650w_bronze",
       "name": "MSI MAG A650BN 650W 80+ Bronze",
       "wattage": 650,
-      "price_usd": 59,
+      "price_usd": 60,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20MAG%20A650BN%20650W"
     },
     {
