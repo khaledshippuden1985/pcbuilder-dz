@@ -86,16 +86,16 @@
         </div>
 
         <!-- Currency & Theme Controls & Telegram Pill -->
-        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto bg-slate-950/60 backdrop-blur-md p-3 rounded-2xl border border-slate-700/80">
+        <div class="grid grid-cols-2 gap-2.5 w-full sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:w-auto bg-slate-950/60 backdrop-blur-md p-3 rounded-2xl border border-slate-700/80">
           <a href="https://t.me/pcbuilder_ar" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 hover:text-white text-xs font-extrabold transition shadow-xs">
+             class="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-300 hover:text-white text-xs font-extrabold transition shadow-xs">
             <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
             <span>قناة التيليجرام 📢</span>
           </a>
 
-          <div class="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial">
+          <div class="order-first sm:order-none col-span-2 flex items-center justify-between gap-2 min-w-0 sm:flex-initial">
             <label for="currency-select" class="text-xs font-bold text-slate-300 shrink-0">العملة:</label>
-            <select id="currency-select" class="w-full sm:w-auto max-w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-extrabold text-emerald-400 focus:outline-none">
+            <select id="currency-select" class="flex-1 sm:flex-initial w-full sm:w-auto max-w-full min-w-0 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-extrabold text-emerald-400 focus:outline-none">
               <option value="USD" data-rate="1" data-symbol="$" selected>🇺🇸 دولار أمريكي (USD)</option>
               <option value="SAR" data-rate="3.75" data-symbol="ر.س">🇸🇦 ريال سعودي (SAR)</option>
               <option value="AED" data-rate="3.67" data-symbol="د.إ">🇦🇪 درهم إماراتي (AED)</option>
@@ -104,7 +104,7 @@
             </select>
           </div>
 
-          <button id="btn-theme-toggle" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 transition cursor-pointer">
+          <button id="btn-theme-toggle" type="button" class="inline-flex items-center justify-center w-full sm:w-auto bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 transition cursor-pointer">
             🌙 وضع داكن
           </button>
         </div>
@@ -440,30 +440,6 @@
                 </div>
                 <div id="tier-action-msg" class="hidden text-[11px] font-bold px-3 py-2 rounded-xl"></div>
               </div>
-            </div>
-          </div>
-
-          <!-- Smart Coupons & Deals Box (Smart Saver) -->
-          <div id="smart-coupons-card" class="p-4 sm:p-5 rounded-2xl border border-amber-300/80 dark:border-amber-500/30 bg-gradient-to-br from-amber-50/70 via-white/95 to-slate-50 dark:from-amber-950/20 dark:via-slate-800 dark:to-slate-800 shadow-sm space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="text-xl">🎟️</span>
-                <h3 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
-                  كوبونات وتخفيضات إضافية (تحديث نوفمبر 2026)
-                </h3>
-              </div>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950 shadow-xs">
-                AliExpress
-              </span>
-            </div>
-
-            <!-- Dynamic coupon content filled by updateSmartCoupons() -->
-            <div id="smart-coupon-body" class="space-y-2.5"></div>
-
-            <div class="pt-2 border-t border-slate-200/80 dark:border-slate-700/80">
-              <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
-                💡 <strong>نصيحة:</strong> تحقق أيضاً من <a href="https://www.aliexpress.com/p/coupon-center/index.html" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 font-extrabold hover:underline">مركز كوبونات AliExpress</a> أو خصم البطاقات البنكية في Amazon قبل الدفع.
-              </p>
             </div>
           </div>
 
@@ -1240,19 +1216,6 @@
         }
       });
     }
-
-    // =========================================================
-    // SMART SAVER: TIERED ALIEXPRESS PROMO CODES (NOVEMBER 2026)
-    // Easily editable list for seasonal sales (Algeria, GCC & Global)
-    // =========================================================
-    const ALIEXPRESS_COUPONS = [
-      { minUsd: 29, discountUsd: 3, code: "BFAR03" },
-      { minUsd: 69, discountUsd: 8, code: "BFAR08" },
-      { minUsd: 169, discountUsd: 20, code: "BFAR20" },
-      { minUsd: 239, discountUsd: 30, code: "BFAR30" },
-      { minUsd: 369, discountUsd: 50, code: "BFAR50" },
-      { minUsd: 499, discountUsd: 70, code: "BFAR70" }
-    ];
 
     let database = { cpus: [], motherboards: [], rams: [], gpus: [], storages: [], coolers: [], psus: [] };
     let vsCategory = 'cpus';
@@ -2710,7 +2673,6 @@
         }
       }
 
-      updateSmartCoupons(totalUsd);
       updateMobileSummaryBar();
 
       const linksContainer = document.getElementById('links-container');
@@ -2748,119 +2710,6 @@
         softwareKeysBox.classList.toggle('hidden', !isValidBuild);
       }
     }
-
-    // =========================================================
-    // SMART SAVER: DYNAMIC COUPON CALCULATION & DISPLAY
-    // =========================================================
-    function updateSmartCoupons(totalUsd) {
-      const body = document.getElementById('smart-coupon-body');
-      if (!body) return;
-
-      const eligible = ALIEXPRESS_COUPONS.filter(c => totalUsd >= c.minUsd);
-
-      if (eligible.length > 0) {
-        const best = eligible.reduce((max, c) => (c.discountUsd > max.discountUsd ? c : max), eligible[0]);
-        const netUsd = Math.max(0, totalUsd - best.discountUsd);
-
-        const nextTiers = ALIEXPRESS_COUPONS.filter(c => c.minUsd > totalUsd).sort((a, b) => a.minUsd - b.minUsd);
-        const nextTier = nextTiers.length > 0 ? nextTiers[0] : null;
-
-        body.innerHTML = `
-          <div class="p-3.5 rounded-xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-500/40 space-y-2.5">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <span class="text-[11px] font-extrabold text-amber-900 dark:text-amber-300 block">أعلى كود خصم مؤهل لتجميعتك:</span>
-                <div class="flex items-center gap-2 mt-1 flex-wrap">
-                  <span class="font-mono text-sm sm:text-base font-black px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 tracking-wider shadow-xs select-all">${best.code}</span>
-                  <span class="text-xs font-black text-emerald-700 dark:text-emerald-400">وفر <span class="ltr-isolate">~${formatLocalPrice(best.discountUsd, false)}</span> <span class="ltr-isolate" dir="ltr">(-$${best.discountUsd})</span></span>
-                </div>
-              </div>
-              <button type="button" onclick="copyCouponCode('${best.code}', this)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-black text-xs transition cursor-pointer shadow-xs">
-                <span>📋 نسخ الكود</span>
-              </button>
-            </div>
-
-            <div class="pt-2 border-t border-amber-200/80 dark:border-amber-800/60 flex items-center justify-between text-xs gap-2">
-              <span class="font-bold text-slate-600 dark:text-slate-300">السعر الصافي بعد الخصم (AliExpress):</span>
-              <div class="text-left">
-                <span class="text-base font-black text-emerald-700 dark:text-emerald-400 ltr-isolate">~${formatLocalPrice(netUsd, false)}</span>
-                <span class="text-[10px] text-slate-500 dark:text-slate-400 block font-semibold ltr-isolate">(بدل ~${formatLocalPrice(totalUsd, false)})</span>
-              </div>
-            </div>
-
-            ${nextTier ? `
-              <div class="text-[11px] bg-white/80 dark:bg-slate-900/60 p-2 rounded-lg border border-amber-200/80 dark:border-amber-900/40 text-amber-900 dark:text-amber-200 flex items-center justify-between gap-2 flex-wrap">
-                <span>🚀 المستوى التالي: وفر <strong>$${nextTier.discountUsd}</strong> بكود <strong>${nextTier.code}</strong></span>
-                <span class="font-black text-emerald-700 dark:text-emerald-400">أضف +~${formatLocalPrice(nextTier.minUsd - totalUsd, false)}</span>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      } else {
-        const firstTier = ALIEXPRESS_COUPONS[0];
-        const diff = Math.max(0, firstTier.minUsd - totalUsd);
-
-        body.innerHTML = `
-          <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-2">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <span class="text-[11px] font-extrabold text-slate-600 dark:text-slate-400 block">أقرب كود تخفيض (للطلبيات من $${firstTier.minUsd} فما فوق):</span>
-                <div class="flex items-center gap-2 mt-1 flex-wrap">
-                  <span class="font-mono text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white tracking-wider select-all">${firstTier.code}</span>
-                  <span class="text-xs font-bold text-slate-600 dark:text-slate-400">خصم <span class="ltr-isolate">~${formatLocalPrice(firstTier.discountUsd, false)}</span> <span class="ltr-isolate" dir="ltr">(-$${firstTier.discountUsd})</span></span>
-                </div>
-              </div>
-              <button type="button" onclick="copyCouponCode('${firstTier.code}', this)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-black text-xs transition cursor-pointer shadow-xs">
-                <span>📋 نسخ الكود</span>
-              </button>
-            </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-              ${totalUsd > 0
-                ? `متبقي إضافة قطع بقيمة <strong>~${formatLocalPrice(diff, false)}</strong> لتفعيل هذا الخصم تلقائياً.`
-                : `اختر قطع تجميعتك من القائمة وسيتم احتساب وتفعيل أعلى كوبون مؤهل لمجموع طلبك تلقائياً.`}
-            </p>
-          </div>
-        `;
-      }
-    }
-
-    function copyCouponCode(code, btn) {
-      const showSuccess = () => {
-        if (!btn) return;
-        const origHtml = btn.innerHTML;
-        btn.innerHTML = `<span>تم النسخ! ✓</span>`;
-        btn.classList.add('bg-emerald-600', 'text-white');
-        setTimeout(() => {
-          btn.innerHTML = origHtml;
-          btn.classList.remove('bg-emerald-600', 'text-white');
-        }, 2000);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(showSuccess).catch(() => {
-          fallbackCopyText(code);
-          showSuccess();
-        });
-      } else {
-        fallbackCopyText(code);
-        showSuccess();
-      }
-    }
-
-    function fallbackCopyText(text) {
-      const el = document.createElement('textarea');
-      el.value = text;
-      el.style.position = 'fixed';
-      el.style.left = '-9999px';
-      document.body.appendChild(el);
-      el.select();
-      try { document.execCommand('copy'); } catch(e) {}
-      document.body.removeChild(el);
-    }
-
-    window.copyCouponCode = copyCouponCode;
-
-    updateSmartCoupons(0);
 
     initApp();
   </script>
