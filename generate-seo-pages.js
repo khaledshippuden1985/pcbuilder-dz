@@ -804,7 +804,7 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
               <option value="SAR" data-rate="3.75" data-symbol="ر.س">🇸🇦 ريال سعودي (SAR)</option>
               <option value="AED" data-rate="3.67" data-symbol="د.إ">🇦🇪 درهم إماراتي (AED)</option>
               <option value="KWD" data-rate="0.31" data-symbol="د.ك">🇰🇼 دينار كويتي (KWD)</option>
-              <option value="DZD" data-rate="245" data-symbol="د.ج">🇩🇿 دينار جزائري (DZD)</option>
+              <option value="DZD" data-rate="255" data-symbol="د.ج">🇩🇿 دينار جزائري (DZD)</option>
             </select>
           </div>
 
@@ -1176,9 +1176,9 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
             </div>
           </div>
           <div class="shrink-0 w-full md:w-auto text-center">
-            <a href="https://t.me/pcbuilder_ar" target="_blank" rel="noopener noreferrer"
+            <a href="https://t.me/pcbuilder_ar_deals" target="_blank" rel="noopener noreferrer"
                class="inline-flex items-center justify-center gap-2.5 w-full md:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-sm transition shadow-lg">
-              <span>انضم الآن إلى t.me/pcbuilder_ar ↗</span>
+              <span>انضم الآن إلى t.me/pcbuilder_ar_deals ↗</span>
             </a>
           </div>
         </div>
@@ -1206,7 +1206,7 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
             <span>•</span>
             <a href="../legal.html" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition font-bold">الخصوصية والشروط</a>
             <span>•</span>
-            <a href="https://t.me/pcbuilder_ar" target="_blank" rel="noopener noreferrer" class="hover:text-sky-500 transition font-bold">تيليجرام</a>
+            <a href="https://t.me/pcbuilder_ar_deals" target="_blank" rel="noopener noreferrer" class="hover:text-sky-500 transition font-bold">تيليجرام</a>
           </div>
         </div>
       </div>

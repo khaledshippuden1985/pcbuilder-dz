@@ -328,7 +328,7 @@
       "type": "DDR4",
       "capacity_gb": 8,
       "tdp": 5,
-      "price_usd": 18,
+      "price_usd": 43,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=8GB%20DDR4%203200MHz%20Desktop%20RAM"
     },
     {
@@ -337,7 +337,7 @@
       "type": "DDR4",
       "capacity_gb": 16,
       "tdp": 10,
-      "price_usd": 36,
+      "price_usd": 86,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=16GB%20DDR4%203200MHz%20Desktop%20RAM"
     },
     {
@@ -346,7 +346,7 @@
       "type": "DDR4",
       "capacity_gb": 32,
       "tdp": 15,
-      "price_usd": 65,
+      "price_usd": 155,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=32GB%20DDR4%203200MHz%20Desktop%20RAM"
     },
     {
@@ -355,7 +355,7 @@
       "type": "DDR5",
       "capacity_gb": 16,
       "tdp": 10,
-      "price_usd": 55,
+      "price_usd": 115,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=16GB%20DDR5%205600MHz%20Desktop%20RAM"
     },
     {
@@ -364,7 +364,7 @@
       "type": "DDR5",
       "capacity_gb": 32,
       "tdp": 15,
-      "price_usd": 95,
+      "price_usd": 195,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=32GB%20DDR5%206000MHz%20CL30"
     },
     {
@@ -373,7 +373,7 @@
       "type": "DDR5",
       "capacity_gb": 64,
       "tdp": 20,
-      "price_usd": 185,
+      "price_usd": 370,
       "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=64GB%20DDR5%206000MHz"
     }
   ],
