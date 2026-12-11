@@ -505,9 +505,21 @@ function resolveAndValidateBuild(cfg, db, gamesCatalog, coupons) {
     throw new Error(`Compatibility error in build "${cfg.slug}":\n - ${errors.join('\n - ')}`);
   }
 
-  const totalUsd = cpu.price_usd + cooler.price_usd + mb.price_usd + ram.price_usd + gpu.price_usd + storage.price_usd + psu.price_usd;
   const effectiveGpuScore = gpu.id === 'none' ? cpu.igpu_score : gpu.score;
   const gamingIndex = (effectiveGpuScore * 0.8) + (cpu.score * 0.2);
+
+  let tierLabel = 'اقتصادية';
+  let tierColorClass = 'text-emerald-700 dark:text-emerald-400';
+  if (ram.capacity_gb >= 64 && cpu.score >= 95 && effectiveGpuScore >= 92) {
+    tierLabel = 'محطة عمل ومونتاج';
+    tierColorClass = 'text-amber-700 dark:text-amber-400';
+  } else if (effectiveGpuScore >= 90 && cpu.score >= 90) {
+    tierLabel = 'احترافية (High-End)';
+    tierColorClass = 'text-purple-700 dark:text-purple-400';
+  } else if (effectiveGpuScore >= 76 || (cpu.score >= 84 && effectiveGpuScore >= 72)) {
+    tierLabel = 'متوسطة (Sweet Spot)';
+    tierColorClass = 'text-sky-700 dark:text-sky-400';
+  }
 
   // Bottleneck assessment matching index.html
   let bottleneckTitle = 'معالج مدمج (iGPU)';
@@ -547,12 +559,6 @@ function resolveAndValidateBuild(cfg, db, gamesCatalog, coupons) {
     return { ...g, fps, isUnderperforming };
   });
 
-  // Eligible coupon
-  const eligibleCoupons = coupons.filter(c => totalUsd >= c.minUsd);
-  const bestCoupon = eligibleCoupons.length > 0
-    ? eligibleCoupons.reduce((max, c) => (c.discountUsd > max.discountUsd ? c : max), eligibleCoupons[0])
-    : null;
-
   // Direct Auto-Builder URL query params (matches loadFromURL() in index.html)
   const builderParams = new URLSearchParams({
     cpu: cpu.id,
@@ -571,7 +577,8 @@ function resolveAndValidateBuild(cfg, db, gamesCatalog, coupons) {
     parts: { cpu, cooler, mb, ram, gpu, storage, psu },
     totalTdp,
     safeMinWatts,
-    totalUsd,
+    tierLabel,
+    tierColorClass,
     effectiveGpuScore,
     gamingIndex,
     bottleneckTitle,
@@ -583,7 +590,6 @@ function resolveAndValidateBuild(cfg, db, gamesCatalog, coupons) {
     codeLabel,
     monitorTierKey,
     gameFps,
-    bestCoupon,
     builderRelativeUrl,
     builderAbsoluteUrl
   };
@@ -602,8 +608,9 @@ function esc(str) {
 }
 
 function amazonSearchUrl(partName) {
-  const query = encodeURIComponent(partName.split('(')[0].trim());
-  return `https://www.amazon.sa/s?k=${query}&tag=pcbuilder-21`;
+  const cleaned = partName.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim() || partName;
+  const query = encodeURIComponent(cleaned);
+  return `https://www.amazon.sa/s?k=${query}&tag=YOUR_SA_TAG`;
 }
 
 function getFpsColorClass(fps, isUnderperforming) {
@@ -631,9 +638,15 @@ function getFpsBadge(fps, isUnderperforming) {
 // 5. Render Single SEO Build Article HTML Page
 // ============================================================================
 function renderBuildHtml(build, allBuilds, monitorCatalog) {
-  const { cfg, parts, totalTdp, safeMinWatts, totalUsd, bottleneckTitle, bottleneckDesc, bottleneckClass, editScore, editLabel, codeScore, codeLabel, monitorTierKey, gameFps, bestCoupon, builderRelativeUrl } = build;
+  const { cfg, parts, totalTdp, safeMinWatts, tierLabel, tierColorClass, bottleneckTitle, bottleneckDesc, bottleneckClass, editScore, editLabel, codeScore, codeLabel, monitorTierKey, gameFps, builderRelativeUrl } = build;
   const pageUrl = `${SITE_BASE_URL}/builds/${cfg.slug}.html`;
   const monGroup = monitorCatalog[monitorTierKey] || monitorCatalog.entry;
+  const tierNameMap = { budget: 'اقتصادية', mid: 'متوسطة', high: 'احترافية' };
+  const tierStyleMap = {
+    budget: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300',
+    mid: 'bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300',
+    high: 'bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300'
+  };
 
   const partRows = [
     {
@@ -695,7 +708,7 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
   }
 
   const encodedPageUrl = encodeURIComponent(pageUrl);
-  const encodedShareText = encodeURIComponent(`${cfg.title} — السعر التقريبي ~${totalUsd}$ | مُجمّع الحواسيب الذكي`);
+  const encodedShareText = encodeURIComponent(`${cfg.title} (${tierLabel}) | مُجمّع الحواسيب الذكي`);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -790,25 +803,14 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
           </p>
         </div>
 
-        <!-- Controls & Currency Switcher -->
-        <div class="flex flex-wrap items-center gap-3 bg-slate-950/60 backdrop-blur-md p-3 rounded-2xl border border-slate-700/80">
+        <!-- Controls -->
+        <div class="grid grid-cols-2 gap-2.5 w-full lg:w-auto bg-slate-950/60 backdrop-blur-md p-2.5 rounded-2xl border border-slate-700/80 shrink-0">
           <a href="${esc(builderRelativeUrl)}"
-             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition shadow-xs">
-            <span>🛠️ فتح في المجمّع الذكي</span>
+             class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition shadow-xs whitespace-nowrap">
+            <span>🛠️ فتح في المجمّع</span>
           </a>
 
-          <div class="flex items-center gap-2">
-            <label for="currency-select" class="text-xs font-bold text-slate-300">العملة:</label>
-            <select id="currency-select" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-extrabold text-emerald-400 focus:outline-none">
-              <option value="USD" data-rate="1" data-symbol="$" selected>🇺🇸 دولار (USD)</option>
-              <option value="SAR" data-rate="3.75" data-symbol="ر.س">🇸🇦 ريال سعودي (SAR)</option>
-              <option value="AED" data-rate="3.67" data-symbol="د.إ">🇦🇪 درهم إماراتي (AED)</option>
-              <option value="KWD" data-rate="0.31" data-symbol="د.ك">🇰🇼 دينار كويتي (KWD)</option>
-              <option value="DZD" data-rate="255" data-symbol="د.ج">🇩🇿 دينار جزائري (DZD)</option>
-            </select>
-          </div>
-
-          <button id="btn-theme-toggle" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-200 transition cursor-pointer">
+          <button id="btn-theme-toggle" type="button" class="inline-flex items-center justify-center bg-slate-800 hover:bg-slate-700 border border-slate-600 px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-200 transition cursor-pointer whitespace-nowrap">
             🌙 وضع داكن
           </button>
         </div>
@@ -846,8 +848,8 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
       <section class="bg-white/95 dark:bg-slate-800/95 p-5 sm:p-8 rounded-3xl border border-slate-300/80 dark:border-slate-700 shadow-sm space-y-6">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-700/50">
-            <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400 block">التكلفة الإجمالية التقديرية</span>
-            <span data-usd="${totalUsd}" class="price-dyn text-xl sm:text-2xl font-black text-emerald-700 dark:text-emerald-400 mt-1 block">~${totalUsd.toLocaleString('en-US')}$</span>
+            <span class="text-[11px] font-bold text-slate-600 dark:text-slate-400 block">فئة الأداء المستهدفة</span>
+            <span class="text-base sm:text-lg font-black ${tierColorClass} mt-1 block">${esc(tierLabel)}</span>
             <span class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">(شامل جميع القطع الـ 7)</span>
           </div>
 
@@ -877,7 +879,7 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
               🛠️ جرّب هذه التجميعة أو عدّل قطعها مباشرة في المجمّع الذكي
             </h2>
             <p class="text-xs text-slate-600 dark:text-slate-300">
-              سيتم تعبئة جميع القطع الـ 7 تلقائياً في الأداة لحساب الأسعار بعملتك المحلية وتجربة الترقية وتصدير بطاقة PNG.
+              سيتم تعبئة جميع القطع الـ 7 تلقائياً في الأداة لاختبار الفريمات وتجربة الترقية وتصدير بطاقة PNG والتحقق من التوفر في بلدك.
             </p>
           </div>
           <a href="${esc(builderRelativeUrl)}"
@@ -926,7 +928,7 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700 pb-4">
           <div>
             <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-              1. جدول قطع التجميعة والأسعار التقديرية (7 مكونات متوافقة)
+              1. جدول قطع التجميعة والمواصفات (7 مكونات متوافقة)
             </h2>
             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
               جميع القطع مأخوذة مباشرة من قاعدة بيانات الموقع ومفحوصة التوافق من حيث المقبس والرام والطاقة والتبريد.
@@ -944,8 +946,8 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
                 <th class="p-3 rounded-r-xl font-black">المكوّن</th>
                 <th class="p-3 font-black">القطعة المختارة</th>
                 <th class="p-3 font-black">المواصفات التقنية</th>
-                <th class="p-3 font-black">السعر التقديري</th>
-                <th class="p-3 rounded-l-xl font-black text-center">روابط الشراء</th>
+                <th class="p-3 font-black">الفئة</th>
+                <th class="p-3 rounded-l-xl font-black text-center">التحقق من التوفر</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
@@ -960,18 +962,14 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
                 <td class="p-3 text-xs font-semibold text-slate-600 dark:text-slate-400">
                   ${esc(row.spec)}
                 </td>
-                <td class="p-3 font-black text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
-                  <span data-usd="${row.part.price_usd}" class="price-dyn">${row.part.price_usd === 0 ? 'مشمول (0$)' : `~${row.part.price_usd}$`}</span>
+                <td class="p-3 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-black ${tierStyleMap[row.part.tier] || tierStyleMap.mid}">${tierNameMap[row.part.tier] || 'متوسطة'}</span>
                 </td>
                 <td class="p-3">
-                  <div class="flex items-center justify-center gap-1.5">
-                    <a href="${esc(amazonSearchUrl(row.part.name))}" target="_blank" rel="noopener noreferrer"
-                       class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] transition whitespace-nowrap">
-                      Amazon ↗
-                    </a>
-                    <a href="${esc(row.part.affiliate_url)}" target="_blank" rel="noopener noreferrer"
-                       class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[11px] transition whitespace-nowrap">
-                      AliExpress ↗
+                  <div class="geo-part-links flex items-center justify-center gap-1.5" data-query="${esc(row.part.name.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim() || row.part.name)}">
+                    <a href="${esc(amazonSearchUrl(row.part.name))}" target="_blank" rel="nofollow sponsored noopener"
+                       class="px-2.5 py-1.5 rounded-lg bg-emerald-600/10 hover:bg-emerald-600 text-emerald-800 dark:text-emerald-300 hover:text-white border border-emerald-500/40 font-extrabold text-[11px] transition whitespace-nowrap">
+                      تحقق من السعر ↗
                     </a>
                   </div>
                 </td>
@@ -980,10 +978,10 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
             <tfoot>
               <tr class="bg-emerald-50/90 dark:bg-emerald-950/40 border-t-2 border-emerald-500/40">
                 <td colspan="3" class="p-3.5 font-black text-slate-900 dark:text-white rounded-r-xl">
-                  الإجمالي التقديري للتجميعة المتكاملة
+                  تصنيف الأداء الإجمالي للتجميعة
                 </td>
-                <td class="p-3.5 font-black text-lg text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
-                  <span data-usd="${totalUsd}" class="price-dyn">~${totalUsd.toLocaleString('en-US')}$</span>
+                <td class="p-3.5 font-black text-sm ${tierColorClass} whitespace-nowrap">
+                  ${esc(tierLabel)}
                 </td>
                 <td class="p-3.5 text-center rounded-l-xl">
                   <a href="${esc(builderRelativeUrl)}" class="inline-block px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs transition">
@@ -994,19 +992,6 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
             </tfoot>
           </table>
         </div>
-
-        ${bestCoupon ? `
-        <div class="p-4 rounded-2xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-500/40 flex flex-wrap items-center justify-between gap-3">
-          <div class="space-y-0.5">
-            <span class="text-xs font-black text-amber-800 dark:text-amber-300 block">🎟️ كود خصم AliExpress المؤهل لهذه التجميعة:</span>
-            <p class="text-xs text-slate-700 dark:text-slate-300">
-              استخدم الكود <span class="font-mono font-black px-2 py-0.5 rounded bg-amber-400 text-slate-950 select-all">${esc(bestCoupon.code)}</span> لتوفير <strong class="text-emerald-700 dark:text-emerald-400"><span data-usd="${bestCoupon.discountUsd}" class="price-dyn">~$${bestCoupon.discountUsd}</span></strong> (الصافي التقديري: <strong class="text-emerald-700 dark:text-emerald-400"><span data-usd="${Math.max(0, totalUsd - bestCoupon.discountUsd)}" class="price-dyn">~${Math.max(0, totalUsd - bestCoupon.discountUsd)}$</span></strong>).
-            </p>
-          </div>
-          <button type="button" onclick="copyCoupon('${esc(bestCoupon.code)}', this)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 text-white text-xs font-black transition cursor-pointer">
-            📋 نسخ الكود (${esc(bestCoupon.code)})
-          </button>
-        </div>` : ''}
       </section>
 
       <!-- FPS ESTIMATION SECTION FOR ALL SITE GAMES -->
@@ -1140,7 +1125,7 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
           <a href="${esc(rel.cfg.slug)}.html" class="group block p-4 rounded-2xl bg-white/95 dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 hover:border-emerald-500 transition shadow-xs">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="text-[11px] font-extrabold text-emerald-700 dark:text-emerald-400">${rel.cfg.badgeEmoji} ${esc(rel.cfg.category)}</span>
-              <span data-usd="${rel.totalUsd}" class="price-dyn text-xs font-black text-slate-900 dark:text-white">~${rel.totalUsd}$</span>
+              <span class="text-[11px] font-black ${rel.tierColorClass}">${esc(rel.cfg.targetRes)}</span>
             </div>
             <h3 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition leading-snug">
               ${esc(rel.cfg.title)}
@@ -1191,7 +1176,7 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
             <span>⚖️ إفصاح التسويق بالعمولة والشفافية:</span>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
-            بصفتنا شركاء في برامج التسويق بالعمولة (Amazon Associates و AliExpress)، قد نحصل على عمولة من عمليات الشراء المؤهلة عبر الروابط الموجودة في الموقع دون أي تكلفة إضافية عليك.
+            بصفتنا شركاء في برامج التسويق بالعمولة، بعض الروابط قد تمنحنا عمولة بسيطة دون أي تكلفة إضافية عليك لدعم استمرارية المنصة مجاناً.
           </p>
         </div>
 
@@ -1232,37 +1217,55 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
       });
     }
 
-    // Currency Converter
-    const currencySelect = document.getElementById('currency-select');
-    function updatePrices() {
-      if (!currencySelect) return;
-      const opt = currencySelect.options[currencySelect.selectedIndex];
-      const code = currencySelect.value;
-      const rate = parseFloat(opt.getAttribute('data-rate')) || 1;
-      const symbol = opt.getAttribute('data-symbol') || '$';
+    // Smart Geo-Affiliate Routing
+    const AFFILIATE_CONFIG = {
+      YOUR_SA_TAG: 'YOUR_SA_TAG',
+      YOUR_AE_TAG: 'YOUR_AE_TAG',
+      YOUR_EG_TAG: 'YOUR_EG_TAG',
+      YOUR_US_TAG: 'YOUR_US_TAG',
+      ADMITAD_BASE_URL: ''
+    };
 
-      document.querySelectorAll('.price-dyn').forEach(el => {
-        const usd = parseFloat(el.getAttribute('data-usd'));
-        if (isNaN(usd)) return;
-        if (usd === 0) {
-          el.textContent = code === 'USD' ? 'مشمول (0$)' : 'مشمول (0 ' + symbol + ')';
-          return;
-        }
-        if (code === 'USD') {
-          el.textContent = '~' + Math.round(usd).toLocaleString('en-US') + '$';
-        } else {
-          el.textContent = '~' + Math.round(usd * rate).toLocaleString('en-US') + ' ' + symbol;
-        }
-      });
+    function detectUserMarket() {
+      const override = localStorage.getItem('pcbuilder_market_override');
+      if (override && override !== 'AUTO') return override;
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (tz === 'Asia/Riyadh') return 'SA';
+        if (tz === 'Asia/Dubai') return 'AE';
+        if (tz === 'Africa/Cairo') return 'EG';
+        if (tz === 'Africa/Algiers') return 'DZ';
+        if (tz === 'Africa/Casablanca') return 'MA';
+        if (tz === 'Africa/Tunis') return 'TN';
+      } catch (e) {}
+      return 'GLOBAL';
+    }
 
-      const amzDomain = code === 'AED' ? 'amazon.ae' : 'amazon.sa';
-      document.querySelectorAll('a[href*="amazon."]').forEach(link => {
-        link.href = link.href.replace(/amazon\\.(sa|ae)/, amzDomain);
+    function applyGeoLinks() {
+      const market = detectUserMarket();
+      document.querySelectorAll('.geo-part-links').forEach(box => {
+        const q = encodeURIComponent(box.getAttribute('data-query') || '');
+        let primary = { label: 'تحقق في AliExpress ↗', url: 'https://www.aliexpress.com/wholesale?SearchText=' + q };
+        let secondary = { label: 'Amazon العالمي ↗', url: 'https://www.amazon.com/s?k=' + q + '&tag=' + encodeURIComponent(AFFILIATE_CONFIG.YOUR_US_TAG) };
+        if (AFFILIATE_CONFIG.ADMITAD_BASE_URL) {
+          primary.url = AFFILIATE_CONFIG.ADMITAD_BASE_URL + encodeURIComponent(primary.url);
+        }
+        if (market === 'SA') {
+          primary = { label: 'Amazon.sa ↗', url: 'https://www.amazon.sa/s?k=' + q + '&tag=' + encodeURIComponent(AFFILIATE_CONFIG.YOUR_SA_TAG) };
+          secondary = { label: 'Noon السعودية ↗', url: 'https://www.noon.com/saudi-ar/search/?q=' + q };
+        } else if (market === 'AE') {
+          primary = { label: 'Amazon.ae ↗', url: 'https://www.amazon.ae/s?k=' + q + '&tag=' + encodeURIComponent(AFFILIATE_CONFIG.YOUR_AE_TAG) };
+          secondary = { label: 'Microless ↗', url: 'https://uae.microless.com/search/?q=' + q };
+        } else if (market === 'EG') {
+          primary = { label: 'Amazon.eg ↗', url: 'https://www.amazon.eg/s?k=' + q + '&tag=' + encodeURIComponent(AFFILIATE_CONFIG.YOUR_EG_TAG) };
+          secondary = { label: 'Noon مصر ↗', url: 'https://www.noon.com/egypt-ar/search/?q=' + q };
+        }
+        box.innerHTML =
+          '<a href="' + primary.url + '" target="_blank" rel="nofollow sponsored noopener" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/10 hover:bg-emerald-600 text-emerald-800 dark:text-emerald-300 hover:text-white border border-emerald-500/40 font-extrabold text-[11px] transition whitespace-nowrap">' + primary.label + '</a>' +
+          '<a href="' + secondary.url + '" target="_blank" rel="nofollow sponsored noopener" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 font-bold text-[11px] transition whitespace-nowrap">' + secondary.label + '</a>';
       });
     }
-    if (currencySelect) {
-      currencySelect.addEventListener('change', updatePrices);
-    }
+    applyGeoLinks();
 
     // Copy & Share Helpers
     function copyTextWithFeedback(text, btn) {

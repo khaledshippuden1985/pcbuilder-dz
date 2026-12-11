@@ -4,211 +4,211 @@
       "id": "r5_3600",
       "name": "AMD Ryzen 5 3600",
       "socket": "AM4",
+      "cores": "6C/12T",
       "tdp": 65,
       "score": 66,
       "igpu_score": 0,
-      "price_usd": 68,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%203600"
+      "tier": "budget"
     },
     {
       "id": "r5_5500",
       "name": "AMD Ryzen 5 5500",
       "socket": "AM4",
+      "cores": "6C/12T",
       "tdp": 65,
       "score": 73,
       "igpu_score": 0,
-      "price_usd": 78,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%205500"
+      "tier": "budget"
     },
     {
       "id": "r5_5600g",
       "name": "AMD Ryzen 5 5600G (Vega 7)",
       "socket": "AM4",
+      "cores": "6C/12T",
       "tdp": 65,
       "score": 71,
       "igpu_score": 28,
-      "price_usd": 108,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%205600G"
+      "tier": "budget"
     },
     {
       "id": "r5_5600gt",
       "name": "AMD Ryzen 5 5600GT (Vega 7)",
       "socket": "AM4",
+      "cores": "6C/12T",
       "tdp": 65,
       "score": 74,
       "igpu_score": 30,
-      "price_usd": 108,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%205600GT"
+      "tier": "budget"
     },
     {
       "id": "r5_5600",
       "name": "AMD Ryzen 5 5600",
       "socket": "AM4",
+      "cores": "6C/12T",
       "tdp": 65,
       "score": 82,
       "igpu_score": 0,
-      "price_usd": 92,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%205600"
+      "tier": "budget"
     },
     {
       "id": "r7_5700x",
       "name": "AMD Ryzen 7 5700X",
       "socket": "AM4",
+      "cores": "8C/16T",
       "tdp": 65,
       "score": 88,
       "igpu_score": 0,
-      "price_usd": 124,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%207%205700X"
+      "tier": "mid"
     },
     {
       "id": "r7_5700x3d",
       "name": "AMD Ryzen 7 5700X3D",
       "socket": "AM4",
+      "cores": "8C/16T",
       "tdp": 105,
       "score": 95,
       "igpu_score": 0,
-      "price_usd": 185,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%207%205700X3D"
+      "tier": "mid"
     },
     {
       "id": "r5_7500f",
       "name": "AMD Ryzen 5 7500F (AM5)",
       "socket": "AM5",
+      "cores": "6C/12T",
       "tdp": 65,
       "score": 90,
       "igpu_score": 0,
-      "price_usd": 102,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%207500F"
+      "tier": "mid"
     },
     {
       "id": "r5_7600x",
       "name": "AMD Ryzen 5 7600X (AM5)",
       "socket": "AM5",
+      "cores": "6C/12T",
       "tdp": 105,
       "score": 92,
       "igpu_score": 18,
-      "price_usd": 138,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%207600X"
+      "tier": "mid"
     },
     {
       "id": "r5_9600x",
       "name": "AMD Ryzen 5 9600X (AM5 Zen 5)",
       "socket": "AM5",
+      "cores": "6C/12T",
       "tdp": 65,
       "score": 94,
       "igpu_score": 20,
-      "price_usd": 225,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%205%209600X"
+      "tier": "mid"
     },
     {
       "id": "r7_9700x",
       "name": "AMD Ryzen 7 9700X (AM5 Zen 5)",
       "socket": "AM5",
+      "cores": "8C/16T",
       "tdp": 65,
       "score": 96,
       "igpu_score": 20,
-      "price_usd": 310,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%207%209700X"
+      "tier": "high"
     },
     {
       "id": "r7_7800x3d",
       "name": "AMD Ryzen 7 7800X3D (AM5)",
       "socket": "AM5",
+      "cores": "8C/16T",
       "tdp": 120,
       "score": 98,
       "igpu_score": 18,
-      "price_usd": 255,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%207%207800X3D"
+      "tier": "high"
     },
     {
       "id": "r7_9800x3d",
       "name": "AMD Ryzen 7 9800X3D (AM5 Gaming King)",
       "socket": "AM5",
+      "cores": "8C/16T",
       "tdp": 120,
       "score": 100,
       "igpu_score": 20,
-      "price_usd": 475,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%207%209800X3D"
+      "tier": "high"
     },
     {
       "id": "i3_12100f",
       "name": "Intel Core i3-12100F",
       "socket": "LGA1700",
+      "cores": "4C/8T",
       "tdp": 58,
       "score": 72,
       "igpu_score": 0,
-      "price_usd": 72,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Intel%20Core%20i3-12100F"
+      "tier": "budget"
     },
     {
       "id": "i3_14100f",
       "name": "Intel Core i3-14100F",
       "socket": "LGA1700",
+      "cores": "4C/8T",
       "tdp": 58,
       "score": 76,
       "igpu_score": 0,
-      "price_usd": 92,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Intel%20Core%20i3-14100F"
+      "tier": "budget"
     },
     {
       "id": "i5_12400f",
       "name": "Intel Core i5-12400F",
       "socket": "LGA1700",
+      "cores": "6C/12T",
       "tdp": 65,
       "score": 84,
       "igpu_score": 0,
-      "price_usd": 102,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Intel%20Core%20i5-12400F"
+      "tier": "mid"
     },
     {
       "id": "i5_13400f",
       "name": "Intel Core i5-13400F",
       "socket": "LGA1700",
+      "cores": "10C/16T",
       "tdp": 65,
       "score": 88,
       "igpu_score": 0,
-      "price_usd": 145,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Intel%20Core%20i5-13400F"
+      "tier": "mid"
     },
     {
       "id": "i5_14600kf",
       "name": "Intel Core i5-14600KF",
       "socket": "LGA1700",
+      "cores": "14C/20T",
       "tdp": 125,
       "score": 95,
       "igpu_score": 0,
-      "price_usd": 225,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Intel%20Core%20i5-14600KF"
+      "tier": "mid"
     },
     {
       "id": "i7_14700kf",
       "name": "Intel Core i7-14700KF",
       "socket": "LGA1700",
+      "cores": "20C/28T",
       "tdp": 180,
       "score": 97,
       "igpu_score": 0,
-      "price_usd": 335,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Intel%20Core%20i7-14700KF"
+      "tier": "high"
     },
     {
       "id": "ultra5_245k",
       "name": "Intel Core Ultra 5 245K (LGA1851)",
       "socket": "LGA1851",
+      "cores": "14C/14T",
       "tdp": 125,
       "score": 94,
       "igpu_score": 24,
-      "price_usd": 265,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Intel%20Core%20Ultra%205%20245K"
+      "tier": "mid"
     },
     {
       "id": "ultra7_265k",
       "name": "Intel Core Ultra 7 265K (LGA1851)",
       "socket": "LGA1851",
+      "cores": "20C/20T",
       "tdp": 125,
       "score": 98,
       "igpu_score": 26,
-      "price_usd": 365,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Intel%20Core%20Ultra%207%20265K"
+      "tier": "high"
     }
   ],
   "motherboards": [
@@ -218,8 +218,7 @@
       "socket": "AM4",
       "ram_type": "DDR4",
       "tdp": 20,
-      "price_usd": 62,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20A520M-A%20PRO"
+      "tier": "budget"
     },
     {
       "id": "b450m_k",
@@ -227,8 +226,7 @@
       "socket": "AM4",
       "ram_type": "DDR4",
       "tdp": 20,
-      "price_usd": 72,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Gigabyte%20B450M%20K"
+      "tier": "budget"
     },
     {
       "id": "b550m_ds3h",
@@ -236,8 +234,7 @@
       "socket": "AM4",
       "ram_type": "DDR4",
       "tdp": 25,
-      "price_usd": 95,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Gigabyte%20B550M%20DS3H%20AC"
+      "tier": "mid"
     },
     {
       "id": "b550m_pro_vdh",
@@ -245,8 +242,7 @@
       "socket": "AM4",
       "ram_type": "DDR4",
       "tdp": 25,
-      "price_usd": 99,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20B550M%20PRO-VDH%20WiFi"
+      "tier": "mid"
     },
     {
       "id": "a620m_hdv",
@@ -254,8 +250,7 @@
       "socket": "AM5",
       "ram_type": "DDR5",
       "tdp": 25,
-      "price_usd": 88,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=ASRock%20A620M-HDV"
+      "tier": "budget"
     },
     {
       "id": "b650m_gaming_wifi",
@@ -263,8 +258,7 @@
       "socket": "AM5",
       "ram_type": "DDR5",
       "tdp": 35,
-      "price_usd": 118,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20B650M%20GAMING%20PLUS%20WIFI"
+      "tier": "mid"
     },
     {
       "id": "b850_tomahawk_wifi",
@@ -272,8 +266,7 @@
       "socket": "AM5",
       "ram_type": "DDR5",
       "tdp": 40,
-      "price_usd": 210,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20MAG%20B850%20TOMAHAWK"
+      "tier": "high"
     },
     {
       "id": "h610m_e",
@@ -281,8 +274,7 @@
       "socket": "LGA1700",
       "ram_type": "DDR4",
       "tdp": 20,
-      "price_usd": 68,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20PRO%20H610M-E"
+      "tier": "budget"
     },
     {
       "id": "b760m_k_d4",
@@ -290,8 +282,7 @@
       "socket": "LGA1700",
       "ram_type": "DDR4",
       "tdp": 30,
-      "price_usd": 98,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=ASUS%20PRIME%20B760M-K%20D4"
+      "tier": "mid"
     },
     {
       "id": "b760m_a_wifi",
@@ -299,8 +290,7 @@
       "socket": "LGA1700",
       "ram_type": "DDR5",
       "tdp": 35,
-      "price_usd": 155,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20PRO%20B760M-A%20WIFI"
+      "tier": "mid"
     },
     {
       "id": "b860m_a_wifi",
@@ -308,8 +298,7 @@
       "socket": "LGA1851",
       "ram_type": "DDR5",
       "tdp": 35,
-      "price_usd": 165,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20PRO%20B860M-A%20WIFI"
+      "tier": "mid"
     },
     {
       "id": "z890_gaming_wifi",
@@ -317,8 +306,7 @@
       "socket": "LGA1851",
       "ram_type": "DDR5",
       "tdp": 45,
-      "price_usd": 245,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=ASUS%20TUF%20Z890-PLUS%20WIFI"
+      "tier": "high"
     }
   ],
   "rams": [
@@ -327,176 +315,176 @@
       "name": "8GB (1x8GB) DDR4 3200MHz",
       "type": "DDR4",
       "capacity_gb": 8,
+      "speed": "3200MHz",
       "tdp": 5,
-      "price_usd": 43,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=8GB%20DDR4%203200MHz%20Desktop%20RAM"
+      "tier": "budget"
     },
     {
       "id": "ram_16_d4",
       "name": "16GB (2x8GB) DDR4 3200MHz",
       "type": "DDR4",
       "capacity_gb": 16,
+      "speed": "3200MHz",
       "tdp": 10,
-      "price_usd": 86,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=16GB%20DDR4%203200MHz%20Desktop%20RAM"
+      "tier": "budget"
     },
     {
       "id": "ram_32_d4",
       "name": "32GB (2x16GB) DDR4 3200MHz",
       "type": "DDR4",
       "capacity_gb": 32,
+      "speed": "3200MHz",
       "tdp": 15,
-      "price_usd": 155,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=32GB%20DDR4%203200MHz%20Desktop%20RAM"
+      "tier": "mid"
     },
     {
       "id": "ram_16_d5",
       "name": "16GB (2x8GB) DDR5 5600MHz",
       "type": "DDR5",
       "capacity_gb": 16,
+      "speed": "5600MHz",
       "tdp": 10,
-      "price_usd": 115,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=16GB%20DDR5%205600MHz%20Desktop%20RAM"
+      "tier": "mid"
     },
     {
       "id": "ram_32_d5",
       "name": "32GB (2x16GB) DDR5 6000MHz CL30",
       "type": "DDR5",
       "capacity_gb": 32,
+      "speed": "6000MHz CL30",
       "tdp": 15,
-      "price_usd": 195,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=32GB%20DDR5%206000MHz%20CL30"
+      "tier": "mid"
     },
     {
       "id": "ram_64_d5",
       "name": "64GB (2x32GB) DDR5 6000MHz RGB",
       "type": "DDR5",
       "capacity_gb": 64,
+      "speed": "6000MHz",
       "tdp": 20,
-      "price_usd": 370,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=64GB%20DDR5%206000MHz"
+      "tier": "high"
     }
   ],
   "gpus": [
     {
       "id": "none",
       "name": "بدون كارت منفصل (معالج رسومي مدمج iGPU)",
+      "vram": "مدمج",
       "tdp": 0,
       "score": 0,
-      "price_usd": 0,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Ryzen%20APU%20iGPU"
+      "tier": "budget"
     },
     {
       "id": "rx580_8g",
       "name": "AMD Radeon RX 580 8GB",
+      "vram": "8GB",
       "tdp": 185,
       "score": 48,
-      "price_usd": 72,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RX%20580%208GB"
+      "tier": "budget"
     },
     {
       "id": "gtx1650_4g",
       "name": "NVIDIA GeForce GTX 1650 4GB",
+      "vram": "4GB",
       "tdp": 75,
       "score": 44,
-      "price_usd": 125,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=GTX%201650%204GB"
+      "tier": "budget"
     },
     {
       "id": "gtx1660_super",
       "name": "NVIDIA GeForce GTX 1660 Super 6GB",
+      "vram": "6GB",
       "tdp": 125,
       "score": 60,
-      "price_usd": 135,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=GTX%201660%20Super%206GB"
+      "tier": "budget"
     },
     {
       "id": "rx6600_8g",
       "name": "AMD Radeon RX 6600 8GB",
+      "vram": "8GB",
       "tdp": 132,
       "score": 72,
-      "price_usd": 190,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Radeon%20RX%206600%208GB"
+      "tier": "budget"
     },
     {
       "id": "rtx3060_12g",
       "name": "NVIDIA GeForce RTX 3060 12GB",
+      "vram": "12GB",
       "tdp": 170,
       "score": 76,
-      "price_usd": 240,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RTX%203060%2012GB"
+      "tier": "mid"
     },
     {
       "id": "arc_b580_12g",
       "name": "Intel Arc B580 12GB",
+      "vram": "12GB",
       "tdp": 190,
       "score": 83,
-      "price_usd": 255,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Intel%20Arc%20B580%2012GB"
+      "tier": "mid"
     },
     {
       "id": "rtx4060_8g",
       "name": "NVIDIA GeForce RTX 4060 8GB",
+      "vram": "8GB",
       "tdp": 115,
       "score": 80,
-      "price_usd": 295,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RTX%204060%208GB"
+      "tier": "mid"
     },
     {
       "id": "rtx5060_8g",
       "name": "NVIDIA GeForce RTX 5060 8GB",
+      "vram": "8GB",
       "tdp": 145,
       "score": 86,
-      "price_usd": 330,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RTX%205060%208GB"
+      "tier": "mid"
     },
     {
       "id": "rx7800xt_16g",
       "name": "AMD Radeon RX 7800 XT 16GB",
+      "vram": "16GB",
       "tdp": 263,
       "score": 90,
-      "price_usd": 470,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Radeon%20RX%207800%20XT%2016GB"
+      "tier": "high"
     },
     {
       "id": "rtx4070_super",
       "name": "NVIDIA GeForce RTX 4070 Super 12GB",
+      "vram": "12GB",
       "tdp": 220,
       "score": 92,
-      "price_usd": 585,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RTX%204070%20Super%2012GB"
+      "tier": "high"
     },
     {
       "id": "rx9070_xt_16g",
       "name": "AMD Radeon RX 9070 XT 16GB",
+      "vram": "16GB",
       "tdp": 304,
       "score": 96,
-      "price_usd": 610,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Radeon%20RX%209070%20XT%2016GB"
+      "tier": "high"
     },
     {
       "id": "rtx5070_12g",
       "name": "NVIDIA GeForce RTX 5070 12GB",
+      "vram": "12GB",
       "tdp": 250,
       "score": 95,
-      "price_usd": 560,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RTX%205070%2012GB"
+      "tier": "high"
     },
     {
       "id": "rtx5070_ti_16g",
       "name": "NVIDIA GeForce RTX 5070 Ti 16GB",
+      "vram": "16GB",
       "tdp": 300,
       "score": 98,
-      "price_usd": 760,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RTX%205070%20Ti%2016GB"
+      "tier": "high"
     },
     {
       "id": "rtx5080_16g",
       "name": "NVIDIA GeForce RTX 5080 16GB",
+      "vram": "16GB",
       "tdp": 360,
       "score": 100,
-      "price_usd": 999,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=RTX%205080%2016GB"
+      "tier": "high"
     }
   ],
   "storages": [
@@ -504,115 +492,115 @@
       "id": "hdd_1tb",
       "name": "1TB Seagate Barracuda / WD Blue 7200RPM HDD",
       "type": "HDD",
+      "speed": "7200RPM",
       "tdp": 6,
-      "price_usd": 38,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=1TB%203.5%20HDD%207200RPM"
+      "tier": "budget"
     },
     {
       "id": "hdd_2tb",
       "name": "2TB Seagate Barracuda / WD Blue 7200RPM HDD",
       "type": "HDD",
+      "speed": "7200RPM",
       "tdp": 7,
-      "price_usd": 55,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=2TB%203.5%20HDD%207200RPM"
+      "tier": "budget"
     },
     {
       "id": "sata_512",
       "name": "512GB 2.5\" SATA III SSD (Crucial / Kingston)",
       "type": "SATA_SSD",
+      "speed": "550MB/s",
       "tdp": 3,
-      "price_usd": 39,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=512GB%20SATA%20SSD%202.5"
+      "tier": "budget"
     },
     {
       "id": "sata_1tb",
       "name": "1TB 2.5\" SATA III SSD (Crucial / Kingston)",
       "type": "SATA_SSD",
+      "speed": "550MB/s",
       "tdp": 4,
-      "price_usd": 74,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=1TB%20SATA%20SSD%202.5"
+      "tier": "mid"
     },
     {
       "id": "nvme_256",
       "name": "256GB NVMe M.2 PCIe Gen3 SSD",
       "type": "NVMe",
+      "speed": "3500MB/s",
       "tdp": 4,
-      "price_usd": 30,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=256GB%20NVMe%20M.2%20SSD"
+      "tier": "budget"
     },
     {
       "id": "nvme_512",
       "name": "512GB NVMe M.2 PCIe Gen4 SSD",
       "type": "NVMe",
+      "speed": "5000MB/s",
       "tdp": 5,
-      "price_usd": 50,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=512GB%20NVMe%20M.2%20SSD"
+      "tier": "mid"
     },
     {
       "id": "combo_256_1tb",
       "name": "256GB NVMe SSD (للنظام) + 1TB HDD (للألعاب والملفات)",
       "type": "Combo",
+      "speed": "3500MB/s + 7200RPM",
       "tdp": 10,
-      "price_usd": 68,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=256GB%20NVMe%20SSD"
+      "tier": "budget"
     },
     {
       "id": "combo_512_2tb",
       "name": "512GB NVMe SSD (للنظام) + 2TB HDD (للألعاب والملفات)",
       "type": "Combo",
+      "speed": "5000MB/s + 7200RPM",
       "tdp": 12,
-      "price_usd": 105,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=512GB%20NVMe%20SSD"
+      "tier": "mid"
     },
     {
       "id": "nvme_1tb",
       "name": "1TB NVMe M.2 PCIe Gen4 SSD (7000MB/s)",
       "type": "NVMe",
+      "speed": "7000MB/s",
       "tdp": 7,
-      "price_usd": 89,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=1TB%20NVMe%20M.2%20PCIe%20Gen4%20SSD"
+      "tier": "mid"
     },
     {
       "id": "nvme_2tb",
       "name": "2TB Kingston KC3000 / Samsung 990 Pro Gen4",
       "type": "NVMe",
+      "speed": "7450MB/s",
       "tdp": 8,
-      "price_usd": 165,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=2TB%20NVMe%20PCIe%20Gen4%20SSD"
+      "tier": "high"
     }
   ],
   "coolers": [
     {
       "id": "stock_cooler",
       "name": "المبرد القياسي المرفق مع المعالج (Stock Cooler)",
+      "cooler_type": "مرفق",
       "max_tdp": 65,
       "tdp": 2,
-      "price_usd": 0,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=AMD%20Stock%20Cooler%20Wraith"
+      "tier": "budget"
     },
     {
       "id": "single_tower_argb",
       "name": "Thermalright Assassin X 120 Refined SE ARGB",
+      "cooler_type": "هوائي برج واحد",
       "max_tdp": 130,
       "tdp": 5,
-      "price_usd": 19,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Thermalright%20Assassin%20X%20120"
+      "tier": "budget"
     },
     {
       "id": "dual_tower_pro",
       "name": "Thermalright Peerless Assassin 120 SE (Dual Tower)",
+      "cooler_type": "هوائي مزدوج",
       "max_tdp": 220,
       "tdp": 8,
-      "price_usd": 36,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Thermalright%20Peerless%20Assassin%20120%20SE"
+      "tier": "mid"
     },
     {
       "id": "aio_360_liquid",
       "name": "Thermalright Frozen Notte 360mm ARGB Liquid AIO",
+      "cooler_type": "مائي 360mm",
       "max_tdp": 300,
       "tdp": 15,
-      "price_usd": 68,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Thermalright%20Frozen%20Notte%20360"
+      "tier": "high"
     }
   ],
   "psus": [
@@ -620,43 +608,43 @@
       "id": "psu_450w_bronze",
       "name": "Cooler Master MWE 450W 80+ Bronze",
       "wattage": 450,
-      "price_usd": 45,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=450W%2080%20Plus%20Bronze%20PSU"
+      "efficiency": "80+ Bronze",
+      "tier": "budget"
     },
     {
       "id": "psu_550w_bronze",
       "name": "Cooler Master MWE 550W 80+ Bronze",
       "wattage": 550,
-      "price_usd": 48,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=550W%2080%20Plus%20Bronze%20PSU"
+      "efficiency": "80+ Bronze",
+      "tier": "budget"
     },
     {
       "id": "psu_650w_bronze",
       "name": "MSI MAG A650BN 650W 80+ Bronze",
       "wattage": 650,
-      "price_usd": 60,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20MAG%20A650BN%20650W"
+      "efficiency": "80+ Bronze",
+      "tier": "mid"
     },
     {
       "id": "psu_750w_gold",
       "name": "Corsair RM750e 750W 80+ Gold ATX 3.1",
       "wattage": 750,
-      "price_usd": 98,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Corsair%20RM750e%20750W"
+      "efficiency": "80+ Gold",
+      "tier": "mid"
     },
     {
       "id": "psu_850w_gold",
       "name": "MSI MAG A850GL 850W 80+ Gold PCIe 5.1",
       "wattage": 850,
-      "price_usd": 118,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=MSI%20MAG%20A850GL%20850W"
+      "efficiency": "80+ Gold",
+      "tier": "high"
     },
     {
       "id": "psu_1000w_gold",
       "name": "Corsair RM1000e 1000W 80+ Gold ATX 3.1",
       "wattage": 1000,
-      "price_usd": 149,
-      "affiliate_url": "https://www.aliexpress.com/wholesale?SearchText=Corsair%20RM1000e%201000W"
+      "efficiency": "80+ Gold",
+      "tier": "high"
     }
   ]
 }
