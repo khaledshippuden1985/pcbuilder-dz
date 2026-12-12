@@ -29,13 +29,16 @@ SITE_BASE_URL = "https://pcbuilder-ar.pages.dev"
 TELEGRAM_URL = "https://t.me/pcbuilder_ar_deals"
 GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_MODELS_URL = f"{GEMINI_API_BASE}/models"
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash"
 GEMINI_ENDPOINT = f"{GEMINI_API_BASE}/models/{GEMINI_MODEL}:generateContent"
 PREFERRED_FLASH_MODELS = (
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
-    "gemini-1.5-flash",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash",
+    "gemini-3-flash-preview",
+    "gemini-flash-latest",
 )
+EXCLUDED_MODEL_TOKENS = ("embedding", "imagen", "veo", "tts", "audio", "vision")
 FALLBACK_PRO_MODEL = "gemini-pro-latest"
 
 AUTO_CARDS_START = "<!-- AUTO_BLOG_CARDS_START -->"
@@ -158,14 +161,18 @@ def _flash_sort_key(model_name: str) -> tuple[int, int, int, int, str]:
     is_non_text = int(
         any(tok in lower for tok in ("image", "tts", "audio", "robotics", "computer-use", "live"))
     )
-    if "2.5" in lower:
+    if "3.5" in lower:
         version_tier = 0
-    elif "2.0" in lower:
+    elif "3.0" in lower or "gemini-3" in lower:
         version_tier = 1
-    elif "1.5" in lower:
+    elif "2.5" in lower:
         version_tier = 2
-    else:
+    elif "2.0" in lower:
         version_tier = 3
+    elif "1.5" in lower:
+        version_tier = 4
+    else:
+        version_tier = 5
     is_lite = int("lite" in lower)
     is_preview = int("preview" in lower or "exp" in lower)
     return (is_non_text, version_tier, is_lite, is_preview, lower)
@@ -208,7 +215,13 @@ def select_gemini_models(api_key: str) -> list[str]:
             selected.append(preferred)
 
     other_flash = sorted(
-        (m for m in available_models if "flash" in m.lower() and m not in selected),
+        (
+            m
+            for m in available_models
+            if m not in selected
+            and ("flash" in m.lower() or "gemini-3" in m.lower())
+            and not any(tok in m.lower() for tok in EXCLUDED_MODEL_TOKENS)
+        ),
         key=_flash_sort_key,
     )
     selected.extend(other_flash)
@@ -260,7 +273,7 @@ def call_gemini_api(topic: dict[str, Any], api_key: str) -> dict[str, Any]:
         },
     }
 
-    candidate_models = select_gemini_models(api_key)[:2]
+    candidate_models = select_gemini_models(api_key)[:6]
     print(f"🔎 Selected Gemini candidate models: {', '.join(candidate_models)}")
 
     last_error: Exception | None = None
