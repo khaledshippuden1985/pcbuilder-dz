@@ -1,0 +1,702 @@
+[
+  {
+    "id": 1,
+    "slug": "rtx-5060-vs-rx-9060-xt-arabic",
+    "title": "مقارنة RTX 5060 ضد RX 9060 XT: أيهما يقدم أفضل قيمة وأداء في 2026؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "RTX 5060",
+      "RX 9060 XT",
+      "مقارنة كروت الشاشة 2026",
+      "أفضل كرت شاشة للفئة المتوسطة",
+      "DLSS 4 مقابل FSR 4"
+    ],
+    "published": false
+  },
+  {
+    "id": 2,
+    "slug": "ddr4-vs-ddr5-gaming-2026",
+    "title": "الفرق الحقيقي بين رامات DDR4 و DDR5 في الألعاب: هل تستحق الترقية؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "DDR4 vs DDR5",
+      "الفرق بين DDR4 و DDR5",
+      "هل تستحق الترقية إلى DDR5",
+      "رامات الألعاب 2026",
+      "تأثير الرام على الفريمات"
+    ],
+    "published": false
+  },
+  {
+    "id": 3,
+    "slug": "how-to-avoid-pc-bottleneck",
+    "title": "ما هو عنق الزجاجة (Bottleneck) وكيف تتجنبه عند اختيار المعالج وكرت الشاشة؟",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "عنق الزجاجة",
+      "حاسبة عنق الزجاجة",
+      "PC Bottleneck",
+      "توافق المعالج وكرت الشاشة",
+      "فحص التوافقية"
+    ],
+    "published": false
+  },
+  {
+    "id": 4,
+    "slug": "best-psu-guide-2026",
+    "title": "الدليل الشامل لاختيار مزود الطاقة (PSU): كيف تحمي تجميعتك من الاحتراق؟",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "اختيار مزود الطاقة",
+      "أفضل باور سبلاي 2026",
+      "80 PLUS Gold مقابل Bronze",
+      "ATX 3.1",
+      "حساب واط التجميعة"
+    ],
+    "published": false
+  },
+  {
+    "id": 5,
+    "slug": "aliexpress-pc-parts-buying-guide",
+    "title": "دليلك الآمن لشراء قطع الكمبيوتر من AliExpress وتجنب القطع المقلدة",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "شراء قطع كمبيوتر من AliExpress",
+      "معالجات AMD من AliExpress",
+      "تجنب القطع المقلدة",
+      "الشحن والجمارك الجزائر والمغرب ومصر",
+      "متاجر هاردوير موثوقة"
+    ],
+    "published": false
+  },
+  {
+    "id": 6,
+    "slug": "ryzen-5-7500f-vs-i5-14400f-gaming",
+    "title": "مقارنة Ryzen 5 7500F ضد Intel Core i5-14400F: ملك الفئة الاقتصادية في الألعاب",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "Ryzen 5 7500F",
+      "Core i5-14400F",
+      "مقارنة معالجات الألعاب",
+      "منصة AM5 مقابل LGA1700",
+      "أفضل معالج فئة متوسطة"
+    ],
+    "published": false
+  },
+  {
+    "id": 7,
+    "slug": "ryzen-7-7800x3d-vs-9800x3d-comparison",
+    "title": "مقارنة Ryzen 7 9800X3D ضد 7800X3D: هل يستحق الجيل الجديد الترقية؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "Ryzen 7 9800X3D",
+      "Ryzen 7 7800X3D",
+      "معالجات 3D V-Cache",
+      "أقوى معالج ألعاب في العالم",
+      "فريمات الألعاب التنافسية"
+    ],
+    "published": false
+  },
+  {
+    "id": 8,
+    "slug": "rtx-5070-vs-rx-9070-xt-1440p",
+    "title": "RTX 5070 ضد RX 9070 XT على دقة 1440p: مقارنة الفريمات وذاكرة VRAM",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "RTX 5070",
+      "RX 9070 XT",
+      "ألعاب 1440p 2K",
+      "12GB مقابل 16GB VRAM",
+      "مقارنة كروت 2026"
+    ],
+    "published": false
+  },
+  {
+    "id": 9,
+    "slug": "intel-arc-b580-vs-rtx-4060-review",
+    "title": "Intel Arc B580 ضد RTX 4060: هل تفوقت إنتل في الفئة الاقتصادية بذاكرة 12GB؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "Intel Arc B580",
+      "RTX 4060",
+      "كروت إنتل للألعاب",
+      "أفضل كرت 1080p و 1440p",
+      "مقارنة Battlemage"
+    ],
+    "published": false
+  },
+  {
+    "id": 10,
+    "slug": "1080p-vs-1440p-gaming-monitors-guide",
+    "title": "دقة 1080p مقابل 1440p (2K): أي شاشة قيمنق تناسب تجميعتك وألعابك؟",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "شاشات 1080p مقابل 1440p",
+      "أفضل شاشة قيمنق 2K",
+      "معدل التحديث 144Hz و 240Hz",
+      "IPS مقابل VA و OLED",
+      "اختيار الشاشة المناسبة للكرت"
+    ],
+    "published": false
+  },
+  {
+    "id": 11,
+    "slug": "nvme-gen4-vs-gen5-vs-sata-ssd",
+    "title": "هل تحتاج فعلاً إلى SSD NVMe Gen5 أم يكفي Gen4 للألعاب والمونتاج؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "NVMe Gen4 vs Gen5",
+      "أفضل SSD للألعاب",
+      "سرعة القراءة والكتابة",
+      "DirectStorage",
+      "تخزين الكمبيوتر 2026"
+    ],
+    "published": false
+  },
+  {
+    "id": 12,
+    "slug": "air-cooling-vs-aio-liquid-cooler",
+    "title": "المبرد الهوائي مقابل التبريد المائي (AIO): أيهما أفضل لمعالجك وأطول عمراً؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "التبريد الهوائي مقابل المائي",
+      "أفضل مبرد معالج",
+      "AIO 240mm vs 360mm",
+      "تبريد Ryzen و Intel",
+      "درجات حرارة المعالج الآمنة"
+    ],
+    "published": false
+  },
+  {
+    "id": 13,
+    "slug": "optimize-pc-for-ea-fc-26-fps",
+    "title": "دليل رفع الفريمات وإزالة التقطيع في لعبة EA FC 26 على الكمبيوتر",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "EA FC 26 PC",
+      "حل مشكلة التقطيع EA FC 26",
+      "أفضل إعدادات EA FC 26",
+      "مواصفات تشغيل EA FC 26",
+      "زيادة FPS فيفا 26"
+    ],
+    "published": false
+  },
+  {
+    "id": 14,
+    "slug": "gta-v-fivem-rp-pc-optimization-guide",
+    "title": "أفضل تجميعة وإعدادات لتشغيل GTA V و FiveM RP بأعلى فريمات بدون دروب",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "تجميعة FiveM RP",
+      "تحسين أداء GTA V",
+      "مواصفات تشغيل GTA RP",
+      "الرامات المطلوبة لـ FiveM",
+      "حل مشكلة اللاج في FiveM"
+    ],
+    "published": false
+  },
+  {
+    "id": 15,
+    "slug": "valorant-cs2-pro-settings-low-latency",
+    "title": "إعدادات المحترفين في Valorant و CS2: كيف تحقق +240 FPS وأقل Input Lag؟",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "رفع فريمات Valorant",
+      "إعدادات CS2 للمحترفين",
+      "NVIDIA Reflex",
+      "تقليل Input Lag",
+      "تجميعة ألعاب تنافسية"
+    ],
+    "published": false
+  },
+  {
+    "id": 16,
+    "slug": "cyberpunk-2077-dlss-fsr-settings-guide",
+    "title": "أفضل إعدادات Cyberpunk 2077 واللعب بتقنيات DLSS و Frame Generation بوضوح خارق",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "إعدادات Cyberpunk 2077",
+      "DLSS Frame Generation",
+      "FSR 3 و FSR 4",
+      "أداء تتبع الأشعة Ray Tracing",
+      "تجميعة ألعاب AAA"
+    ],
+    "published": false
+  },
+  {
+    "id": 17,
+    "slug": "how-to-choose-motherboard-chipset-guide",
+    "title": "كيف تختار اللوحة الأم (Motherboard) المناسبة؟ الفرق بين A620 و B650 و B850 و B760",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "اختيار اللوحة الأم",
+      "B650 مقابل B850",
+      "لوحات A620 الاقتصادية",
+      "VRM وتبريد اللوحة الأم",
+      "توافق اللوحة والمعالج"
+    ],
+    "published": false
+  },
+  {
+    "id": 18,
+    "slug": "how-much-vram-needed-for-gaming-2026",
+    "title": "هل يكفي 8GB VRAM في 2026؟ مقارنة استهلاك ذاكرة كروت الشاشة في الألعاب الحديثة",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "8GB vs 12GB vs 16GB VRAM",
+      "هل يكفي 8 جيجا في رام",
+      "ذاكرة كرت الشاشة للألعاب",
+      "تقطيع الألعاب بسبب VRAM",
+      "ألعاب 2026 الثقيلة"
+    ],
+    "published": false
+  },
+  {
+    "id": 19,
+    "slug": "16gb-vs-32gb-ram-gaming-streaming",
+    "title": "16GB مقابل 32GB رام: متى تصبح 16 جيجا غير كافية للألعاب والبث المباشر؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "16GB vs 32GB RAM",
+      "كم رام يحتاج الجيمر 2026",
+      "رامات البث المباشر OBS",
+      "Dual Channel RAM",
+      "تأثير سعة الرام على الألعاب"
+    ],
+    "published": false
+  },
+  {
+    "id": 20,
+    "slug": "best-pc-build-without-gpu-apu-guide",
+    "title": "تجميع كمبيوتر بدون كارت شاشة منفصل (APU): متى يكون خياراً ذكياً وكيف ترقيه لاحقاً؟",
+    "category": "تجميعات الألعاب",
+    "target_keywords": [
+      "تجميعة بدون كارت شاشة",
+      "Ryzen 5 5600GT",
+      "Ryzen 5 8600G",
+      "تجميعة اقتصادية قابلة للتطوير",
+      "الكرت المدمج للألعاب"
+    ],
+    "published": false
+  },
+  {
+    "id": 21,
+    "slug": "pc-case-airflow-and-fan-configuration",
+    "title": "هندسة تدفق الهواء داخل الكيس (Airflow): كيف تقلل حرارة القطع 10 درجات مجاناً؟",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "تدفق الهواء في الكيس",
+      "ترتيب مراوح الكيس",
+      "Mesh Case مقابل الزجاج",
+      "الضغط الإيجابي والسلبي للهواء",
+      "تبريد كرت الشاشة والمعالج"
+    ],
+    "published": false
+  },
+  {
+    "id": 22,
+    "slug": "bios-settings-every-pc-builder-must-enable",
+    "title": "5 إعدادات حيوية في البيوس (BIOS) يجب تفعيلها فوراً بعد تجميع جهازك الجديد",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "تفعيل XMP و EXPO",
+      "Resizable BAR",
+      "إعدادات BIOS بعد التجميع",
+      "تحديث البيوس بأمان",
+      "رفع سرعة الرامات"
+    ],
+    "published": false
+  },
+  {
+    "id": 23,
+    "slug": "windows-11-gaming-optimization-checklist",
+    "title": "دليل تهيئة ويندوز 11 للألعاب: خطوات حقيقية لزيادة الاستقرار وتقليل استهلاك الخلفية",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "تحسين ويندوز 11 للألعاب",
+      "Game Mode",
+      "HAGS Hardware Accelerated GPU Scheduling",
+      "تنظيف الخلفية للألعاب",
+      "زيادة الفريمات في ويندوز 11"
+    ],
+    "published": false
+  },
+  {
+    "id": 24,
+    "slug": "used-gpu-buying-checklist-arabic",
+    "title": "كيف تفحص كرت شاشة مستعمل قبل الشراء؟ 7 اختبارات تكشف الكروت المنهكة بالتعدين",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "فحص كرت شاشة مستعمل",
+      "اختبار FurMark",
+      "3DMark Time Spy",
+      "درجة حرارة Hotspot",
+      "شراء هاردوير مستعمل بأمان"
+    ],
+    "published": false
+  },
+  {
+    "id": 25,
+    "slug": "pc-builder-common-mistakes-beginners",
+    "title": "أخطاء قاتلة يقع فيها المبتدئون عند تجميع أول كمبيوتر (وكيف تتجنبها قبل الشراء)",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "أخطاء تجميع الكمبيوتر",
+      "توافق الرام واللوحة الأم",
+      "طول كرت الشاشة والكيس",
+      "تركيب رام واحدة Single Channel",
+      "نصائح تجميع PC"
+    ],
+    "published": false
+  },
+  {
+    "id": 26,
+    "slug": "am4-vs-am5-which-platform-to-build-2026",
+    "title": "منصة AM4 مقابل AM5 في 2026: أيهما تناسب ميزانيتك وخططك للترقية؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "AM4 vs AM5",
+      "تجميعة AM4 اقتصادية",
+      "تجميعة AM5 للمستقبل",
+      "Ryzen 5 5600 مقابل 7500F",
+      "عمر منصة AM5"
+    ],
+    "published": false
+  },
+  {
+    "id": 27,
+    "slug": "intel-core-ultra-vs-ryzen-9000-guide",
+    "title": "مقارنة Intel Core Ultra Series 2 ضد AMD Ryzen 9000: الألعاب مقابل الإنتاجية",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "Intel Core Ultra 5 245K",
+      "Ryzen 5 9600X",
+      "Ryzen 7 9700X",
+      "مقارنة معالجات 2026",
+      "أفضل معالج مونتاج وألعاب"
+    ],
+    "published": false
+  },
+  {
+    "id": 28,
+    "slug": "best-pc-specs-for-streaming-kick-twitch",
+    "title": "متطلبات تجميعة البث المباشر على Kick و Twitch و YouTube بدون تأثير على الفريمات",
+    "category": "تجميعات الألعاب",
+    "target_keywords": [
+      "تجميعة بث مباشر",
+      "ترميز AV1 و NVENC",
+      "إعدادات OBS للبث",
+      "RTX 5060 للبث المباشر",
+      "جهاز قيمنق وستريم"
+    ],
+    "published": false
+  },
+  {
+    "id": 29,
+    "slug": "video-editing-pc-premiere-davinci-guide",
+    "title": "هندسة تجميعة مونتاج 4K لبرامج Premiere Pro و DaVinci Resolve: أين تركز قوتك؟",
+    "category": "تجميعات الألعاب",
+    "target_keywords": [
+      "تجميعة مونتاج 4K",
+      "مواصفات Premiere Pro",
+      "DaVinci Resolve GPU",
+      "Intel Quick Sync",
+      "رام 64GB للمونتاج"
+    ],
+    "published": false
+  },
+  {
+    "id": 30,
+    "slug": "ai-and-3d-rendering-blender-gpu-guide",
+    "title": "أفضل مواصفات الكمبيوتر للتصميم ثلاثي الأبعاد (Blender) وتشغيل نماذج الذكاء الاصطناعي محلياً",
+    "category": "تجميعات الألعاب",
+    "target_keywords": [
+      "تجميعة Blender 3D",
+      "تشغيل الذكاء الاصطناعي محلياً",
+      "NVIDIA CUDA للتصميم",
+      "RTX 5070 Ti 16GB",
+      "أهمية VRAM في الذكاء الاصطناعي"
+    ],
+    "published": false
+  },
+  {
+    "id": 31,
+    "slug": "gaming-pc-vs-gaming-laptop-arab-gamers",
+    "title": "كمبيوتر مكتبي (PC) أم لابتوب قيمنق؟ مقارنة شاملة للطلاب واللاعبين في الوطن العربي",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "PC مكتبي مقابل لابتوب قيمنق",
+      "أيهما أفضل للجامعة والألعاب",
+      "قوة كروت اللابتوب مقابل الديسكتوب",
+      "قابلية الترقية والتبريد",
+      "دليل شراء جهاز قيمنق"
+    ],
+    "published": false
+  },
+  {
+    "id": 32,
+    "slug": "amazon-sa-ae-eg-vs-aliexpress-pc-buying",
+    "title": "أمازون السعودية والإمارات ومصر مقابل AliExpress: كيف توزع مشتريات التجميعة بذكاء؟",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "شراء قطع PC السعودية",
+      "Amazon.ae و Microless الإمارات",
+      "تجميع كمبيوتر في مصر والجزائر",
+      "الضمان المحلي مقابل الشحن الدولي",
+      "أفضل متاجر الهاردوير العربية"
+    ],
+    "published": false
+  },
+  {
+    "id": 33,
+    "slug": "warzone-fortnite-high-fps-pc-guide",
+    "title": "كيف تبني تجميعة مخصصة لألعاب Warzone و Fortnite لتحقيق ثبات 144+ فريم؟",
+    "category": "تجميعات الألعاب",
+    "target_keywords": [
+      "تجميعة Warzone",
+      "فريمات Fortnite عالية",
+      "1% Low FPS",
+      "أهمية المعالج في الباتل رويال",
+      "تجميعة باتل رويال 2026"
+    ],
+    "published": false
+  },
+  {
+    "id": 34,
+    "slug": "thermal-paste-guide-how-to-apply-clean",
+    "title": "متى وكيف تغير المعجون الحراري للمعالج؟ دليل عملي لتخفيض الحرارة واستعادة الأداء",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "تغيير المعجون الحراري",
+      "أفضل معجون حراري للمعالج",
+      "طريقة وضع المعجون الحراري",
+      "ارتفاع حرارة المعالج",
+      "صيانة الكمبيوتر الدورية"
+    ],
+    "published": false
+  },
+  {
+    "id": 35,
+    "slug": "ups-voltage-stabilizer-for-gaming-pc",
+    "title": "أهمية جهاز الـ UPS ومنظم الجهد لحماية تجميعتك من انقطاع الكهرباء وتذبذب التيار",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "أفضل UPS للكمبيوتر",
+      "حماية الجهاز من انقطاع الكهرباء",
+      "Pure Sine Wave UPS",
+      "توافق UPS مع Active PFC",
+      "حساب سعة VA المطلوبة"
+    ],
+    "published": false
+  },
+  {
+    "id": 36,
+    "slug": "dlss-4-vs-fsr-4-vs-xess-explained",
+    "title": "مقارنة تقنيات رفع الدقة في 2026: DLSS 4 مقابل FSR 4 و Intel XeSS",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "DLSS 4",
+      "AMD FSR 4",
+      "Intel XeSS",
+      "Multi Frame Generation",
+      "جودة الصورة والفريمات"
+    ],
+    "published": false
+  },
+  {
+    "id": 37,
+    "slug": "ssd-dram-cache-vs-dramless-explained",
+    "title": "الفرق بين SSD بذاكرة DRAM وبدون DRAM (HMB): أيهما تختار لنظام التشغيل والألعاب؟",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "DRAM Cache SSD",
+      "HMB NVMe",
+      "أفضل SSD للنظام",
+      "تلف SSD بسرعة",
+      "TLC مقابل QLC NAND"
+    ],
+    "published": false
+  },
+  {
+    "id": 38,
+    "slug": "ram-frequency-vs-cas-latency-cl30",
+    "title": "تردد الرام MHz أم التوقيت CL؟ فهم معادلة 6000MHz CL30 لمعالجات Ryzen و Intel",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "6000MHz CL30",
+      "تردد الرام وتوقيت CL",
+      "أفضل رامات DDR5 لـ Ryzen",
+      "تأثير التوقيتات على الألعاب",
+      "EXPO و XMP"
+    ],
+    "published": false
+  },
+  {
+    "id": 39,
+    "slug": "pcie-4-vs-pcie-5-gpu-performance",
+    "title": "هل يسبب منفذ PCIe 4.0 عنق زجاجة لكروت PCIe 5.0 الجديدة؟ الحقيقة بالأرقام",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "PCIe 4.0 vs PCIe 5.0",
+      "سرعة منفذ كرت الشاشة",
+      "كروت RTX 5000 على لوحة B550",
+      "x8 vs x16 Lanes",
+      "توافق اللوحات القديمة مع الكروت الجديدة"
+    ],
+    "published": false
+  },
+  {
+    "id": 40,
+    "slug": "how-to-stress-test-new-pc-build",
+    "title": "دليل اختبار الثبات والحرارة بعد تجميع الكمبيوتر: برامج لا غنى عنها في أول يوم",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "اختبار استقرار الكمبيوتر الجديد",
+      "Cinebench R24",
+      "OCCT و MemTest86",
+      "HWiNFO64 مراقبة الحرارة",
+      "فحص الأداء بعد التركيب"
+    ],
+    "published": false
+  },
+  {
+    "id": 41,
+    "slug": "rtx-5070-ti-vs-rtx-5080-which-to-buy",
+    "title": "RTX 5070 Ti ضد RTX 5080: هل فرق الأداء على 4K يستحق الفارق في الفئة؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "RTX 5070 Ti",
+      "RTX 5080",
+      "كروت شاشة 4K 2026",
+      "16GB GDDR7",
+      "مقارنة الفئة العليا"
+    ],
+    "published": false
+  },
+  {
+    "id": 42,
+    "slug": "budget-esports-1080p-rx-6600-vs-rtx-3060",
+    "title": "RX 6600 مقابل RTX 3060 12GB في 2026: أيهما الأفضل لتجميعة 1080p اقتصادية؟",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "RX 6600 vs RTX 3060",
+      "تجميعة 1080p اقتصادية",
+      "12GB VRAM للمونتاج والألعاب",
+      "أداء الألعاب على 1080p",
+      "مقارنة الفئة الاقتصادية"
+    ],
+    "published": false
+  },
+  {
+    "id": 43,
+    "slug": "programming-and-cs-student-pc-build-guide",
+    "title": "دليل طلاب البرمجة وعلوم الحاسوب: كيف تختار تجميعة تجمع بين الدراسة والألعاب؟",
+    "category": "تجميعات الألعاب",
+    "target_keywords": [
+      "كمبيوتر للبرمجة والدراسة",
+      "مواصفات Docker و Virtual Machines",
+      "تجميعة طلاب الجامعات",
+      "كم رام للبرمجة",
+      "تجميعة دراسة وألعاب"
+    ],
+    "published": false
+  },
+  {
+    "id": 44,
+    "slug": "single-vs-dual-channel-ram-fps-impact",
+    "title": "لماذا تفقد حتى 30% من الفريمات عند تركيب قطعة رام واحدة (Single Channel)؟",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "Single Channel vs Dual Channel",
+      "تركيب الرامات في اللوحة الأم",
+      "منافذ A2 و B2",
+      "تحسين فريمات الألعاب",
+      "أداء الذاكرة المزدوجة"
+    ],
+    "published": false
+  },
+  {
+    "id": 45,
+    "slug": "oled-vs-ips-gaming-monitors-burn-in",
+    "title": "شاشات OLED مقابل Fast IPS للألعاب: جودة الألوان وزمن الاستجابة وحقيقة الاحتراق",
+    "category": "مقارنات الهاردوير",
+    "target_keywords": [
+      "OLED vs Fast IPS",
+      "احتراق شاشات OLED Burn-in",
+      "أفضل شاشة ألعاب 2026",
+      "زمن الاستجابة 0.03ms",
+      "HDR للألعاب"
+    ],
+    "published": false
+  },
+  {
+    "id": 46,
+    "slug": "cable-management-and-pc-cleaning-guide",
+    "title": "دليل ترتيب الكابلات وتنظيف الكمبيوتر من الغبار: خطوات آمنة تحمي القطع وتطيل عمرها",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "ترتيب كابلات الكيس",
+      "تنظيف الكمبيوتر من الغبار",
+      "الوقاية من الكهرباء الساكنة",
+      "فلاتر الغبار",
+      "صيانة البي سي"
+    ],
+    "published": false
+  },
+  {
+    "id": 47,
+    "slug": "atx-vs-micro-atx-vs-mini-itx-guide",
+    "title": "مقارنة أحجام اللوحات والكيسات: ATX مقابل Micro-ATX و Mini-ITX — أيهما تختار؟",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "ATX vs Micro-ATX vs Mini-ITX",
+      "اختيار حجم الكيس",
+      "توافق الكيس واللوحة الأم",
+      "تهوية الكيس الصغير",
+      "مقاسات كرت الشاشة"
+    ],
+    "published": false
+  },
+  {
+    "id": 48,
+    "slug": "undervolting-gpu-cpu-lower-temps-more-fps",
+    "title": "ما هو تقليل الفولت (Undervolting) للمعالج والكرت وكيف يخفض الحرارة دون خسارة أداء؟",
+    "category": "تحسين الأداء",
+    "target_keywords": [
+      "Undervolting GPU",
+      "PBO Curve Optimizer Ryzen",
+      "خفض حرارة كرت الشاشة",
+      "تقليل استهلاك الطاقة",
+      "تثبيت ترددات البوست"
+    ],
+    "published": false
+  },
+  {
+    "id": 49,
+    "slug": "how-to-read-fps-benchmarks-1-percent-lows",
+    "title": "كيف تقرأ اختبارات الألعاب بذكاء؟ سر أرقام 1% Low و 0.1% Low وأهميتها من متوسط FPS",
+    "category": "دليل الشراء والتوافق",
+    "target_keywords": [
+      "1% Low FPS",
+      "Frame Time",
+      "فهم اختبارات الأداء Benchmarks",
+      "لماذا تقطع اللعبة رغم الفريمات العالية",
+      "مؤشرات السلاسة الحقيقية"
+    ],
+    "published": false
+  },
+  {
+    "id": 50,
+    "slug": "future-proof-pc-building-strategy-2026",
+    "title": "كيف تخطط لتجميعة تعيش معك 5 سنوات قادمة؟ قاعدة الترقية الذكية للعتاد في 2026",
+    "category": "تجميعات الألعاب",
+    "target_keywords": [
+      "تجميعة مستقبلية Future Proof",
+      "استراتيجية ترقية الكمبيوتر",
+      "اختيار منصة قابلة للتطوير",
+      "موازنة المعالج والباور واللوحة",
+      "أفضل استثمار في قطع PC"
+    ],
+    "published": false
+  }
+]
