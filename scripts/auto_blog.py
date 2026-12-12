@@ -27,10 +27,16 @@ BUILDS_DIR = ROOT_DIR / "builds"
 
 SITE_BASE_URL = "https://pcbuilder-ar.pages.dev"
 TELEGRAM_URL = "https://t.me/pcbuilder_ar_deals"
+GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
+GEMINI_MODELS_URL = f"{GEMINI_API_BASE}/models"
 GEMINI_MODEL = "gemini-2.5-flash"
-GEMINI_ENDPOINT = (
-    f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+GEMINI_ENDPOINT = f"{GEMINI_API_BASE}/models/{GEMINI_MODEL}:generateContent"
+PREFERRED_FLASH_MODELS = (
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-1.5-flash",
 )
+FALLBACK_PRO_MODEL = "gemini-pro-latest"
 
 AUTO_CARDS_START = "<!-- AUTO_BLOG_CARDS_START -->"
 AUTO_CARDS_END = "<!-- AUTO_BLOG_CARDS_END -->"
@@ -142,8 +148,82 @@ def build_gemini_prompt(topic: dict[str, Any]) -> str:
    - `faq_schema_items`: مصفوفة تحتوي على 3 كائنات بالضبط، كل كائن فيه `question` و `answer` نصية خالية من وسوم HTML."""
 
 
+class _ModelFallbackError(RuntimeError):
+    """Internal signal to immediately switch to the next candidate Gemini model."""
+
+
+def _flash_sort_key(model_name: str) -> tuple[int, int, int, int, str]:
+    """Rank discovered flash models so standard text models precede specialized variants."""
+    lower = model_name.lower()
+    is_non_text = int(
+        any(tok in lower for tok in ("image", "tts", "audio", "robotics", "computer-use", "live"))
+    )
+    if "2.5" in lower:
+        version_tier = 0
+    elif "2.0" in lower:
+        version_tier = 1
+    elif "1.5" in lower:
+        version_tier = 2
+    else:
+        version_tier = 3
+    is_lite = int("lite" in lower)
+    is_preview = int("preview" in lower or "exp" in lower)
+    return (is_non_text, version_tier, is_lite, is_preview, lower)
+
+
+def select_gemini_models(api_key: str) -> list[str]:
+    """Query v1beta/models and return prioritized generateContent-capable models."""
+    available_models: list[str] = []
+    try:
+        page_token: str | None = None
+        while True:
+            request_kwargs: dict[str, Any] = {"timeout": 30}
+            if page_token:
+                request_kwargs["params"] = {"pageToken": page_token}
+            response = requests.get(f"{GEMINI_MODELS_URL}?key={api_key}", **request_kwargs)
+            response.raise_for_status()
+            data = response.json()
+            for entry in data.get("models") or []:
+                methods = entry.get("supportedGenerationMethods") or []
+                if "generateContent" not in methods:
+                    continue
+                raw_name = str(entry.get("name", "")).strip()
+                if not raw_name:
+                    continue
+                model_id = raw_name[len("models/") :] if raw_name.startswith("models/") else raw_name
+                if model_id and model_id not in available_models:
+                    available_models.append(model_id)
+            page_token = data.get("nextPageToken")
+            if not page_token:
+                break
+    except Exception as exc:  # noqa: BLE001
+        print(f"⚠️ Failed to list Gemini models dynamically ({exc}); using default fallback list.")
+        return [*PREFERRED_FLASH_MODELS, FALLBACK_PRO_MODEL]
+
+    available_set = set(available_models)
+    selected: list[str] = []
+
+    for preferred in PREFERRED_FLASH_MODELS:
+        if preferred in available_set and preferred not in selected:
+            selected.append(preferred)
+
+    other_flash = sorted(
+        (m for m in available_models if "flash" in m.lower() and m not in selected),
+        key=_flash_sort_key,
+    )
+    selected.extend(other_flash)
+
+    if FALLBACK_PRO_MODEL in available_set and FALLBACK_PRO_MODEL not in selected:
+        selected.append(FALLBACK_PRO_MODEL)
+
+    if not selected:
+        selected.append(FALLBACK_PRO_MODEL)
+
+    return selected
+
+
 def call_gemini_api(topic: dict[str, Any], api_key: str) -> dict[str, Any]:
-    """Call Gemini 2.5 Flash REST API with structured JSON output and retries."""
+    """Call Gemini REST API with dynamic model selection, fallback, and retries."""
     payload = {
         "contents": [{"parts": [{"text": build_gemini_prompt(topic)}]}],
         "generationConfig": {
@@ -180,39 +260,66 @@ def call_gemini_api(topic: dict[str, Any], api_key: str) -> dict[str, Any]:
         },
     }
 
-    last_error: Exception | None = None
-    for attempt in range(1, 4):
-        try:
-            response = requests.post(
-                GEMINI_ENDPOINT,
-                params={"key": api_key},
-                headers={"Content-Type": "application/json"},
-                json=payload,
-                timeout=120,
-            )
-            if response.status_code in {429, 500, 502, 503, 504}:
-                raise RuntimeError(
-                    f"Transient Gemini API HTTP {response.status_code}: {response.text[:300]}"
-                )
-            response.raise_for_status()
-            data = response.json()
-            candidates = data.get("candidates") or []
-            if not candidates:
-                raise RuntimeError(f"Gemini returned no candidates: {json.dumps(data)[:400]}")
-            parts = candidates[0].get("content", {}).get("parts", [])
-            raw_text = "".join(part.get("text", "") for part in parts).strip()
-            raw_text = strip_markdown_fences(raw_text)
-            parsed = json.loads(raw_text)
-            validate_generated_payload(parsed)
-            return parsed
-        except Exception as exc:  # noqa: BLE001
-            last_error = exc
-            if attempt < 3:
-                wait_seconds = 2**attempt
-                print(f"⚠️ Attempt {attempt} failed ({exc}). Retrying in {wait_seconds}s...")
-                time.sleep(wait_seconds)
+    candidate_models = select_gemini_models(api_key)[:2]
+    print(f"🔎 Selected Gemini candidate models: {', '.join(candidate_models)}")
 
-    raise RuntimeError(f"Gemini API generation failed after 3 attempts: {last_error}")
+    last_error: Exception | None = None
+    for model_idx, model_name in enumerate(candidate_models):
+        has_fallback = model_idx < len(candidate_models) - 1
+        endpoint = f"{GEMINI_API_BASE}/models/{model_name}:generateContent"
+        print(f"🤖 Calling Gemini model: {model_name}")
+
+        for attempt in range(1, 4):
+            try:
+                response = requests.post(
+                    endpoint,
+                    params={"key": api_key},
+                    headers={"Content-Type": "application/json"},
+                    json=payload,
+                    timeout=120,
+                )
+                if response.status_code == 404:
+                    raise _ModelFallbackError(
+                        f"Gemini model '{model_name}' returned HTTP 404: {response.text[:300]}"
+                    )
+                if response.status_code == 429:
+                    msg = f"Gemini model '{model_name}' returned HTTP 429: {response.text[:300]}"
+                    if has_fallback:
+                        raise _ModelFallbackError(msg)
+                    raise RuntimeError(msg)
+                if response.status_code in {500, 502, 503, 504}:
+                    raise RuntimeError(
+                        f"Transient Gemini API HTTP {response.status_code}: {response.text[:300]}"
+                    )
+                response.raise_for_status()
+                data = response.json()
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    raise RuntimeError(f"Gemini returned no candidates: {json.dumps(data)[:400]}")
+                parts = candidates[0].get("content", {}).get("parts", [])
+                raw_text = "".join(part.get("text", "") for part in parts).strip()
+                raw_text = strip_markdown_fences(raw_text)
+                parsed = json.loads(raw_text)
+                validate_generated_payload(parsed)
+                return parsed
+            except _ModelFallbackError as exc:
+                last_error = exc
+                if has_fallback:
+                    print(f"⚠️ {exc}. Falling back to next model...")
+                break
+            except Exception as exc:  # noqa: BLE001
+                last_error = exc
+                if attempt < 3:
+                    wait_seconds = 2**attempt
+                    print(
+                        f"⚠️ Attempt {attempt} with '{model_name}' failed ({exc}). "
+                        f"Retrying in {wait_seconds}s..."
+                    )
+                    time.sleep(wait_seconds)
+
+    raise RuntimeError(
+        f"Gemini API generation failed across candidate models {candidate_models}: {last_error}"
+    )
 
 
 def strip_markdown_fences(raw_text: str) -> str:
@@ -1002,7 +1109,7 @@ def main() -> int:
         print("❌ Error: GEMINI_API_KEY environment variable is not set.", file=sys.stderr)
         return 1
 
-    print(f"🤖 Calling Gemini ({GEMINI_MODEL}) to generate Arabic SEO article...")
+    print("🤖 Calling Gemini API to generate Arabic SEO article...")
     generated = call_gemini_api(topic, api_key)
 
     ARTICLES_DIR.mkdir(parents=True, exist_ok=True)
