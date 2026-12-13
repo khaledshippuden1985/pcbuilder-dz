@@ -1,0 +1,76 @@
+name: Multi-Region Telegram Deals Bot
+
+on:
+  schedule:
+    # Daily at 16:00 UTC
+    - cron: '0 16 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run formatting & URL verification only without posting to Telegram'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-deals-bot
+  cancel-in-progress: false
+
+jobs:
+  publish-deals:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Multi-Region Telegram Deals Bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TOPIC_ID_SA: ${{ secrets.TOPIC_ID_SA }}
+          TOPIC_ID_AE: ${{ secrets.TOPIC_ID_AE }}
+          TOPIC_ID_EG: ${{ secrets.TOPIC_ID_EG }}
+          TOPIC_ID_MAGHREB: ${{ secrets.TOPIC_ID_MAGHREB }}
+          TOPIC_ID_COUPONS: ${{ secrets.TOPIC_ID_COUPONS }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AMAZON_SA_TAG: ${{ secrets.AMAZON_SA_TAG }}
+          AMAZON_AE_TAG: ${{ secrets.AMAZON_AE_TAG }}
+          AMAZON_EG_TAG: ${{ secrets.AMAZON_EG_TAG }}
+          ADMITAD_ALIEXPRESS_BASE: ${{ secrets.ADMITAD_ALIEXPRESS_BASE }}
+          ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
+          ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/telegram_deals_bot.py --dry-run
+          else
+            python scripts/telegram_deals_bot.py
+          fi
+
+      - name: Commit and push updated deals queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/telegram_deals_queue.json
+          if git diff --cached --quiet; then
+            echo "No queue updates to commit."
+            exit 0
+          fi
+          git commit -m "chore(deals): update last_posted_at in telegram_deals_queue.json"
+          git push origin main

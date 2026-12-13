@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "product_name": "AMD Ryzen 5 5600 Processor",
+    "category": "معالجات",
+    "highlight_specs": "6 أنوية و12 مساراً • مقبس AM4 • تردد Boost حتى 4.4GHz • ذاكرة كاش 32MB L3 • مثالي لتجميعات 1080p الاقتصادية",
+    "last_posted_at": null
+  },
+  {
+    "id": 2,
+    "product_name": "AMD Ryzen 5 7500F Processor",
+    "category": "معالجات",
+    "highlight_specs": "6 أنوية و12 مساراً • معمارية Zen 4 ومقبس AM5 • دعم DDR5 وPCIe 5.0 • كفاءة حرارية عالية 65W للألعاب الحديثة",
+    "last_posted_at": null
+  },
+  {
+    "id": 3,
+    "product_name": "AMD Ryzen 7 7800X3D Processor",
+    "category": "معالجات",
+    "highlight_specs": "8 أنوية و16 مساراً • تقنية 3D V-Cache بسعة 96MB L3 • مقبس AM5 • أداء رائد في الألعاب التنافسية ومعدل فريمات مستقر",
+    "last_posted_at": null
+  },
+  {
+    "id": 4,
+    "product_name": "Intel Core i5-14400F Processor",
+    "category": "معالجات",
+    "highlight_specs": "10 أنوية (6P+4E) و16 مساراً • مقبس LGA1700 • يدعم DDR4 وDDR5 • خيار متوازن للألعاب وتعدد المهام",
+    "last_posted_at": null
+  },
+  {
+    "id": 5,
+    "product_name": "Intel Core i5-14600KF Processor",
+    "category": "معالجات",
+    "highlight_specs": "14 نواة (6P+8E) و20 مساراً • تردد يصل إلى 5.3GHz • مقبس LGA1700 • أداء قوي في الألعاب الثقيلة والمونتاج",
+    "last_posted_at": null
+  },
+  {
+    "id": 6,
+    "product_name": "ASUS Dual RTX 4060 OC 8GB",
+    "category": "كروت شاشة",
+    "highlight_specs": "ذاكرة 8GB GDDR6 • دعم DLSS 3 وFrame Generation • تبريد بمروحتين واستهلاك طاقة منخفض • ممتاز لألعاب 1080p",
+    "last_posted_at": null
+  },
+  {
+    "id": 7,
+    "product_name": "NVIDIA GeForce RTX 5060 8GB",
+    "category": "كروت شاشة",
+    "highlight_specs": "معمارية Blackwell • ذاكرة GDDR7 سريعة • دعم DLSS 4 وMulti Frame Generation • موجه لتجميعات 1080p والبث المباشر",
+    "last_posted_at": null
+  },
+  {
+    "id": 8,
+    "product_name": "Sapphire Pulse RX 7700 XT 12GB",
+    "category": "كروت شاشة",
+    "highlight_specs": "ذاكرة 12GB GDDR6 • ناقل 192-bit • دعم FSR 3 • أداء قوي ومستقر على دقة 1440p في ألعاب AAA",
+    "last_posted_at": null
+  },
+  {
+    "id": 9,
+    "product_name": "Intel Arc B580 Limited Edition 12GB",
+    "category": "كروت شاشة",
+    "highlight_specs": "ذاكرة 12GB GDDR6 • معمارية Battlemage • دعم XeSS وترميز AV1 • قيمة ممتازة لدقة 1080p و1440p",
+    "last_posted_at": null
+  },
+  {
+    "id": 10,
+    "product_name": "MSI Ventus RTX 5070 12GB",
+    "category": "كروت شاشة",
+    "highlight_specs": "ذاكرة 12GB GDDR7 • دعم DLSS 4 وتقنيات تتبع الأشعة المتقدمة • أداء فائق على شاشات 1440p 2K",
+    "last_posted_at": null
+  },
+  {
+    "id": 11,
+    "product_name": "Sapphire Pure RX 9060 XT 16GB",
+    "category": "كروت شاشة",
+    "highlight_specs": "ذاكرة واسعة 16GB GDDR6 • معمارية RDNA 4 ودعم FSR 4 • مثالي للألعاب الثقيلة ومشاريع التصميم طويلة الأمد",
+    "last_posted_at": null
+  },
+  {
+    "id": 12,
+    "product_name": "Kingston NV3 1TB NVMe M.2 SSD",
+    "category": "تخزين سريع",
+    "highlight_specs": "سعة 1TB • واجهة PCIe 4.0 x4 • سرعة قراءة تصل إلى 6000MB/s • عامل شكل M.2 2280 مناسب للنظام والألعاب",
+    "last_posted_at": null
+  },
+  {
+    "id": 13,
+    "product_name": "Samsung 990 EVO Plus 1TB NVMe SSD",
+    "category": "تخزين سريع",
+    "highlight_specs": "سعة 1TB • دعم PCIe 4.0 x4 وPCIe 5.0 x2 • سرعة قراءة حتى 7250MB/s • كفاءة حرارية محسّنة للألعاب وصناعة المحتوى",
+    "last_posted_at": null
+  },
+  {
+    "id": 14,
+    "product_name": "WD Black SN850X 2TB NVMe SSD",
+    "category": "تخزين سريع",
+    "highlight_specs": "سعة 2TB • واجهة PCIe 4.0 x4 مع ذاكرة DRAM • سرعة قراءة حتى 7300MB/s • مناسب لمكتبات الألعاب الضخمة والمونتاج",
+    "last_posted_at": null
+  },
+  {
+    "id": 15,
+    "product_name": "Crucial P3 Plus 1TB NVMe SSD",
+    "category": "تخزين سريع",
+    "highlight_specs": "سعة 1TB • واجهة PCIe Gen4 NVMe • سرعة قراءة تصل إلى 5000MB/s • ترقية اقتصادية موثوقة وسريعة الإقلاع",
+    "last_posted_at": null
+  },
+  {
+    "id": 16,
+    "product_name": "Corsair Vengeance LPX 16GB DDR4 3200MHz",
+    "category": "رامات",
+    "highlight_specs": "سعة 16GB (2x8GB) Dual Channel • تردد 3200MHz CL16 • تصميم منخفض الارتفاع متوافق مع المبردات الهوائية الكبيرة",
+    "last_posted_at": null
+  },
+  {
+    "id": 17,
+    "product_name": "Kingston Fury Beast 32GB DDR4 3200MHz",
+    "category": "رامات",
+    "highlight_specs": "سعة 32GB (2x16GB) • تردد 3200MHz CL16 • دعم XMP جاهز • مثالي للألعاب الثقيلة مع البث وتعدد المهام على منصات DDR4",
+    "last_posted_at": null
+  },
+  {
+    "id": 18,
+    "product_name": "G.Skill Flare X5 32GB DDR5 6000MHz CL30",
+    "category": "رامات",
+    "highlight_specs": "سعة 32GB (2x16GB) • تردد 6000MHz بتوقيت منخفض CL30 • ملف AMD EXPO • التوقيت الذهبي لمنصات AM5 والألعاب",
+    "last_posted_at": null
+  },
+  {
+    "id": 19,
+    "product_name": "Corsair Vengeance 32GB DDR5 6000MHz",
+    "category": "رامات",
+    "highlight_specs": "سعة 32GB (2x16GB) DDR5 • تردد 6000MHz • متوافق مع Intel XMP 3.0 وAMD EXPO • تبريد ألمنيوم أنيق وثبات عالٍ",
+    "last_posted_at": null
+  },
+  {
+    "id": 20,
+    "product_name": "MSI B550M PRO-VDH WiFi Motherboard",
+    "category": "لوحات أم",
+    "highlight_specs": "شريحة B550 بمقبس AM4 • مقاس Micro-ATX • منفذا M.2 ودعم PCIe 4.0 • شبكة Wi-Fi مدمجة ومشتت VRM عملي",
+    "last_posted_at": null
+  },
+  {
+    "id": 21,
+    "product_name": "ASUS TUF Gaming B550-Plus WiFi II",
+    "category": "لوحات أم",
+    "highlight_specs": "مقبس AM4 بمقاس ATX • دعم Wi-Fi 6 ومنفذ شبكة 2.5Gb • دوائر طاقة قوية ومكثفات متينة لمعالجات Ryzen 5000",
+    "last_posted_at": null
+  },
+  {
+    "id": 22,
+    "product_name": "MSI MAG B650 Tomahawk WiFi",
+    "category": "لوحات أم",
+    "highlight_specs": "مقبس AM5 ودعم DDR5 • دوائر طاقة 14+2+1 • ثلاث فتحات M.2 وWi-Fi 6E • منصة مستقبلية قابلة للترقية بسهولة",
+    "last_posted_at": null
+  },
+  {
+    "id": 23,
+    "product_name": "Gigabyte B650M Gaming Plus WiFi",
+    "category": "لوحات أم",
+    "highlight_specs": "مقبس AM5 بمقاس Micro-ATX • دعم DDR5 حتى +6400MHz • منفذا M.2 وWi-Fi 6E • نقطة دخول ممتازة لتجميعات AM5",
+    "last_posted_at": null
+  },
+  {
+    "id": 24,
+    "product_name": "Logitech G Pro X Superlight 2 Gaming Mouse",
+    "category": "ملحقات قيمنق",
+    "highlight_specs": "وزن فائق الخفة 60g • مستشعر HERO 2 حتى 44K DPI • معدل استطلاع لاسلكي عالٍ • مصمم لألعاب التصويب التنافسية",
+    "last_posted_at": null
+  },
+  {
+    "id": 25,
+    "product_name": "Razer DeathAdder V3 HyperSpeed Mouse",
+    "category": "ملحقات قيمنق",
+    "highlight_specs": "تصميم مريح بوزن 55g • مستشعر Focus X 26K • مفاتيح بصرية الجيل الثالث • عمر بطارية طويل واستجابة سريعة",
+    "last_posted_at": null
+  },
+  {
+    "id": 26,
+    "product_name": "Keychron V1 Max Wireless Mechanical Keyboard",
+    "category": "ملحقات قيمنق",
+    "highlight_specs": "مقاس 75% مع مقبض دوار • اتصال 2.4GHz وBluetooth وسلكي • مفاتيح Hot-Swappable وعزل صوت Gasket Mount",
+    "last_posted_at": null
+  },
+  {
+    "id": 27,
+    "product_name": "HyperX Alloy Origins Core Mechanical Keyboard",
+    "category": "ملحقات قيمنق",
+    "highlight_specs": "تصميم Tenkeyless مدمج • هيكل ألمنيوم متين بالكامل • مفاتيح HyperX ميكانيكية سريعة وإضاءة RGB قابلة للتخصيص",
+    "last_posted_at": null
+  },
+  {
+    "id": 28,
+    "product_name": "AOC 24G4 180Hz IPS Gaming Monitor",
+    "category": "شاشات قيمنق",
+    "highlight_specs": "مقاس 24 بوصة بدقة 1080p FHD • لوحة Fast IPS • معدل تحديث 180Hz وزمن استجابة 1ms • ألوان دقيقة وحامل قابل للتعديل",
+    "last_posted_at": null
+  },
+  {
+    "id": 29,
+    "product_name": "ASUS TUF Gaming VG249Q3A 180Hz Monitor",
+    "category": "شاشات قيمنق",
+    "highlight_specs": "مقاس 23.8 بوصة بدقة 1080p • لوحة Fast IPS بتردد 180Hz • تقنية ELMB ومزامنة FreeSync Premium لألعاب الإيسبورتس",
+    "last_posted_at": null
+  },
+  {
+    "id": 30,
+    "product_name": "LG UltraGear 27GS75Q 180Hz 1440p Monitor",
+    "category": "شاشات قيمنق",
+    "highlight_specs": "مقاس 27 بوصة بدقة 1440p QHD • لوحة IPS سريعة 1ms • تردد 180Hz ودعم G-Sync Compatible وFreeSync",
+    "last_posted_at": null
+  }
+]
