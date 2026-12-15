@@ -194,25 +194,54 @@ def _parse_iso_timestamp(value: str) -> datetime:
     return dt
 
 
-def pick_next_deal(items: list[dict[str, Any]], item_id: int | None = None) -> dict[str, Any]:
-    """Select the requested item, the next unposted item, or the oldest posted item."""
+def _deal_sort_key(indexed_item: tuple[int, dict[str, Any]]) -> tuple[int, datetime, int]:
+    """Order unposted items first (preserving queue order), then oldest posted items."""
+    idx, item = indexed_item
+    last_posted = item.get("last_posted_at")
+    if not last_posted:
+        return (0, datetime.min.replace(tzinfo=timezone.utc), idx)
+    return (1, _parse_iso_timestamp(str(last_posted)), int(item.get("id", idx)))
+
+
+def pick_next_deals(
+    items: list[dict[str, Any]],
+    count: int = len(REGION_ORDER),
+    item_id: int | None = None,
+) -> list[dict[str, Any]]:
+    """Select `count` distinct unposted/oldest items from the queue (one per region)."""
+    if count <= 0:
+        return []
+    if len(items) < count:
+        raise ValueError(
+            f"Deals queue must contain at least {count} distinct items, found {len(items)}."
+        )
+
+    ordered = [item for _, item in sorted(enumerate(items), key=_deal_sort_key)]
+    selected: list[dict[str, Any]] = []
+    seen_ids: set[int] = set()
+
     if item_id is not None:
-        for item in items:
-            if int(item.get("id", -1)) == item_id:
-                return item
-        raise ValueError(f"No hardware item found with id={item_id}.")
+        matched = next((item for item in items if int(item.get("id", -1)) == item_id), None)
+        if matched is None:
+            raise ValueError(f"No hardware item found with id={item_id}.")
+        selected.append(matched)
+        seen_ids.add(int(matched.get("id", -1)))
 
-    for item in items:
-        if not item.get("last_posted_at"):
-            return item
+    for item in ordered:
+        if len(selected) >= count:
+            break
+        current_id = int(item.get("id", -1))
+        if current_id in seen_ids:
+            continue
+        selected.append(item)
+        seen_ids.add(current_id)
 
-    return min(
-        items,
-        key=lambda item: (
-            _parse_iso_timestamp(str(item["last_posted_at"])),
-            int(item.get("id", 0)),
-        ),
-    )
+    return selected
+
+
+def pick_next_deal(items: list[dict[str, Any]], item_id: int | None = None) -> dict[str, Any]:
+    """Select a single requested, unposted, or oldest posted item."""
+    return pick_next_deals(items, count=1, item_id=item_id)[0]
 
 
 def _clean_search_query(product_name: str) -> str:
@@ -428,7 +457,7 @@ def build_gemini_prompt(item: dict[str, Any]) -> str:
    - `bullets`: مصفوفة تحتوي على 3 أو 4 نقاط موجزة، تبدأ كل نقطة بإيموجي مناسب وتبرز القيمة والأداء الفعلي للقطعة.
    - `target_tier`: سطر يوضح الفئة المستهدفة والدقة أو الاستخدام الأنسب (مثال: الفئة المتوسطة • ألعاب 1080p/1440p).
    - `compatibility_note`: جملة واحدة واضحة حول التوافقية (المقبس، نوع الرام، الباور، أو حجم الكيس/الشاشة).
-   - `regional_tips`: كائن يحتوي على 4 مفاتيح (`SA`, `AE`, `EG`, `MAGHREB`)، لكل مفتاح نصيحة شراء قصيرة من سطر واحد مناسبة لمتاجر تلك المنطقة (بدون أي أسعار أو عملات)."""
+   - `regional_tips`: كائن يحتوي على 4 مفاتيح (`SA`, `AE`, `EG`, `MAGHREB`)، لكل مفتاح نصيحة شراء («نصيحة الشراء») قصيرة من سطر واحد **تركّز حصراً على مزايا الشراء عبر المتاجر الإلكترونية فقط** (الضمان الرسمي، تقييم البائع الموثوق، الشحن السريع أو المجاني، وسياسة الاسترجاع على Amazon أو Noon أو Microless أو AliExpress)، و**ممنوع تماماً ذكر أي مولات أو أسواق أو محلات كمبيوتر محلية على أرض الواقع** (بدون أي أسعار أو عملات)."""
 
 
 def strip_markdown_fences(raw_text: str) -> str:
@@ -472,7 +501,11 @@ def validate_ai_card(payload: dict[str, Any]) -> None:
             raise ValueError("Generated copy violated zero-fixed-prices policy.")
 
 
-def call_gemini_api(item: dict[str, Any], api_key: str) -> dict[str, Any]:
+def call_gemini_api(
+    item: dict[str, Any],
+    api_key: str,
+    candidate_models: list[str] | None = None,
+) -> dict[str, Any]:
     """Call Gemini REST API with dynamic model discovery, fallback, and retries."""
     payload = {
         "contents": [{"parts": [{"text": build_gemini_prompt(item)}]}],
@@ -512,8 +545,9 @@ def call_gemini_api(item: dict[str, Any], api_key: str) -> dict[str, Any]:
         },
     }
 
-    candidate_models = select_gemini_models(api_key)
-    print(f"🔎 Selected Gemini candidate models: {', '.join(candidate_models)}")
+    if candidate_models is None:
+        candidate_models = select_gemini_models(api_key)
+        print(f"🔎 Selected Gemini candidate models: {', '.join(candidate_models)}")
 
     last_error: Exception | None = None
     for model_idx, model_name in enumerate(candidate_models):
@@ -589,10 +623,10 @@ def create_mock_ai_card(item: dict[str, Any]) -> dict[str, Any]:
         "target_tier": "الفئة الاقتصادية إلى المتوسطة • أداء متوازن للألعاب وصناعة المحتوى",
         "compatibility_note": "تحقق من توافق المقبس واللوحة الأم وسعة مزود الطاقة عبر أداة الفحص الذكية قبل الطلب.",
         "regional_tips": {
-            "SA": "راقب عروض البائعين الرسميين وخيارات الشحن السريع داخل السعودية.",
-            "AE": "قارن التوفر والضمان المحلي بين Amazon.ae وMicroless وNoon قبل الطلب.",
-            "EG": "تأكد من الضمان المحلي ومقارنة البائع المعتمد في Amazon.eg وNoon مصر.",
-            "MAGHREB": "تحقق من تقييمات البائع وخيار الشحن الدولي المتتبع والكوبونات الموسمية على AliExpress.",
+            "SA": "تحقق من شارة البائع الرسمي والضمان والشحن السريع وسياسة الاسترجاع على Amazon.sa وNoon.",
+            "AE": "قارن تقييم البائع وضمان الوكيل وخيارات التوصيل السريع والاسترجاع بين Amazon.ae وMicroless وNoon.",
+            "EG": "اختر الشحن من البائع المعتمد وتأكد من سياسة الاسترجاع والضمان على Amazon.eg وNoon مصر.",
+            "MAGHREB": "راجع تقييمات البائع ونسبة الطلبات المكتملة واختر الشحن المتتبع مع حماية المشتري على AliExpress.",
         },
     }
 
@@ -730,14 +764,15 @@ def validate_live_credentials(config: BotConfig) -> None:
         )
 
 
-def run_dry_run(config: BotConfig, item: dict[str, Any]) -> int:
-    """Validate URL builders, formatting, and payloads without external network calls."""
-    ai_card = create_mock_ai_card(item)
+def run_dry_run(config: BotConfig, region_deals: list[tuple[str, dict[str, Any]]]) -> int:
+    """Validate URL builders, formatting, and payloads across 4 distinct items."""
     chat_id_preview = config.telegram_chat_id or "-1000000000000"
+    selected_ids = [int(item["id"]) for _, item in region_deals]
+    assert len(set(selected_ids)) == len(REGION_ORDER), "Expected 4 distinct items across regions."
 
     print(
-        f"🧪 DRY-RUN | Selected item #{item['id']}: {item['product_name']} "
-        f"({item['category']})"
+        "🧪 DRY-RUN | Selected 4 distinct items: "
+        + ", ".join(f"{region}=#{item['id']}" for region, item in region_deals)
     )
     print(
         "🔧 Affiliate status | "
@@ -749,11 +784,13 @@ def run_dry_run(config: BotConfig, item: dict[str, Any]) -> int:
         f"COUPONS_TOPIC={config.topic_id_coupons}"
     )
 
-    for region in REGION_ORDER:
+    for region, item in region_deals:
+        ai_card = create_mock_ai_card(item)
         links = build_regional_store_links(region, item["product_name"], config)
         payload = build_telegram_payload(chat_id_preview, item, ai_card, links)
         buttons = payload["reply_markup"]["inline_keyboard"]
         assert payload["parse_mode"] == "HTML"
+        assert payload["disable_web_page_preview"] is True
         assert isinstance(payload["message_thread_id"], int)
         assert len(buttons) == 2
         assert buttons[0][0]["text"] == "🛒 تحقق من السعر والتوفر الآن"
@@ -763,8 +800,8 @@ def run_dry_run(config: BotConfig, item: dict[str, Any]) -> int:
 
         print("=" * 72)
         print(
-            f"Region: {region} | Thread ID: {payload['message_thread_id']} | "
-            f"Badge: {links.header_badge}"
+            f"Region: {region} | Item #{item['id']}: {item['product_name']} ({item['category']}) | "
+            f"Thread ID: {payload['message_thread_id']} | Badge: {links.header_badge}"
         )
         print(f"Primary URL: {links.primary_url}")
         for sec_label, sec_url in links.secondary_links:
@@ -775,7 +812,7 @@ def run_dry_run(config: BotConfig, item: dict[str, Any]) -> int:
         print(json.dumps(payload["reply_markup"], ensure_ascii=False, indent=2))
 
     print("=" * 72)
-    print("✅ Dry-run succeeded across all 4 regions (SA, AE, EG, MAGHREB).")
+    print("✅ Dry-run succeeded across all 4 regions with 4 distinct items (SA, AE, EG, MAGHREB).")
     return 0
 
 
@@ -792,16 +829,17 @@ def main() -> int:
         "--item-id",
         type=int,
         default=None,
-        help="Optional specific item ID from data/telegram_deals_queue.json to process.",
+        help="Optional specific item ID from data/telegram_deals_queue.json to include first.",
     )
     args = parser.parse_args()
 
     config = load_config()
     queue = load_deals_queue()
-    item = pick_next_deal(queue, item_id=args.item_id)
+    deals = pick_next_deals(queue, count=len(REGION_ORDER), item_id=args.item_id)
+    region_deals = list(zip(REGION_ORDER, deals))
 
     if args.dry_run:
-        return run_dry_run(config, item)
+        return run_dry_run(config, region_deals)
 
     validate_live_credentials(config)
 
@@ -810,29 +848,43 @@ def main() -> int:
     if _phase2_hot_deals:
         print(f"📦 Phase-2 AliExpress Hot-Deals fetched: {len(_phase2_hot_deals)} items.")
 
-    print(
-        f"📦 Selected hardware item #{item['id']}: {item['product_name']} "
-        f"({item['category']})"
-    )
-    print("🤖 Generating Arabic hardware highlight card via Gemini API...")
-    ai_card = call_gemini_api(item, config.gemini_api_key)
+    candidate_models = select_gemini_models(config.gemini_api_key)
+    print(f"🔎 Selected Gemini candidate models: {', '.join(candidate_models)}")
 
-    for idx, region in enumerate(REGION_ORDER):
-        links = build_regional_store_links(region, item["product_name"], config)
-        payload = build_telegram_payload(config.telegram_chat_id, item, ai_card, links)
-        result = send_telegram_message(config, payload)
-        msg_id = result.get("result", {}).get("message_id")
-        print(
-            f"📨 Published {region} post to thread {links.topic_id} "
-            f"(message_id={msg_id})."
-        )
-        if idx < len(REGION_ORDER) - 1:
-            time.sleep(TELEGRAM_RATE_LIMIT_DELAY_SECONDS)
+    posted_items: list[dict[str, Any]] = []
+    try:
+        for idx, (region, item) in enumerate(region_deals):
+            print(
+                f"📦 [{region}] Selected hardware item #{item['id']}: {item['product_name']} "
+                f"({item['category']})"
+            )
+            print(f"🤖 [{region}] Generating Arabic hardware highlight card via Gemini API...")
+            ai_card = call_gemini_api(
+                item,
+                config.gemini_api_key,
+                candidate_models=candidate_models,
+            )
+            links = build_regional_store_links(region, item["product_name"], config)
+            payload = build_telegram_payload(config.telegram_chat_id, item, ai_card, links)
+            result = send_telegram_message(config, payload)
+            msg_id = result.get("result", {}).get("message_id")
+            posted_at = (
+                datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+            )
+            item["last_posted_at"] = posted_at
+            posted_items.append(item)
+            print(
+                f"📨 Published {region} post for item #{item['id']} to thread {links.topic_id} "
+                f"(message_id={msg_id})."
+            )
+            if idx < len(region_deals) - 1:
+                time.sleep(TELEGRAM_RATE_LIMIT_DELAY_SECONDS)
+    finally:
+        if posted_items:
+            save_deals_queue(queue)
+            updated_ids = ", ".join(f"#{item['id']}" for item in posted_items)
+            print(f"📝 Updated last_posted_at for items ({updated_ids}) in {QUEUE_PATH.name}.")
 
-    posted_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    item["last_posted_at"] = posted_at
-    save_deals_queue(queue)
-    print(f"📝 Updated last_posted_at={posted_at} for item #{item['id']} in {QUEUE_PATH.name}.")
     return 0
 
 

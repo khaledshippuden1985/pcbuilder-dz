@@ -751,11 +751,11 @@ function renderBuildHtml(build, allBuilds, monitorCatalog) {
   <meta property="og:url" content="${esc(pageUrl)}">
   <meta property="og:title" content="${esc(cfg.title)}">
   <meta property="og:description" content="${esc(cfg.metaDesc)}">
-  <meta property="og:image" content="${SITE_BASE_URL}/og-banner.png">
+  <meta property="og:image" content="${SITE_BASE_URL}/og-banner.png?v=12">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(cfg.title)}">
   <meta name="twitter:description" content="${esc(cfg.metaDesc)}">
-  <meta name="twitter:image" content="${SITE_BASE_URL}/og-banner.png">
+  <meta name="twitter:image" content="${SITE_BASE_URL}/og-banner.png?v=12">
 
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 

@@ -479,12 +479,12 @@ def render_article_html(
   <meta property="og:url" content="{canonical_url}">
   <meta property="og:title" content="{esc_title}">
   <meta property="og:description" content="{esc_desc}">
-  <meta property="og:image" content="{SITE_BASE_URL}/og-banner.png">
+  <meta property="og:image" content="{SITE_BASE_URL}/og-banner.png?v=12">
   <meta property="article:published_time" content="{iso_date}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc_title}">
   <meta name="twitter:description" content="{esc_desc}">
-  <meta name="twitter:image" content="{SITE_BASE_URL}/og-banner.png">
+  <meta name="twitter:image" content="{SITE_BASE_URL}/og-banner.png?v=12">
 
   <!-- JSON-LD Structured Data (Article + FAQPage) -->
   <script type="application/ld+json">{json.dumps(article_ld, ensure_ascii=False)}</script>
