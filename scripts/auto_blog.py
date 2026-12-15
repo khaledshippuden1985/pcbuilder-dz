@@ -885,7 +885,7 @@ def build_blog_card_html(
     read_time = int(generated.get("read_time_minutes", 6))
     style = CATEGORY_STYLE_MAP.get(category, DEFAULT_CATEGORY_STYLE)
 
-    return f"""      <a href="articles/{slug}.html" data-article-slug="{slug}" class="group block p-4 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-emerald-500/40 dark:border-emerald-500/30 hover:border-emerald-500/80 transition shadow-xs hover:shadow-md">
+    return f"""      <a href="articles/{slug}.html" data-article-slug="{slug}" class="article-card group block p-4 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-emerald-500/40 dark:border-emerald-500/30 hover:border-emerald-500/80 transition shadow-xs hover:shadow-md">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border {style['badge_cls']}">
             <span>{style['emoji']}</span>
@@ -909,17 +909,51 @@ def build_blog_card_html(
       </a>"""
 
 
-def inject_card_into_blog_html(card_html: str, slug: str) -> None:
-    """Prepend a new article card inside AUTO_BLOG_CARDS_START/END markers in blog.html."""
-    content = BLOG_HTML_PATH.read_text(encoding="utf-8")
-    if AUTO_CARDS_START not in content or AUTO_CARDS_END not in content:
+def count_article_cards(blog_html: str) -> int:
+    """Count total .article-card items present in blog.html."""
+    return len(
+        re.findall(
+            r'<[a-zA-Z0-9]+\b[^>]*\bclass=["\'][^"\']*\barticle-card\b[^"\']*["\']',
+            blog_html,
+        )
+    )
+
+
+def update_blog_article_counters(blog_html: str) -> tuple[str, int]:
+    """Update top/sub article counter badges in blog.html to match live .article-card count."""
+    total_cards = count_article_cards(blog_html)
+    updated, top_hits = re.subn(
+        r"فهرس المقالات \(\d+\)",
+        f"فهرس المقالات ({total_cards})",
+        blog_html,
+    )
+    updated, sub_hits = re.subn(
+        r"\d+\s+مقالات كاملة",
+        f"{total_cards} مقالات كاملة",
+        updated,
+    )
+    updated = re.sub(
+        r"\d+\s+مقالات تقنية متخصصة",
+        f"{total_cards} مقالات تقنية متخصصة",
+        updated,
+    )
+    if top_hits == 0 or sub_hits == 0:
+        raise ValueError(
+            "Missing expected article counter badges ('فهرس المقالات (X)' / 'X مقالات كاملة') in blog.html"
+        )
+    return updated, total_cards
+
+
+def apply_card_injection(blog_content: str, card_html: str, slug: str) -> tuple[str, int]:
+    """Return updated blog.html content with the card prepended and live counters refreshed."""
+    if AUTO_CARDS_START not in blog_content or AUTO_CARDS_END not in blog_content:
         raise ValueError(
             f"Missing {AUTO_CARDS_START} / {AUTO_CARDS_END} markers in {BLOG_HTML_PATH}"
         )
 
-    start_idx = content.index(AUTO_CARDS_START) + len(AUTO_CARDS_START)
-    end_idx = content.index(AUTO_CARDS_END)
-    existing_block = content[start_idx:end_idx]
+    start_idx = blog_content.index(AUTO_CARDS_START) + len(AUTO_CARDS_START)
+    end_idx = blog_content.index(AUTO_CARDS_END)
+    existing_block = blog_content[start_idx:end_idx]
 
     # Remove any previous card for the same slug so updates are idempotent.
     pattern = re.compile(
@@ -933,8 +967,16 @@ def inject_card_into_blog_html(card_html: str, slug: str) -> None:
     else:
         new_block = f"\n{card_html}\n        "
 
-    updated = content[:start_idx] + new_block + content[end_idx:]
+    with_card = blog_content[:start_idx] + new_block + blog_content[end_idx:]
+    return update_blog_article_counters(with_card)
+
+
+def inject_card_into_blog_html(card_html: str, slug: str) -> int:
+    """Prepend a new article card into blog.html and update live article counters."""
+    content = BLOG_HTML_PATH.read_text(encoding="utf-8")
+    updated, total_cards = apply_card_injection(content, card_html, slug)
     BLOG_HTML_PATH.write_text(updated, encoding="utf-8", newline="\n")
+    return total_cards
 
 
 def load_existing_sitemap_dates() -> dict[str, str]:
@@ -1094,10 +1136,14 @@ def main() -> int:
         rendered_html = render_article_html(topic, generated, today_iso)
         card_html = build_blog_card_html(topic, generated, today_iso)
 
-        # Verify blog.html markers exist without modifying files
+        # Verify blog.html markers, .article-card counting, and counter updates in memory
         blog_content = BLOG_HTML_PATH.read_text(encoding="utf-8")
-        if AUTO_CARDS_START not in blog_content or AUTO_CARDS_END not in blog_content:
-            raise RuntimeError("Missing AUTO_BLOG_CARDS markers in blog.html")
+        current_count = count_article_cards(blog_content)
+        if current_count == 0:
+            raise RuntimeError("No .article-card elements found in blog.html")
+        simulated_blog, new_count = apply_card_injection(blog_content, card_html, topic["slug"])
+        if f"فهرس المقالات ({new_count})" not in simulated_blog or f"{new_count} مقالات كاملة" not in simulated_blog:
+            raise RuntimeError("Failed to update live article counters in simulated blog.html")
 
         # Verify JSON-LD blocks inside rendered HTML are valid JSON
         ld_matches = re.findall(
@@ -1114,7 +1160,10 @@ def main() -> int:
         if SITEMAP_PATH.exists():
             ET.fromstring(SITEMAP_PATH.read_text(encoding="utf-8"))
 
-        print(f"✅ Dry-run succeeded: rendered {len(rendered_html)} chars HTML & {len(card_html)} chars card.")
+        print(
+            f"✅ Dry-run succeeded: rendered {len(rendered_html)} chars HTML & {len(card_html)} chars card; "
+            f"article cards {current_count} -> {new_count}."
+        )
         return 0
 
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -1132,8 +1181,8 @@ def main() -> int:
     print(f"📄 Wrote article page: {article_path.relative_to(ROOT_DIR)}")
 
     card_html = build_blog_card_html(topic, generated, today_iso)
-    inject_card_into_blog_html(card_html, topic["slug"])
-    print("📰 Updated blog.html with new article card.")
+    total_cards = inject_card_into_blog_html(card_html, topic["slug"])
+    print(f"📰 Updated blog.html with new article card (total cards: {total_cards}).")
 
     topic["published"] = True
     topic["published_date"] = today_iso
