@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "hook_title": "هل معالج Ryzen 5 5600 يسبب عنق زجاجة لكرت RTX 5060 على دقة 1080p؟",
+    "angle": "bottleneck",
+    "last_generated_at": null
+  },
+  {
+    "id": 2,
+    "hook_title": "أكبر 3 أخطاء يقع فيها المبتدئون عند شراء باور سبلاي (PSU) رخيص",
+    "angle": "buying_tip",
+    "last_generated_at": null
+  },
+  {
+    "id": 3,
+    "hook_title": "كرت RX 9060 XT ضد RTX 5060: أيهما صفقة 2026 الحقيقية؟",
+    "angle": "comparison",
+    "last_generated_at": null
+  },
+  {
+    "id": 4,
+    "hook_title": "كيف تبني تجميعة ألعاب متوازنة في الفئة الاقتصادية بدون هدر ريال واحد؟",
+    "angle": "budget_build",
+    "last_generated_at": null
+  },
+  {
+    "id": 5,
+    "hook_title": "حقيقة عنق الزجاجة: هل فعلاً تحتاج معالج Ryzen 7 7800X3D إذا كنت تلعب على دقة 2K؟",
+    "angle": "bottleneck",
+    "last_generated_at": null
+  },
+  {
+    "id": 6,
+    "hook_title": "فخ كروت الشاشة 8GB VRAM في 2026: متى تبدأ الألعاب بالتقطيع رغم قوة الكرت؟",
+    "angle": "buying_tip",
+    "last_generated_at": null
+  },
+  {
+    "id": 7,
+    "hook_title": "معالج Ryzen 5 7500F ضد Intel Core i5-14400F: من يكسب معركة الألعاب والترقية؟",
+    "angle": "comparison",
+    "last_generated_at": null
+  },
+  {
+    "id": 8,
+    "hook_title": "خطة تجميعة AM5 ذكية تبدأ بسعر اقتصادي وتسمح بالترقية لـ 5 سنوات قادمة",
+    "angle": "budget_build",
+    "last_generated_at": null
+  },
+  {
+    "id": 9,
+    "hook_title": "تركيب رام قطعة واحدة (Single Channel) بدل قطعتين: كم فريم تخسر فعلياً في الألعاب؟",
+    "angle": "bottleneck",
+    "last_generated_at": null
+  },
+  {
+    "id": 10,
+    "hook_title": "لا تدفع ضعف الثمن في لوحة أم غالية! متى تكفي شريحة B650 أو B760 لتجميعتك؟",
+    "angle": "buying_tip",
+    "last_generated_at": null
+  },
+  {
+    "id": 11,
+    "hook_title": "كرت Intel Arc B580 12GB ضد RTX 4060 8GB: هل تغيرت معادلة الفئة الاقتصادية؟",
+    "angle": "comparison",
+    "last_generated_at": null
+  },
+  {
+    "id": 12,
+    "hook_title": "كيف توزع ميزانية تجميعة الألعاب التنافسية (Valorant و CS2) لتحصل على +240 فريم؟",
+    "angle": "budget_build",
+    "last_generated_at": null
+  },
+  {
+    "id": 13,
+    "hook_title": "هل تشغيل كرت PCIe 5.0 على لوحة أم PCIe 4.0 يضيع منك فريمات؟ الحقيقة بالأرقام",
+    "angle": "bottleneck",
+    "last_generated_at": null
+  },
+  {
+    "id": 14,
+    "hook_title": "أكبر غلطة في التجميعات الجاهزة (Pre-built): كيف يغريك الكرت القوي وتدفع الثمن في الباور والرام؟",
+    "angle": "buying_tip",
+    "last_generated_at": null
+  },
+  {
+    "id": 15,
+    "hook_title": "كرت RTX 5070 ضد RX 7800 XT لدقة 1440p: معركة DLSS 4 مقابل 16GB VRAM",
+    "angle": "comparison",
+    "last_generated_at": null
+  },
+  {
+    "id": 16,
+    "hook_title": "تجميعة المونتاج والألعاب المتوازنة: كيف تجمع بين البث و Premiere Pro بدون ميزانية فلكية؟",
+    "angle": "budget_build",
+    "last_generated_at": null
+  },
+  {
+    "id": 17,
+    "hook_title": "هل معالج Ryzen 5 7500F كافٍ لكرت RTX 5070 على 1440p أم أنك تحتاج ترقية المعالج؟",
+    "angle": "bottleneck",
+    "last_generated_at": null
+  },
+  {
+    "id": 18,
+    "hook_title": "وهم التبريد المائي (AIO): متى يكون المبرد الهوائي المزدوج أذكى وأطول عمراً؟",
+    "angle": "buying_tip",
+    "last_generated_at": null
+  },
+  {
+    "id": 19,
+    "hook_title": "رامات DDR4 CL16 ضد DDR5 6000MHz CL30: هل يستحق الفرق تغيير المنصة بالكامل؟",
+    "angle": "comparison",
+    "last_generated_at": null
+  },
+  {
+    "id": 20,
+    "hook_title": "البداية بمعالج APU مدمج أم انتظار شراء كرت منفصل؟ الخارطة الذكية لأصحاب الميزانية المحدودة",
+    "angle": "budget_build",
+    "last_generated_at": null
+  },
+  {
+    "id": 21,
+    "hook_title": "شاشة 1080p 75Hz مع كرت RTX 5070: أكبر عنق زجاجة بصري يقع فيه اللاعبون!",
+    "angle": "bottleneck",
+    "last_generated_at": null
+  },
+  {
+    "id": 22,
+    "hook_title": "فخ سرعات SSD NVMe الخارقة: هل تحتاج Gen5 بـ 14000MB/s للألعاب أم Gen4 يكفي وزيادة؟",
+    "angle": "buying_tip",
+    "last_generated_at": null
+  },
+  {
+    "id": 23,
+    "hook_title": "تقنية DLSS 4 ضد FSR 4 في 2026: أيهما يعطي صورة أنقى وفريمات أكثر بدون تشويش؟",
+    "angle": "comparison",
+    "last_generated_at": null
+  },
+  {
+    "id": 24,
+    "hook_title": "قاعدة توزيع الميزانية الذهبية (40% كرت • 25% معالج): كيف تطبقها على تجميعة 1440p؟",
+    "angle": "budget_build",
+    "last_generated_at": null
+  },
+  {
+    "id": 25,
+    "hook_title": "هل الرام 16GB أصبحت تسبب عنق زجاجة وتقطيع في ألعاب 2026 الثقيلة مقابل 32GB؟",
+    "angle": "bottleneck",
+    "last_generated_at": null
+  },
+  {
+    "id": 26,
+    "hook_title": "قبل ما تشتري كيس رخيص أو صغير: 3 قياسات فيزيائية إذا تجاهلتها لن يدخل كرت الشاشة!",
+    "angle": "buying_tip",
+    "last_generated_at": null
+  },
+  {
+    "id": 27,
+    "hook_title": "معالج Core i5-14600KF ضد Ryzen 7 7800X3D: أيهما أفضل للألعاب أم لصناعة المحتوى؟",
+    "angle": "comparison",
+    "last_generated_at": null
+  },
+  {
+    "id": 28,
+    "hook_title": "تجميعة ألعاب صامتة وباردة في الصيف الحار: كيف تختار الكيس والمراوح بدون تكلفة إضافية؟",
+    "angle": "budget_build",
+    "last_generated_at": null
+  },
+  {
+    "id": 29,
+    "hook_title": "كيف تعرف هل لعبتك محدودة بالمعالج (CPU Bound) أم بالكرت (GPU Bound) في 30 ثانية؟",
+    "angle": "bottleneck",
+    "last_generated_at": null
+  },
+  {
+    "id": 30,
+    "hook_title": "5 علامات تكشف أن اللوحة الأم الرخيصة (VRM ضعيف) تخنق تردد معالجك أثناء اللعب",
+    "angle": "buying_tip",
+    "last_generated_at": null
+  }
+]

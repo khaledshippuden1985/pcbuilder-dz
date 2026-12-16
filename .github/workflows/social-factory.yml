@@ -1,0 +1,67 @@
+name: Daily Social Media Content Factory
+
+on:
+  schedule:
+    # Daily at 12:00 UTC
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validate JSON schema & render 1080x1080 PNG card without calling Gemini or Telegram'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-media-factory
+  cancel-in-progress: false
+
+jobs:
+  generate-social-pack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Social Media Content Factory
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ADMIN_TOPIC_ID: ${{ secrets.ADMIN_TOPIC_ID }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/social_factory.py --dry-run
+          else
+            python scripts/social_factory.py
+          fi
+
+      - name: Commit and push updated social factory queue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/social_factory_queue.json
+          if git diff --cached --quiet; then
+            echo "No queue updates to commit."
+            exit 0
+          fi
+          git commit -m "chore(social): update last_generated_at in social_factory_queue.json"
+          git push origin main
