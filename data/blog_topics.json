@@ -56,7 +56,8 @@
       "PCIe 5.0 في لوحات AM5",
       "اختيار مذربورد Ryzen"
     ],
-    "published": false
+    "published": true,
+    "published_date": "2026-12-24"
   },
   {
     "id": 5,
