@@ -2,9 +2,9 @@
 """Automated Daily Social Media Content Factory for PC Builder AR.
 
 Selects the next viral Arabic PC hardware topic from `data/social_factory_queue.json`,
-generates platform-tailored copy (Facebook Post + First Comment, X Post, 30s Reels/TikTok
-Script, and Visual Card Copy) via Google Gemini API, renders a 1080x1080 dark-slate &
-emerald social card at `builds/social_card_latest.png`, and delivers the complete
+generates platform-tailored copy (Facebook Post + First Comment, Instagram Caption, X Post,
+30s Reels/TikTok Script, and Visual Card Copy) via Google Gemini API, renders a 1080x1080
+dark-slate & emerald social card at `builds/social_card_latest.png`, and delivers the complete
 copy-paste package privately to the owner's Telegram DM or Admin Topic.
 """
 
@@ -80,6 +80,14 @@ ANGLE_META: dict[str, dict[str, str]] = {
         "accent": "#10b981",
         "accent_light": "#a7f3d0",
     },
+}
+
+HASHTAG_PATTERN = re.compile(r"(?<!\S)#[^\s#]+")
+
+PLATFORM_HASHTAG_LIMITS: dict[str, tuple[int, int]] = {
+    "facebook_post": (3, 5),
+    "instagram_caption": (5, 8),
+    "x_post": (1, 3),
 }
 
 DEFAULT_ANGLE_META = {
@@ -326,17 +334,24 @@ def build_gemini_prompt(topic: dict[str, Any]) -> str:
 
 القواعد الصارمة (يجب الالتزام بها 100%):
 1. **سياسة انعدام الأسعار الثابتة (Zero Fixed Prices)**: ممنوع تماماً ذكر أي أسعار رقمية أو عملات مالية (لا تذكر `$` أو `USD` أو `SAR` أو `AED` أو `ريال` أو `درهم` أو `دينار` أو `جنيه` أو `دولار` أو `يورو`) في أي حقل من المخرجات. استخدم بدلاً منها مصطلحات الفئات مثل: «الفئة الاقتصادية»، «الفئة المتوسطة»، «الفئة العليا»، أو «الميزانية الذكية».
-2. **الأسلوب العربي التقني الطبيعي**: استخدم عربية تقنية واضحة وشيّقة مع الحفاظ على أسماء القطع والمصطلحات الإنجليزية الدقيقة (مثل RTX 5060, RX 9060 XT, Ryzen 5 5600, VRAM, PSU, DDR5, AM5, DLSS 4, FSR 4, 1080p, 1440p).
-3. **المخرجات المطلوبة بصيغة JSON حصراً**:
-   - `facebook_post`: منشور فيسبوك تفاعلي مكتوب بأسلوب عضو مجتمع تقني خبير يشارك تجربة أو يناقش مشكلة حقيقية (بعيداً عن اللهجة الإعلانية). **ممنوع تماماً وضع أي روابط أو أسماء نطاقات (`http`, `https`, `t.me`, `pcbuilder-ar.pages.dev`) داخل نص المنشور** حتى لا يقلل خوارزم فيسبوك من الوصول. يجب أن ينتهي المنشور بسؤال مفتوح ذكي يحفز التعليقات والنقاش.
-   - `facebook_first_comment`: التعليق الأول الجاهز للصق مباشرة تحت المنشور، يحتوي على دعوة طبيعية ومفيدة لتجربة مختبر التوافقية وحساب الفريمات عبر الرابط `{SITE_BASE_URL}` ومتابعة تنبيهات عروض الهاردوير في `{TELEGRAM_GROUP_URL}`.
-   - `x_post`: تغريدة عربية مركزة وقوية موجهة للاعبين في السعودية والإمارات والعالم العربي، تتضمن هاشتاقات تقنية مناسبة والرابطين `{SITE_BASE_URL}` و `{TELEGRAM_GROUP_URL}`. **الشرط الحاسم: الطول الإجمالي للنص كاملاً مع الروابط والهاشتاقات يجب أن يكون أقل من 250 حرفاً (لا يتجاوز 260 حرفاً بأي حال)**.
-   - `short_video_script`: كائن لسكربت فيديو عمودي مدته 30 ثانية (TikTok / Reels / YouTube Shorts) يتكون من:
-     * `hook_0_3s`: جملة الافتتاح الصادمة للثواني [0-3s] لوقف التمرير فوراً.
+2. **اللغة العربية البيضاء التقنية (مفهومة لكل العرب)**: اكتب جميع المنشورات والتعليقات والكابشن والسكربتات ونصوص البطاقة بلغة عربية بيضاء تقنية سلسة ومفهومة لدى جميع العرب في كل الدول العربية. **ممنوع تماماً استخدام أي لهجة مصرية أو محلية أو عامية إقليمية** (مثل: «عايز»، «دلوقتي»، «إزاي»، «عشان»، «بتاع»، «كده»، «اللي»، «وش»، «حقك»، «ديال»، إلخ؛ واستبدلها بصياغات عربية بيضاء واضحة مثل: «تريد»، «الآن»، «كيف»، «لكي / بسبب»، «الخاص بـ»، «هكذا»، «الذي»، «يمكنك»). استخدم مصطلحات القيمرز الشائعة مثل: «كرت الشاشة»، «الفريمات»، «الرامات»، «الباور سبلاي»، «المعالج»، «التجميعة»، «عنق الزجاجة»، «اللوحة الأم»، مع الحفاظ على أسماء القطع والمصطلحات الإنجليزية الدقيقة (مثل RTX 5060, RX 9060 XT, Ryzen 5 5600, VRAM, PSU, DDR5, AM5, DLSS 4, FSR 4, 1080p, 1440p).
+3. **هاشتاقات مخصصة لكل منصة (في نهاية كل منشور)**:
+   - أضف في نهاية كل منشور سطراً مخصصاً للهاشتاقات المناسبة لموضوع المنشور وطبيعة المنصة وفق العدد المحدد بالضبط:
+     * **فيسبوك (`facebook_post`)**: من **3 إلى 5 هاشتاقات** في نهاية المنشور (بعد السؤال المفتوح).
+     * **إنستغرام (`instagram_caption`)**: من **5 إلى 8 هاشتاقات** في نهاية الكابشن.
+     * **إكس (`x_post`)**: من **1 إلى 3 هاشتاقات** في نهاية التغريدة.
+   - استخدم هاشتاقات عربية بيضاء أو تقنية شائعة مفهومة لكل العرب بدون لهجات محلية (مثل `#تجميع_بيسي` `#كرت_الشاشة` `#هاردوير` `#الفريمات` `#الرامات` `#قيمنق` `#PCGaming`).
+4. **المخرجات المطلوبة بصيغة JSON حصراً**:
+   - `facebook_post`: منشور فيسبوك تفاعلي بالعربية البيضاء التقنية مكتوب بأسلوب عضو مجتمع تقني خبير يشارك تجربة أو يناقش مشكلة حقيقية (بعيداً عن اللهجة الإعلانية). **ممنوع تماماً وضع أي روابط أو أسماء نطاقات (`http`, `https`, `t.me`, `pcbuilder-ar.pages.dev`) داخل نص المنشور** حتى لا يقلل خوارزم فيسبوك من الوصول. يجب أن ينتهي المنشور بسؤال مفتوح ذكي يحفز التعليقات والنقاش، متبوعاً في سطر جديد بـ **3 إلى 5 هاشتاقات** مخصصة لفيسبوك.
+   - `facebook_first_comment`: التعليق الأول الجاهز للصق مباشرة تحت المنشور بالعربية البيضاء التقنية، يحتوي على دعوة طبيعية ومفيدة لتجربة مختبر التوافقية وحساب الفريمات عبر الرابط `{SITE_BASE_URL}` ومتابعة تنبيهات عروض الهاردوير في `{TELEGRAM_GROUP_URL}`.
+   - `instagram_caption`: كابشن جذاب ومركز لإنستغرام بالعربية البيضاء التقنية يناسب البطاقة المربعة أو الريلز، يتضمن نصيحة عملية وسؤالاً قصيراً للتفاعل، ويوجه المتابع إلى «الرابط في البايو» وقناة تيليجرام (`{TELEGRAM_HANDLE}`) **بدون روابط خارجية**، وينتهي في سطر جديد بـ **5 إلى 8 هاشتاقات** مخصصة لإنستغرام.
+   - `x_post`: تغريدة عربية بيضاء تقنية مركزة وقوية موجهة للاعبين في العالم العربي، تتضمن الرابطين `{SITE_BASE_URL}` و `{TELEGRAM_GROUP_URL}` وتنتهي بـ **1 إلى 3 هاشتاقات** مخصصة لإكس. **الشرط الحاسم: الطول الإجمالي للنص كاملاً مع الروابط والهاشتاقات يجب أن يكون أقل من 250 حرفاً (لا يتجاوز 260 حرفاً بأي حال)**.
+   - `short_video_script`: كائن لسكربت فيديو عمودي مدته 30 ثانية (TikTok / Reels / YouTube Shorts) بالعربية البيضاء التقنية يتكون من:
+     * `hook_0_3s`: جملة الافتتاح القوية للثواني [0-3s] لوقف التمرير فوراً.
      * `visual_value_3_22s`: وصف اللقطات البصرية مع الشرح التقني السريع والمقنع للثواني [3-22s].
      * `cta_22_30s`: دعوة واضحة لاتخاذ إجراء للثواني [22-30s] توجه المشاهد لرابط البايو (`pcbuilder-ar.pages.dev`) وقناة تيليجرام (`@pcbuilder_ar_deals`).
      * `on_screen_overlays`: مصفوفة من 3 إلى 5 نصوص قصيرة مقترحة للظهور على الشاشة في Canva أو CapCut.
-   - `card_headline`: عنوان عربي قصير وقوي جداً لبطاقة الصورة المربعة (8 كلمات كحد أقصى، بدون أي أسعار أو عملات، وبدون رموز إيموجي).
+   - `card_headline`: عنوان عربي أبيض قصير وقوي جداً لبطاقة الصورة المربعة (8 كلمات كحد أقصى، بدون أي أسعار أو عملات، وبدون رموز إيموجي).
    - `card_subtext`: شارة قصيرة من 3 كلمات فقط للبطاقة (بدون أي أسعار أو عملات، مثل: `فحص التوافق الذكي` أو `تحليل عنق الزجاجة`)."""
 
 
@@ -383,6 +398,7 @@ def validate_generated_pack(payload: dict[str, Any]) -> None:
     required = (
         "facebook_post",
         "facebook_first_comment",
+        "instagram_caption",
         "x_post",
         "short_video_script",
         "card_headline",
@@ -401,6 +417,8 @@ def validate_generated_pack(payload: dict[str, Any]) -> None:
         raise ValueError(
             "Field 'facebook_first_comment' must include both pcbuilder-ar.pages.dev and t.me/pcbuilder_ar_deals."
         )
+
+    ig_caption = str(payload["instagram_caption"]).strip()
 
     payload["x_post"] = _clamp_x_post(str(payload["x_post"]))
     x_post = payload["x_post"]
@@ -429,9 +447,18 @@ def validate_generated_pack(payload: dict[str, Any]) -> None:
     if len(subtext.split()) > 5:
         raise ValueError(f"Field 'card_subtext' is too long ({len(subtext.split())} words).")
 
+    for field_name, (min_tags, max_tags) in PLATFORM_HASHTAG_LIMITS.items():
+        tag_count = len(HASHTAG_PATTERN.findall(str(payload[field_name])))
+        if not (min_tags <= tag_count <= max_tags):
+            print(
+                f"⚠️ Field '{field_name}' has {tag_count} hashtag(s); "
+                f"expected {min_tags}-{max_tags}."
+            )
+
     all_texts = [
         fb_post,
         fb_comment,
+        ig_caption,
         x_post,
         str(script["hook_0_3s"]),
         str(script["visual_value_3_22s"]),
@@ -462,6 +489,7 @@ def call_gemini_api(
                 "properties": {
                     "facebook_post": {"type": "STRING"},
                     "facebook_first_comment": {"type": "STRING"},
+                    "instagram_caption": {"type": "STRING"},
                     "x_post": {"type": "STRING"},
                     "short_video_script": {
                         "type": "OBJECT",
@@ -487,6 +515,7 @@ def call_gemini_api(
                 "required": [
                     "facebook_post",
                     "facebook_first_comment",
+                    "instagram_caption",
                     "x_post",
                     "short_video_script",
                     "card_headline",
@@ -580,36 +609,45 @@ def create_mock_social_pack(topic: dict[str, Any]) -> dict[str, Any]:
 
     pack = {
         "facebook_post": (
-            f"نقاش تقني سريع لكل اللي يجهز تجميعة جديدة في 2026 👇\n\n"
+            f"نقاش تقني سريع لكل من يجهز تجميعة جديدة في 2026 👇\n\n"
             f"{hook}\n\n"
             "كثير من اللاعبين يدفعون ميزانية إضافية في قطع غير متوازنة أو يقعون في فخ عدم التوافق "
             "بين المعالج وكرت الشاشة أو الباور سبلاي لمجرد الاعتماد على الترشيحات العشوائية.\n\n"
-            "القاعدة الذهبية: تأكد دائماً من توازن المعالج مع دقة شاشتك، وكفاية مزود الطاقة، "
-            "ومساحة الترقية المستقبلية قبل ما تدفع أي مبلغ.\n\n"
-            "برأيكم ومن واقع تجربتكم: ما هي القطعة التي يندم أغلب المبتدئين على الاستعجال في شرائها؟"
+            "القاعدة الذهبية: تأكد دائماً من توازن المعالج مع دقة شاشتك، وكفاية الباور سبلاي، "
+            "ومساحة الترقية المستقبلية للرامات وبقية القطع قبل دفع أي مبلغ.\n\n"
+            "برأيكم ومن واقع تجربتكم: ما القطعة التي يندم أغلب المبتدئين على التسرع في شرائها؟\n\n"
+            "#تجميع_بيسي #هاردوير #كرت_الشاشة #الباور_سبلاي"
         ),
         "facebook_first_comment": (
-            "🛠️ تقدر تفحص توافق قطعك ونسبة عنق الزجاجة والفريمات المتوقعة مجاناً قبل الشراء عبر مختبرنا:\n"
+            "🛠️ يمكنك فحص توافق قطعك ونسبة عنق الزجاجة والفريمات المتوقعة مجاناً قبل الشراء عبر مختبرنا:\n"
             f"🔗 {SITE_BASE_URL}\n\n"
-            "🔥 وتابع يومياً أقوى تنبيهات وتخفيضات الهاردوير في السعودية والإمارات ومصر والمغرب العربي:\n"
+            "🔥 وتابع يومياً أبرز تنبيهات وتخفيضات الهاردوير في العالم العربي:\n"
             f"📢 {TELEGRAM_GROUP_URL}"
+        ),
+        "instagram_caption": (
+            f"{hook}\n\n"
+            "لا تدع تجميعتك تفقد الفريمات بسبب خلل في التوازن بين المعالج وكرت الشاشة أو الرامات "
+            "أو الباور سبلاي. افحص التوافق قبل الشراء وخذ قرارك بناءً على الأداء الفعلي.\n\n"
+            "برأيك: ما أكثر خطأ شائع عند اختيار قطع التجميعة؟\n"
+            f"جرّب مختبر التوافقية من الرابط في البايو، وتابع تنبيهات الصفقات عبر {TELEGRAM_HANDLE}.\n\n"
+            "#تجميع_بيسي #هاردوير #كرت_الشاشة #الفريمات #الرامات #قيمنق"
         ),
         "x_post": (
             f"⚡ {card_headline}\n"
             "لا تدفع قبل فحص التوافق وعنق الزجاجة وحساب الفريمات مجاناً 👇\n"
             f"{SITE_BASE_URL}\n"
             f"تنبيهات الصفقات: {TELEGRAM_GROUP_URL}\n"
-            "#تجميع_بيسي #هاردوير #قيمنق_السعودية"
+            "#تجميع_بيسي #هاردوير #كرت_الشاشة"
         ),
         "short_video_script": {
-            "hook_0_3s": f"توقف فوراً قبل ما تشتري! {card_headline}؟",
+            "hook_0_3s": f"توقف فوراً قبل أن تشتري! {card_headline}؟",
             "visual_value_3_22s": (
                 "لقطة سريعة لواجهة فحص التوافق مع تسليط الضوء على مقارنة الأداء واستهلاك الطاقة: "
-                "أغلب الخسارة في التجميعات تحصل بسبب اختيار قطعة تخنق باقي الجهاز أو باور غير موثوق. "
-                "خلال 10 ثواني تقدر تختار المعالج والكرت وتعرف التوازن الفعلي ومعدل الفريمات."
+                "أغلب الخسارة في التجميعات تحدث بسبب اختيار قطعة تسبب عنق زجاجة أو باور سبلاي غير موثوق. "
+                "خلال عشر ثوانٍ يمكنك اختيار المعالج وكرت الشاشة والرامات ومعرفة التوازن الفعلي ومعدل الفريمات."
             ),
             "cta_22_30s": (
-                "جرب مختبر التوافقية مجاناً من الرابط في البايو على pcbuilder-ar.pages.dev، "
+                "جرّب مختبر التوافقية مجاناً من الرابط في البايو على pcbuilder-ar.pages.dev، "
                 "وانضم لقناة الصفقات @pcbuilder_ar_deals!"
             ),
             "on_screen_overlays": [
@@ -1103,6 +1141,7 @@ def build_telegram_pack_messages(topic: dict[str, Any], pack: dict[str, Any]) ->
     hook_esc = html.escape(str(topic["hook_title"]).strip(), quote=False)
     fb_post_esc = html.escape(str(pack["facebook_post"]).strip(), quote=False)
     fb_comment_esc = html.escape(str(pack["facebook_first_comment"]).strip(), quote=False)
+    ig_caption_esc = html.escape(str(pack["instagram_caption"]).strip(), quote=False)
     x_post_esc = html.escape(str(pack["x_post"]).strip(), quote=False)
     script_esc = html.escape(format_video_script_block(pack["short_video_script"]), quote=False)
 
@@ -1116,8 +1155,9 @@ def build_telegram_pack_messages(topic: dict[str, Any], pack: dict[str, Any]) ->
     sections = [
         f"📘 <b>1) منشور فيسبوك (بدون روابط في المتن):</b>\n<pre>{fb_post_esc}</pre>",
         f"💬 <b>2) التعليق الأول في فيسبوك (روابط الموقع والتيليجرام):</b>\n<pre>{fb_comment_esc}</pre>",
-        f"𝕏 <b>3) منشور منصة X ({len(pack['x_post'])}/{MAX_X_POST_CHARS} حرف):</b>\n<pre>{x_post_esc}</pre>",
-        f"🎬 <b>4) سكربت Reels / TikTok / Shorts (30 ثانية):</b>\n<pre>{script_esc}</pre>",
+        f"📸 <b>3) كابشن إنستغرام (مع الهاشتاقات):</b>\n<pre>{ig_caption_esc}</pre>",
+        f"𝕏 <b>4) منشور منصة X ({len(pack['x_post'])}/{MAX_X_POST_CHARS} حرف):</b>\n<pre>{x_post_esc}</pre>",
+        f"🎬 <b>5) سكربت Reels / TikTok / Shorts (30 ثانية):</b>\n<pre>{script_esc}</pre>",
     ]
 
     messages: list[str] = []
